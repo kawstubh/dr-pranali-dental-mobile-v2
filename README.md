@@ -1,10 +1,10 @@
-# Oralyn Responsive Web Portal
+# Oralyn — Responsive Dental Care Platform
 
-Oralyn is one responsive browser-based portal for Dr. Pranali Dental Clinic. The same application serves desktop, tablet and mobile browsers. Installing it as a Progressive Web App is optional. Native Android/iOS applications and APKs are not part of this product or release.
+Oralyn is the product and customer-facing brand for the responsive dental care platform. The same application serves desktop, tablet and mobile browsers. Installing it as a Progressive Web App is optional. Native Android/iOS applications and APKs are not part of this web-portal release.
 
 ## Product surfaces
 
-- Public Patient journey: clinic information, the approved 20-service catalogue and an account-free appointment request. A request is not a confirmed appointment; the clinic contacts the patient to confirm.
+- Public Patient journey: Oralyn information, the approved 20-service catalogue and an account-free appointment request. A request is not a confirmed appointment; the clinic contacts the patient to confirm.
 - Doctor workspace: mandatory authenticated access to the patient directory, clinical profiles, appointments, odontogram, clinical notes, treatment plans, billing, reports and Doctor-only clinical intelligence.
 - Clinic Assistant workspace: separate Assistant identity and least-privilege access for reception intake, patient contact, appointment queue/confirmation and approved billing collection. Assistants cannot access clinical notes, odontograms, treatment plans, prescriptions, clinical intelligence, document sharing or owner settings.
 
@@ -24,7 +24,7 @@ For development, change into the desktop directory, run npm ci, then npm run dev
 
 ## Public booking and privacy
 
-The public booking API is scoped to the configured Dr. Pranali master clinic until a verified clinic-slug model is implemented. It stores only the minimum information needed for the clinic to respond, uses timezone-aware future appointment requests and idempotency, and returns an opaque request reference. It is not a patient-record access token.
+The public booking API is scoped to the configured Oralyn clinic tenant until a verified clinic-slug model is implemented. It stores only the minimum information needed for the clinic to respond, uses timezone-aware future appointment requests and idempotency, and returns an opaque request reference. It is not a patient-record access token.
 
 Patient-specific no-login sharing is deferred. Clinical records, invoices and private documents require authenticated server-side authorization and clinic tenancy checks. Document uploads and sharing remain disabled until private object storage and fail-closed malware scanning are configured.
 
@@ -41,6 +41,10 @@ Use synthetic data only in staging. Never copy recovery or production patient da
 The release remains blocked until private document storage and malware scanning, cross-tenant E2E, authenticated Doctor/Assistant acceptance, backup/restore, monitoring and rollback are verified. Production deployment and production migrations require explicit approval.
 
 Google Business Profile is a discovery/referral entry point. No booking-link change is claimed unless authorized access and confirmation exist.
+
+## Brand naming standard
+
+Oralyn is the sole product, platform, portal and app brand in customer-facing UI, app display names, metadata, generated PDFs, presentations, manuals and release documentation. Clinic/provider identity may appear only in private operational records where legally or clinically required; it must not replace Oralyn as the product brand.
 
 ## License
 
