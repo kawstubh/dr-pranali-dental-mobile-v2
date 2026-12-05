@@ -1,8 +1,8 @@
 {
   "id": "/",
-  "name": "Oralyn Dental Care Portal",
+  "name": "Oralyn",
   "short_name": "Oralyn",
-  "description": "Secure dental clinic care, appointments and records from Dr. Pranali Dental Clinic.",
+  "description": "Secure dental care, appointments and clinical workflows from Oralyn.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
