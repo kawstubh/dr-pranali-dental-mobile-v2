@@ -2,7 +2,6 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { LanguageProvider, LanguageSwitch, useTranslation } from './src/i18n';
 import {
   ActivityIndicator,
-  Alert,
   Linking,
   Platform,
   Pressable,
@@ -226,16 +225,16 @@ function HomeScreen({ go, clinic }) {
           <Text style={styles.homeContactTitle}>Need help from the clinic?</Text>
           <Text style={styles.homeContactSub}>{clinic?.phone || 'Send an appointment request and the clinic will contact you.'}</Text>
         </View>
-        <Pressable accessibilityRole="button" accessibilityLabel="Call clinic" disabled={!clinic?.phone_e164}
-          onPress={() => Linking.openURL('tel:' + clinic.phone_e164)}
-          style={[styles.homeContactButton, !clinic?.phone_e164 && { opacity: 0.45 }]}>
-          <Feather name="phone" size={14} color={COLORS.white} /><Text style={styles.homeContactButtonText}>Call</Text>
-        </Pressable>
-        <Pressable accessibilityRole="button" accessibilityLabel="WhatsApp clinic" disabled={!clinic?.whatsapp_phone}
-          onPress={() => Linking.openURL('https://wa.me/' + clinic.whatsapp_phone)}
-          style={[styles.homeContactButton, styles.homeWhatsAppButton, !clinic?.whatsapp_phone && { opacity: 0.45 }]}>
-          <Feather name="message-circle" size={14} color={COLORS.white} /><Text style={styles.homeContactButtonText}>WhatsApp</Text>
-        </Pressable>
+        {clinic?.phone_e164 && (
+          <Pressable accessibilityRole="button" accessibilityLabel="Call clinic" onPress={() => Linking.openURL('tel:' + clinic.phone_e164)} style={styles.homeContactButton}>
+            <Feather name="phone" size={14} color={COLORS.white} /><Text style={styles.homeContactButtonText}>Call</Text>
+          </Pressable>
+        )}
+        {clinic?.whatsapp_phone && (
+          <Pressable accessibilityRole="button" accessibilityLabel="WhatsApp clinic" onPress={() => Linking.openURL('https://wa.me/' + clinic.whatsapp_phone)} style={[styles.homeContactButton, styles.homeWhatsAppButton]}>
+            <Feather name="message-circle" size={14} color={COLORS.white} /><Text style={styles.homeContactButtonText}>WhatsApp</Text>
+          </Pressable>
+        )}
       </View>
       <View style={styles.featureRow}>
         <Feature icon="award" title="Experienced" subtitle="Doctor" />
@@ -372,10 +371,12 @@ function AppointmentScreen({ initialReason, clinic }) {
   useEffect(() => { if (initialReason) setReason(initialReason); }, [initialReason]);
   const [note, setNote] = useState('');
   const [sending, setSending] = useState(false);
+  const [feedback, setFeedback] = useState(null);
 
   const submit = async () => {
+    setFeedback(null);
     if (!name.trim() || !phone.trim() || !date.trim() || !time.trim()) {
-      Alert.alert('Missing details', 'Please enter your name, phone, preferred date and time.');
+      setFeedback({ type: 'error', title: 'Missing details', message: 'Please enter your name, phone, preferred date and time.' });
       return;
     }
     setSending(true);
@@ -401,13 +402,10 @@ function AppointmentScreen({ initialReason, clinic }) {
         treatment_type: reason.trim() || 'Dental consultation',
         note: note.trim() || null,
       });
-      Alert.alert('Appointment Requested', 'Your appointment request has been sent to the clinic.');
+      setFeedback({ type: 'success', title: 'Appointment requested', message: 'Your request has been sent to the clinic. The clinic will contact you to confirm the appointment.' });
       setName(''); setPhone(''); setDate(''); setTime(''); setReason(''); setNote('');
     } catch {
-      Alert.alert(
-        'Connection problem',
-        'The clinic appointment service could not be reached right now.' + (clinic?.phone ? ' Please call ' + clinic.phone + ' for assistance.' : ' Please try again later.')
-      );
+      setFeedback({ type: 'error', title: 'Connection problem', message: 'The clinic appointment service could not be reached right now.' + (clinic?.phone ? ' Please call ' + clinic.phone + ' for assistance.' : ' Please try again later.') });
     } finally {
       setSending(false);
     }
@@ -484,6 +482,12 @@ function AppointmentScreen({ initialReason, clinic }) {
           <Text style={styles.submitText}>{sending ? 'Sending…' : 'Submit Appointment Request'}</Text>
         </Pressable>
         <Text style={styles.formNote}>{clinic?.phone ? 'Or call ' + clinic.phone + ' for immediate assistance.' : 'For assistance, use the Contact tab.'}</Text>
+        {feedback && (
+          <View accessibilityRole="alert" accessibilityLiveRegion="polite" style={[styles.feedbackCard, feedback.type === 'success' ? styles.feedbackSuccess : styles.feedbackError]}>
+            <Text style={styles.feedbackTitle}>{feedback.title}</Text>
+            <Text style={styles.feedbackMessage}>{feedback.message}</Text>
+          </View>
+        )}
       </View>
       <View style={styles.bottomSpacer} />
     </ScrollView>
@@ -538,8 +542,9 @@ function ContactScreen({ clinic }) {
         <Text style={styles.contactDegree}>BDS – Dental Surgeon</Text>
         <View style={styles.contactLine}><Text style={styles.contactIcon}>⌖</Text><Text style={styles.contactText}>{clinic?.address || 'Taloja, Navi Mumbai'}</Text></View>
         <View style={styles.contactLine}><Text style={styles.contactIcon}>◷</Text><Text style={styles.contactText}>Monday – Sunday{`\n`}10:00 AM – 9:00 PM{`\n`}By Appointment Only</Text></View>
-        <ActionButton label="Call Clinic" icon="?~Z" onPress={() => clinic?.phone_e164 && Linking.openURL('tel:' + clinic.phone_e164)} variant="primary" />
-        <ActionButton label="WhatsApp Clinic" icon="message-circle" variant="secondary" onPress={() => clinic?.whatsapp_phone && Linking.openURL('https://wa.me/' + clinic.whatsapp_phone)} />
+        {clinic?.phone_e164 && <ActionButton label="Call Clinic" icon="phone" onPress={() => Linking.openURL('tel:' + clinic.phone_e164)} variant="primary" />}
+        {clinic?.whatsapp_phone && <ActionButton label="WhatsApp Clinic" icon="message-circle" variant="secondary" onPress={() => Linking.openURL('https://wa.me/' + clinic.whatsapp_phone)} />}
+        {!clinic?.phone_e164 && !clinic?.whatsapp_phone && <Text style={styles.formNote}>Call and WhatsApp details are not configured yet. Use the appointment request form to contact the clinic.</Text>}
         <Pressable onPress={openMaps} style={styles.mapButton}><Text style={styles.mapButtonText}>Open Location in Google Maps</Text></Pressable>
       </View>
       <View style={styles.infoCard}><Text style={styles.infoTitle}>Emergency Dental Care</Text><Text style={styles.aboutText}>For urgent dental pain, swelling, bleeding or a dental injury, call the clinic directly so we can guide you on the next step.</Text></View>
@@ -572,7 +577,7 @@ function AppContent() {
           <Text style={styles.headerTitle}>{BRAND.name}</Text>
           <Text style={styles.headerSub}>{BRAND.tagline}</Text>
         </View>
-        <Pressable onPress={() => Alert.alert('Oralyn', 'BDS - Dental Surgeon\n\n' + (clinic?.address || 'Taloja, Navi Mumbai') + '\n' + (clinic?.phone || 'Contact details unavailable'))} style={styles.settings}><Feather name="settings" size={18} color={COLORS.navy} /></Pressable>
+        <Pressable accessibilityRole="button" accessibilityLabel="Clinic information" onPress={() => setTab('Contact')} style={styles.settings}><Feather name="settings" size={18} color={COLORS.navy} /></Pressable>
       </View>
       <View style={styles.body}>{screen}</View>
       <View style={styles.bottomNav}>
@@ -713,6 +718,11 @@ const styles = StyleSheet.create({
   submitButton: { backgroundColor: COLORS.blue, borderRadius: 14, padding: 15, alignItems: 'center', marginTop: 15, shadowOpacity: 0.12, shadowRadius: 8, elevation: 2 },
   submitText: { color: COLORS.white, fontSize: 15, fontWeight: '800' },
   formNote: { color: COLORS.muted, textAlign: 'center', fontSize: 12, marginTop: 11 },
+  feedbackCard: { borderRadius: 12, padding: 12, marginTop: 12, borderWidth: 1 },
+  feedbackSuccess: { backgroundColor: '#EFFAF4', borderColor: '#B9E6C9' },
+  feedbackError: { backgroundColor: '#FFF3F1', borderColor: '#F4C5BF' },
+  feedbackTitle: { color: COLORS.navy, fontSize: 13, fontWeight: '900' },
+  feedbackMessage: { color: COLORS.text, fontSize: 12, lineHeight: 18, marginTop: 3 },
   galleryCard: { backgroundColor: COLORS.white, borderRadius: 18, padding: 12, borderWidth: 1, borderColor: '#E5EDF5' },
   galleryImage: { width: '100%', height: 330, borderRadius: 14, resizeMode: 'cover' },
   galleryTitle: { color: COLORS.navy, fontSize: 17, fontWeight: '800', marginTop: 10 },
