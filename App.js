@@ -1,4 +1,4 @@
-﻿import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { LanguageProvider, LanguageSwitch, useTranslation } from './src/i18n';
 import {
   ActivityIndicator,
@@ -174,73 +174,98 @@ function ServiceCard({ name, desc, icon, image, onPress }) {
   );
 }
 
+function QuickAction({ icon, title, subtitle, onPress, tone = 'teal' }) {
+  return (
+    <Pressable accessibilityRole="button" onPress={onPress} style={styles.quickAction}>
+      <View style={[styles.quickActionIcon, tone === 'blue' && styles.quickActionIconBlue, tone === 'gold' && styles.quickActionIconGold]}>
+        <Feather name={icon} size={20} color={tone === 'gold' ? '#A57920' : tone === 'blue' ? COLORS.blue : COLORS.teal} />
+      </View>
+      <Text style={styles.quickActionTitle}>{title}</Text>
+      <Text style={styles.quickActionSub}>{subtitle}</Text>
+      <Feather name="arrow-up-right" size={14} color={COLORS.muted} style={styles.quickActionArrow} />
+    </Pressable>
+  );
+}
+
 function HomeScreen({ go, clinic }) {
   return (
     <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollContent}>
-      <View style={styles.hero}>
-        <View style={styles.profileColumn}>
-          <SafeImage source={require('./assets/dr-pranali.jpg')} style={styles.profileImage} placeholder="ðŸ‘©â€âš•ï¸" />
-          <View style={styles.bdsBadge}><Text style={styles.bdsText}>BDS</Text></View>
-          <Text style={styles.doctorName}>Dr. Pranali</Text>
-          <Text style={styles.degree}>BDS â€“ Dental Surgeon</Text>
-          <View style={styles.divider} />
-          <Text style={styles.smallInfo}>âŒ–  Taloja, Navi Mumbai</Text>
-          <Text style={styles.smallInfo}>â—·  Mon â€“ Sun: 10:00 AM â€“ 9:00 PM</Text>
-          <Text style={styles.byAppointment}>By Appointment Only</Text>
+      <View style={styles.homeDashTop}>
+        <View style={{ flex: 1 }}>
+          <Text style={styles.homeGreeting}>Hello there 👋</Text>
+          <Text style={styles.homeGreetingSub}>Take care of your smile today!</Text>
         </View>
-
-        <View style={styles.heroCopy}>
-          <View style={styles.brandLine}><SafeImage source={require('./assets/oralyn-logo.png')} style={styles.brandLineLogo} resizeMode="contain" /><Text style={styles.brand}>Oralyn</Text></View>
-          <Text style={styles.heroTitle}>Healthy Smile,</Text>
-          <Text style={[styles.heroTitle, styles.heroBlue]}>Happy You!</Text>
-          <Text style={styles.heroSub}>Expert dental care for you and your family, with gentle treatment and modern technology.</Text>
-          <ActionButton label="Book Appointment" icon="â–£" onPress={() => go('Appointment')} />
+        <View style={styles.homeDashBrand}>
+          <SafeImage source={require('./assets/oralyn-reference-mark.png')} style={styles.homeDashBrandMark} resizeMode="contain" placeholder="Oralyn" />
+          <Text style={styles.homeDashBrandText}>Oralyn</Text>
         </View>
       </View>
-
+      <View style={styles.homeDashHero}>
+        <View style={styles.homeDashHeroCopy}>
+          <Text style={styles.homeDashEyebrow}>SMART DENTAL CARE</Text>
+          <Text style={styles.homeDashHeroTitle}>Your smile, our priority.</Text>
+          <Text style={styles.homeDashHeroSub}>Simple steps to keep your family smiling. Book your next visit with ease.</Text>
+          <ActionButton label="Book an appointment" icon="calendar" onPress={() => go('Appointment')} />
+        </View>
+        <SafeImage source={require('./assets/dr-pranali.jpg')} style={styles.homeDashHeroPhoto} resizeMode="cover" placeholder="Your dental care team" />
+      </View>
+      <View style={styles.sectionHeaderRow}>
+        <Feather name="grid" size={19} color={COLORS.teal} />
+        <Text style={styles.sectionTitle}>Quick access</Text>
+      </View>
+      <View style={styles.homeQuickGrid}>
+        <QuickAction icon="calendar" title="Book Appointment" subtitle="Choose a convenient visit" onPress={() => go('Appointment')} />
+        <QuickAction icon="heart" title="Our Services" subtitle="Explore dental care" onPress={() => go('Services')} tone="blue" />
+        <QuickAction icon="image" title="Smile Gallery" subtitle="See clinic moments" onPress={() => go('Gallery')} tone="gold" />
+        <QuickAction icon="message-circle" title="Clinic Support" subtitle="Call or message the team" onPress={() => go('Contact')} />
+      </View>
       <View style={styles.homeContactCard}>
-        <View style={{flex:1}}>
-          <Text style={styles.homeContactTitle}>Contact the clinic</Text>
-          <Text style={styles.homeContactSub}>{clinic?.phone || 'Request an appointment and the clinic will contact you.'}</Text>
+        <View style={{ flex: 1 }}>
+          <Text style={styles.homeContactTitle}>Need help from the clinic?</Text>
+          <Text style={styles.homeContactSub}>{clinic?.phone || 'Send an appointment request and the clinic will contact you.'}</Text>
         </View>
-        <Pressable disabled={!clinic?.phone_e164} onPress={() => Linking.openURL('tel:' + clinic.phone_e164)} style={[styles.homeContactButton,!clinic?.phone_e164&&{opacity:0.45}]}>
-          <Text style={styles.homeContactButtonText}>Call</Text>
+        <Pressable accessibilityRole="button" accessibilityLabel="Call clinic" disabled={!clinic?.phone_e164}
+          onPress={() => Linking.openURL('tel:' + clinic.phone_e164)}
+          style={[styles.homeContactButton, !clinic?.phone_e164 && { opacity: 0.45 }]}>
+          <Feather name="phone" size={14} color={COLORS.white} /><Text style={styles.homeContactButtonText}>Call</Text>
         </Pressable>
-        <Pressable disabled={!clinic?.whatsapp_phone} onPress={() => Linking.openURL('https://wa.me/' + clinic.whatsapp_phone)} style={[styles.homeContactButton,styles.homeWhatsAppButton,!clinic?.whatsapp_phone&&{opacity:0.45}]}>
-          <Text style={styles.homeContactButtonText}>WhatsApp</Text>
+        <Pressable accessibilityRole="button" accessibilityLabel="WhatsApp clinic" disabled={!clinic?.whatsapp_phone}
+          onPress={() => Linking.openURL('https://wa.me/' + clinic.whatsapp_phone)}
+          style={[styles.homeContactButton, styles.homeWhatsAppButton, !clinic?.whatsapp_phone && { opacity: 0.45 }]}>
+          <Feather name="message-circle" size={14} color={COLORS.white} /><Text style={styles.homeContactButtonText}>WhatsApp</Text>
         </Pressable>
       </View>
-
       <View style={styles.featureRow}>
-        <Feature icon="â™§" title="Experienced" subtitle="Doctor" />
-        <Feature icon="âœ“" title="Safe & Hygienic" subtitle="Care" />
-        <Feature icon="â™™" title="Patient First" subtitle="Approach" />
-        <Feature icon="â˜†" title="Modern" subtitle="Technology" />
+        <Feature icon="award" title="Experienced" subtitle="Doctor" />
+        <Feature icon="shield" title="Safe & hygienic" subtitle="Care" />
+        <Feature icon="heart" title="Patient first" subtitle="Approach" />
+        <Feature icon="activity" title="Modern" subtitle="Technology" />
       </View>
-
       <View style={styles.aboutCard}>
         <View style={{ flex: 1 }}>
-          <Text style={styles.sectionTitle}>About Dr. Pranali</Text>
-          <Text style={styles.aboutText}>A patient-focused dental practice offering preventive, restorative and cosmetic dental care in a comfortable environment.</Text>
+          <Text style={styles.sectionEyebrow}>ABOUT THE CLINIC</Text>
+          <Text style={styles.sectionTitle}>Care that puts you first</Text>
+          <Text style={styles.aboutText}>A patient-focused dental practice offering preventive, restorative and cosmetic dental care in a calm, comfortable environment.</Text>
         </View>
-        <Text style={styles.aboutTooth}>â™§</Text>
+        <Feather name="heart" size={46} color={COLORS.teal} />
       </View>
-
       <View style={styles.sectionHeaderRow}>
-        <Text style={styles.sectionTooth}>â™§</Text>
-        <Text style={styles.sectionTitle}>Our Dental Services</Text>
+        <Feather name="grid" size={20} color={COLORS.blue} />
+        <Text style={styles.sectionTitle}>Our dental services</Text>
       </View>
       <View style={styles.servicesGrid}>
-        {services.slice(0, 8).map(([name, desc, icon, image]) => <ServiceCard key={name} name={name} desc={desc} icon={icon} image={image} />)}
+        {services.slice(0, 8).map(([name, desc, icon, image]) => (
+          <ServiceCard key={name} name={name} desc={desc} icon={icon} image={image} onPress={() => go('Services')} />
+        ))}
       </View>
-      <Pressable onPress={() => go('Services')} style={styles.viewAll}><Text style={styles.viewAllText}>View All Dental Services â†’</Text></Pressable>
-
+      <Pressable onPress={() => go('Services')} style={styles.viewAll}>
+        <Text style={styles.viewAllText}>View all dental services</Text>
+        <Feather name="arrow-right" size={16} color={COLORS.blue} />
+      </Pressable>
       <View style={styles.bottomSpacer} />
     </ScrollView>
   );
 }
-
-
 
 const PATIENT_UPPER = ['18','17','16','15','14','13','12','11','21','22','23','24','25','26','27','28'];
 const PATIENT_LOWER = ['48','47','46','45','44','43','42','41','31','32','33','34','35','36','37','38'];
@@ -565,13 +590,13 @@ function AppContent() {
 
 const styles = StyleSheet.create({
   imageFallback:{backgroundColor:'#EAF5FF',alignItems:'center',justifyContent:'center',overflow:'hidden'},
-  imageFallbackText:{fontSize:30,color:'#0A84E8'},
+  imageFallbackText:{fontSize:30,color:'#0B477A'},
   loginBrand:{alignItems:'center',marginTop:10,marginBottom:8},
-  loginBrandLogo:{width:136,height:118},
-  loginBrandName:{fontSize:28,fontWeight:'900',letterSpacing:-0.8,color:'#0C3B82',marginTop:-2},
-  loginBrandClinic:{fontSize:9,fontWeight:'900',letterSpacing:2.4,color:'#0A84E8',marginTop:2},
-  patientLoginCard:{width:'100%',backgroundColor:'#FFFFFF',borderRadius:26,borderWidth:1,borderColor:'#DDEEF7',padding:20,marginTop:22,shadowColor:'#0C3B82',shadowOpacity:0.07,shadowRadius:16,elevation:3},
-  patientLoginHeading:{fontSize:23,fontWeight:'900',color:'#0C3B82',textAlign:'center'},
+  loginBrandLogo:{width:220,height:74},
+  loginBrandName:{display:'none'},
+  loginBrandClinic:{fontSize:9,fontWeight:'900',letterSpacing:2.4,color:'#0B477A',marginTop:2},
+  patientLoginCard:{width:'100%',backgroundColor:'#FFFFFF',borderRadius:26,borderWidth:1,borderColor:'#DDEEF7',padding:20,marginTop:22,shadowColor:'#082B4F',shadowOpacity:0.07,shadowRadius:16,elevation:3},
+  patientLoginHeading:{fontSize:23,fontWeight:'900',color:'#082B4F',textAlign:'center'},
   patientLoginCopy:{fontSize:12.5,color:'#657789',textAlign:'center',lineHeight:18,marginTop:5,marginBottom:16},
   googleMark:{fontSize:22,fontWeight:'900',color:'#4285F4',marginRight:10},
   loginDivider:{flexDirection:'row',alignItems:'center',gap:10,marginVertical:12},
@@ -580,8 +605,8 @@ const styles = StyleSheet.create({
   guestHint:{fontSize:10.5,lineHeight:16,color:'#7C8B99',textAlign:'center',marginTop:10},
   patientTrustRow:{width:'100%',flexDirection:'row',justifyContent:'space-between',marginTop:20,paddingVertical:14,paddingHorizontal:6,backgroundColor:'#EAF8FC',borderRadius:18,borderWidth:1,borderColor:'#D4F1F1'},
   patientTrustItem:{flex:1,alignItems:'center',gap:5},
-  patientTrustIcon:{fontSize:22,color:'#0A84E8'},
-  patientTrustLabel:{fontSize:9.5,fontWeight:'800',color:'#0C3B82',textAlign:'center'},
+  patientTrustIcon:{fontSize:22,color:'#0B477A'},
+  patientTrustLabel:{fontSize:9.5,fontWeight:'800',color:'#082B4F',textAlign:'center'},
 
   welcomeSafe:{flex:1,backgroundColor:'#F4FBFF'},
   welcomeContent:{flexGrow:1,paddingHorizontal:22,paddingTop:12,paddingBottom:24,alignItems:'center',justifyContent:'center'},
@@ -592,30 +617,30 @@ const styles = StyleSheet.create({
   welcomeClinic:{fontSize:8.5,fontWeight:'900',letterSpacing:2,color:COLORS.blue,marginTop:1},
   skipButton:{paddingHorizontal:13,paddingVertical:8,borderRadius:18,backgroundColor:'#FFFFFF',borderWidth:1,borderColor:'#DDEAF5'},
   skipText:{fontSize:12,fontWeight:'800',color:'#657789'},
-  welcomeTitle:{fontSize:31,lineHeight:36,fontWeight:'900',color:'#0C3B82',marginTop:18,textAlign:'center',letterSpacing:-0.8},
-  welcomeTitleBlue:{fontSize:31,lineHeight:36,fontWeight:'900',color:'#0A84E8',textAlign:'center',letterSpacing:-0.8},
+  welcomeTitle:{fontSize:31,lineHeight:36,fontWeight:'900',color:'#082B4F',marginTop:18,textAlign:'center',letterSpacing:-0.8},
+  welcomeTitleBlue:{fontSize:31,lineHeight:36,fontWeight:'900',color:'#0B477A',textAlign:'center',letterSpacing:-0.8},
   welcomeSub:{fontSize:14,color:'#657789',lineHeight:20,textAlign:'center',marginTop:10,maxWidth:290},
   logoStage:{width:'100%',height:300,alignItems:'center',justifyContent:'flex-end',marginTop:3,position:'relative'},
-  logoGlow:{position:'absolute',width:245,height:245,borderRadius:125,backgroundColor:'#E4F2FF',top:30,opacity:0.8},
+  logoGlow:{position:'absolute',width:245,height:245,borderRadius:125,backgroundColor:'#DDF5F4',top:30,opacity:0.8},
   hero3dLogo:{width:270,height:270,zIndex:2},
-  logoPedestal:{position:'absolute',bottom:18,width:220,height:22,borderRadius:14,backgroundColor:'#D8EBFB',borderWidth:1,borderColor:'#BBDCF6',shadowOpacity:0.12,shadowRadius:12,elevation:5},
-  logoPedestalGlow:{position:'absolute',left:18,right:18,top:5,height:5,borderRadius:4,backgroundColor:'#4EA5F5',opacity:0.75},
+  logoPedestal:{position:'absolute',bottom:18,width:220,height:22,borderRadius:14,backgroundColor:'#D6F0EF',borderWidth:1,borderColor:'#A8E3E0',shadowOpacity:0.12,shadowRadius:12,elevation:5},
+  logoPedestalGlow:{position:'absolute',left:18,right:18,top:5,height:5,borderRadius:4,backgroundColor:'#00C6C8',opacity:0.75},
   googleButton:{width:'100%',minHeight:52,borderRadius:15,backgroundColor:'#FFFFFF',borderWidth:1,borderColor:'#D6E2EE',alignItems:'center',justifyContent:'center',flexDirection:'row',marginBottom:8},
   googleButtonText:{color:'#18334D',fontSize:14,fontWeight:'900'},
   googleMessage:{fontSize:11,color:'#6B7D8F',textAlign:'center',marginBottom:8,lineHeight:16},
-  getStarted:{width:'100%',height:54,borderRadius:15,backgroundColor:'#0A84E8',flexDirection:'row',alignItems:'center',justifyContent:'space-between',paddingLeft:18,paddingRight:6,shadowOpacity:0.12,shadowRadius:10,elevation:3},
+  getStarted:{width:'100%',height:54,borderRadius:15,backgroundColor:'#0B477A',flexDirection:'row',alignItems:'center',justifyContent:'space-between',paddingLeft:18,paddingRight:6,shadowOpacity:0.12,shadowRadius:10,elevation:3},
   getStartedText:{color:'#FFFFFF',fontSize:15,fontWeight:'900',marginLeft:0},
   arrowCircle:{width:42,height:42,borderRadius:13,backgroundColor:'#00C6C8',alignItems:'center',justifyContent:'center'},
   arrowText:{fontSize:22,fontWeight:'900',color:'#FFFFFF'},
   exploreButton:{flexDirection:'row',alignItems:'center',gap:7,paddingVertical:14},
   exploreText:{fontSize:13,fontWeight:'800',color:'#18334D'},
-  exploreArrow:{fontSize:16,color:'#1677D2'},
+  exploreArrow:{fontSize:16,color:'#0B477A'},
   welcomeTrust:{width:'100%',backgroundColor:'#FFFFFF',borderRadius:18,paddingVertical:13,paddingHorizontal:8,flexDirection:'row',alignItems:'center',justifyContent:'space-around',borderWidth:1,borderColor:'#E3EDF5',marginTop:5},
-  trustNumber:{fontSize:16,fontWeight:'900',color:'#1677D2',textAlign:'center'},
+  trustNumber:{fontSize:16,fontWeight:'900',color:'#0B477A',textAlign:'center'},
   trustLabel:{fontSize:8.5,fontWeight:'700',color:'#657789',textAlign:'center',marginTop:2},
   trustDivider:{width:1,height:28,backgroundColor:'#E5EDF4'},
   terms:{fontSize:9.5,color:'#8A98A6',textAlign:'center',lineHeight:15,marginTop:14},
-  termsBlue:{fontSize:9.5,color:'#1677D2',fontWeight:'800',textAlign:'center',marginTop:2},
+  termsBlue:{fontSize:9.5,color:'#0B477A',fontWeight:'800',textAlign:'center',marginTop:2},
 
   safe: { flex: 1, backgroundColor: COLORS.bg },
   body: { flex: 1 },
@@ -718,6 +743,26 @@ const styles = StyleSheet.create({
   homeContactButton:{paddingHorizontal:11,paddingVertical:10,borderRadius:11,backgroundColor:COLORS.blue},
   homeWhatsAppButton:{backgroundColor:'#25D366'},
   homeContactButtonText:{fontSize:10.5,fontWeight:'900',color:COLORS.white},
+  homeDashTop:{flexDirection:'row',alignItems:'center',justifyContent:'space-between',gap:12,marginBottom:18},
+  homeGreeting:{fontSize:23,fontWeight:'900',letterSpacing:-0.6,color:COLORS.navy},
+  homeGreetingSub:{fontSize:12,color:COLORS.muted,marginTop:3},
+  homeDashBrand:{flexDirection:'row',alignItems:'center',gap:6},
+  homeDashBrandMark:{width:30,height:30},
+  homeDashBrandText:{fontSize:17,fontWeight:'900',color:COLORS.navy},
+  homeDashHero:{minHeight:196,flexDirection:'row',alignItems:'center',overflow:'hidden',borderRadius:22,backgroundColor:'#0A8E9C',marginBottom:23},
+  homeDashHeroCopy:{flex:1,padding:18},
+  homeDashEyebrow:{fontSize:8,fontWeight:'900',letterSpacing:1.5,color:'#BDF8F3',marginBottom:8},
+  homeDashHeroTitle:{fontSize:21,lineHeight:26,fontWeight:'900',color:'#FFFFFF',maxWidth:210},
+  homeDashHeroSub:{fontSize:11,lineHeight:16,color:'#E8FFFF',marginTop:7,marginBottom:12,maxWidth:210},
+  homeDashHeroPhoto:{width:112,height:196,opacity:.96},
+  homeQuickGrid:{flexDirection:'row',flexWrap:'wrap',justifyContent:'space-between',gap:10,marginBottom:18},
+  quickAction:{width:'48%',minHeight:124,backgroundColor:'#FFFFFF',borderRadius:17,borderWidth:1,borderColor:'#DCEBED',padding:13,position:'relative'},
+  quickActionIcon:{width:37,height:37,borderRadius:12,backgroundColor:'#E4F8F6',alignItems:'center',justifyContent:'center',marginBottom:9},
+  quickActionIconBlue:{backgroundColor:'#EAF1FC'},
+  quickActionIconGold:{backgroundColor:'#FFF5E3'},
+  quickActionTitle:{fontSize:11,fontWeight:'900',color:COLORS.navy},
+  quickActionSub:{fontSize:9,color:COLORS.muted,marginTop:3,lineHeight:13,paddingRight:8},
+  quickActionArrow:{position:'absolute',right:12,top:13},
   bottomSpacer: { height: 8 },
 });
 

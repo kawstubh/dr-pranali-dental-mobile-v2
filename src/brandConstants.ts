@@ -1,10 +1,10 @@
-﻿export const BRAND = {
+export const BRAND = {
   name: 'Oralyn',
   tagline: 'Healthy Smiles â€¢ Happier Lives',
   supportEmail: '',
   colors: {
-    navy: '#0C3B82',
-    blue: '#0A84E8',
+    navy: '#082B4F',
+    blue: '#0B477A',
     teal: '#00C6C8',
     pale: '#F4FBFF',
     background: '#F4FBFF',
