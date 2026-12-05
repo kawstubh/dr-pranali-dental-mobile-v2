@@ -91,3 +91,28 @@
 .or-capability b{height:29px;display:flex;align-items:center;justify-content:center;margin-bottom:5px}
 .or-capability b svg{width:24px;height:24px;fill:none;stroke:#00aeb2;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:680px){.or-capability-row{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.or-capability{font-size:10px;padding:10px 3px}}
+
+/* Dark Doctor App card mirrors the navy clinician workspace. */
+.access-doctor .doctor-screen {
+  background: linear-gradient(180deg, #0C3B82 0%, #07182B 100%);
+  color: #F4FBFF;
+}
+.access-doctor .ios-greeting small,
+.access-doctor .ios-appointment span,
+.access-doctor .ios-appointment small,
+.access-doctor .ios-bottom span {
+  color: rgba(244, 251, 255, .78);
+}
+.access-doctor .ios-appointment {
+  background: rgba(255, 255, 255, .10);
+  border: 1px solid rgba(255, 255, 255, .18);
+  color: #F4FBFF;
+}
+.access-doctor .ios-shortcuts i {
+  background: rgba(255, 255, 255, .12);
+  color: #F4FBFF;
+}
+.access-doctor .ios-bottom {
+  background: rgba(0, 198, 200, .14);
+  color: #F4FBFF;
+}
