@@ -116,3 +116,9 @@
   background: rgba(0, 198, 200, .14);
   color: #F4FBFF;
 }
+
+/* Use a verified live Doctor portal capture in the laptop preview, not a fabricated marketing screen. */
+.or-browser-body{padding:0!important;min-height:0!important;background:#07182b!important;overflow:hidden}
+.or-live-portal-screen{display:block;width:100%;height:310px;object-fit:cover;object-position:center 24%;max-width:none}
+@media(max-width:1050px){.or-live-portal-screen{height:270px}}
+@media(max-width:680px){.or-live-portal-screen{height:225px}}
