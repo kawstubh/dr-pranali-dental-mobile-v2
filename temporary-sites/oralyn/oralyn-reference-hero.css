@@ -208,3 +208,12 @@
  .or-reference-capability>span{font-size:11px}
  .or-reference-capability small{font-size:10px}
 }
+
+/* Exact approved artwork hero: native 1672x941 ratio, no crop or reflow */
+.oralyn-image-hero{position:relative;width:100%;margin:0;padding:0;line-height:0;overflow:hidden;background:#eaf8fb;scroll-margin-top:0}
+.oralyn-image-hero-art{display:block;width:100%;height:auto;max-width:none;margin:0;object-fit:contain}
+.oralyn-image-hotspots{position:absolute;inset:0;z-index:5;pointer-events:none}
+.oralyn-hotspot{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:var(--h);display:block;pointer-events:auto;border-radius:8px;background:transparent;outline-offset:2px}
+.oralyn-hotspot:hover{background:rgba(0,190,204,.08)}
+.oralyn-hotspot:focus-visible{outline:3px solid #007f9d;background:rgba(0,190,204,.12)}
+@media(prefers-reduced-motion:no-preference){.oralyn-hotspot{transition:background .15s ease}}
