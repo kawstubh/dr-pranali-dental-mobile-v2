@@ -14,6 +14,8 @@ import {
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 import { Image as ExpoImage } from 'expo-image';
+import { Feather } from '@expo/vector-icons';
+import { useFonts } from 'expo-font';
 import { BRAND } from './src/brandConstants';
 import { DENTAL_SERVICES, DENTAL_SERVICE_CATEGORIES } from './shared/dentalServices';
 import { signInWithGoogle } from './src/auth/googleAuth';
@@ -59,14 +61,14 @@ const SERVICE_IMAGES = {
 const services = DENTAL_SERVICES.map(({ name, description, icon, image }) => [name, description, icon, SERVICE_IMAGES[image]]);
 
 const tabs = [
-  ['Home', 'âŒ‚'],
-  ['Services', 'â™¢'],
-  ['Appointment', 'â–£'],
-  ['Gallery', 'â–§'],
-  ['Contact', 'â˜Ž'],
+  ['Home', 'home'],
+  ['Services', 'grid'],
+  ['Appointment', 'calendar'],
+  ['Gallery', 'image'],
+  ['Contact', 'phone'],
 ];
 
-function SafeImage({ source, style, resizeMode = 'cover', placeholder = 'ðŸ¦·' }) {
+function SafeImage({ source, style, resizeMode = 'cover', placeholder = '🦷' }) {
   const [failed, setFailed] = useState(false);
   if (failed) {
     return <View style={[style, styles.imageFallback]}><Text style={styles.imageFallbackText}>{placeholder}</Text></View>;
@@ -80,11 +82,11 @@ function WelcomeScreen({ onStart }) {
 
   const googleLogin = async () => {
     setGoogleBusy(true);
-    setGoogleMessage('Connecting securely to your Google accountâ€¦');
+    setGoogleMessage('Connecting securely to your Google account…');
     fetch(`${API_URL}/health`).catch(() => null);
     try {
       await signInWithGoogle();
-      setGoogleMessage('Signed in successfully. Opening your dental care homeâ€¦');
+      setGoogleMessage('Signed in successfully. Opening your dental care home…');
       onStart();
     } catch (error) {
       const code = error?.code || error?.errorCode || error?.name;
@@ -119,20 +121,20 @@ function WelcomeScreen({ onStart }) {
           <View style={styles.loginDivider}><View style={styles.loginDividerLine}/><Text style={styles.loginDividerText}>OR</Text><View style={styles.loginDividerLine}/></View>
           <Pressable onPress={() => onStart()} style={styles.getStarted}>
             <Text style={styles.getStartedText}>Explore as a guest</Text>
-            <View style={styles.arrowCircle}><Text style={styles.arrowText}>â†’</Text></View>
+            <View style={styles.arrowCircle}><Feather name="arrow-right" size={18} color="#FFFFFF" /></View>
           </Pressable>
           <Text style={styles.guestHint}>You can browse services and request an appointment without signing in.</Text>
         </View>
 
         <View style={styles.patientTrustRow}>
-          <View style={styles.patientTrustItem}><Text style={styles.patientTrustIcon}>â–£</Text><Text style={styles.patientTrustLabel}>Appointments</Text></View>
-          <View style={styles.patientTrustItem}><Text style={styles.patientTrustIcon}>â™¡</Text><Text style={styles.patientTrustLabel}>Care history</Text></View>
-          <View style={styles.patientTrustItem}><Text style={styles.patientTrustIcon}>âœ¦</Text><Text style={styles.patientTrustLabel}>Dental guidance</Text></View>
+          <View style={styles.patientTrustItem}><Feather name="calendar" size={20} color={COLORS.blue} /><Text style={styles.patientTrustLabel}>Appointments</Text></View>
+          <View style={styles.patientTrustItem}><Feather name="heart" size={20} color={COLORS.teal} /><Text style={styles.patientTrustLabel}>Care history</Text></View>
+          <View style={styles.patientTrustItem}><Feather name="book-open" size={20} color={COLORS.blue} /><Text style={styles.patientTrustLabel}>Dental guidance</Text></View>
         </View>
         <Pressable onPress={() => onStart('Services')} style={styles.exploreButton}>
-          <Text style={styles.exploreText}>Browse dental services</Text><Text style={styles.exploreArrow}>â†’</Text>
+          <Text style={styles.exploreText}>Browse dental services</Text><Feather name="arrow-right" size={16} color={COLORS.blue} />
         </Pressable>
-        <Text style={styles.terms}>Secure sign-in â€¢ Your dental care journey, connected</Text>
+        <Text style={styles.terms}>Secure sign-in • Your dental care journey, connected</Text>
       </ScrollView>
     </SafeAreaView>
   );
@@ -148,7 +150,7 @@ function ActionButton({ label, icon, onPress, variant = 'primary' }) {
         pressed && { opacity: 0.78 },
       ]}
     >
-      <Text style={[styles.actionIcon, variant === 'primary' && styles.whiteText]}>{icon}</Text>
+      <Feather name={icon} size={17} color={variant === 'primary' ? COLORS.white : COLORS.blue} />
       <Text style={[styles.actionText, variant === 'primary' && styles.whiteText]}>{label}</Text>
     </Pressable>
   );
@@ -157,7 +159,7 @@ function ActionButton({ label, icon, onPress, variant = 'primary' }) {
 function Feature({ icon, title, subtitle }) {
   return (
     <View style={styles.feature}>
-      <Text style={styles.featureIcon}>{icon}</Text>
+      <Feather name={icon} size={20} color={COLORS.teal} />
       <Text style={styles.featureTitle}>{title}</Text>
       <Text style={styles.featureSub}>{subtitle}</Text>
     </View>
@@ -330,7 +332,7 @@ function ServicesScreen({ onBook }) {
   if (selectedService) {
     return (
       <ScrollView contentContainerStyle={styles.scrollContent}>
-        <Pressable onPress={() => setSelectedService(null)} style={styles.viewAll}><Text style={styles.viewAllText}>â€¹ All services</Text></Pressable>
+        <Pressable onPress={() => setSelectedService(null)} style={styles.viewAll}><Text style={styles.viewAllText}>‹ All services</Text></Pressable>
         <View style={styles.serviceDetailCard}>
           <SafeImage source={selectedService.image} style={styles.serviceDetailPhoto} resizeMode="cover" placeholder="Dental service" />
           <Text style={styles.pageTitle}>{selectedService.name}</Text>
@@ -346,7 +348,7 @@ function ServicesScreen({ onBook }) {
     <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollContent} keyboardShouldPersistTaps="handled">
       <Text style={styles.pageTitle}>Dental Services</Text>
       <Text style={styles.pageSub}>Explore care options and choose a reason for your visit.</Text>
-      <TextInput value={query} onChangeText={setQuery} placeholder="Search dental servicesâ€¦" placeholderTextColor="#91A1B0" style={styles.input} />
+      <TextInput value={query} onChangeText={setQuery} placeholder="Search dental services…" placeholderTextColor="#91A1B0" style={styles.input} />
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{gap:8,paddingVertical:12}}>
         {DENTAL_SERVICE_CATEGORIES.map(item => <Pressable key={item} onPress={() => setCategory(item)} style={[styles.chip,category===item&&styles.chipActive]}><Text style={[styles.chipText,category===item&&styles.chipTextActive]}>{item}</Text></Pressable>)}
       </ScrollView>
@@ -479,7 +481,7 @@ function AppointmentScreen({ initialReason, clinic }) {
         </ScrollView>
         <Field label="Additional Message" value={note} onChangeText={setNote} placeholder="Tell us anything important" multiline />
         <Pressable disabled={sending} onPress={submit} style={({ pressed }) => [styles.submitButton, pressed && { opacity: 0.8 }, sending && { opacity: 0.55 }]}>
-          <Text style={styles.submitText}>{sending ? 'Sendingâ€¦' : 'Submit Appointment Request'}</Text>
+          <Text style={styles.submitText}>{sending ? 'Sending…' : 'Submit Appointment Request'}</Text>
         </Pressable>
         <Text style={styles.formNote}>{clinic?.phone ? 'Or call ' + clinic.phone + ' for immediate assistance.' : 'For assistance, use the Contact tab.'}</Text>
       </View>
@@ -511,12 +513,12 @@ function GalleryScreen() {
       <Text style={styles.pageTitle}>Gallery</Text>
       <Text style={styles.pageSub}>A glimpse of Dr. Pranali and the clinic experience.</Text>
       <View style={styles.galleryCard}>
-        <SafeImage source={require('./assets/dr-pranali.jpg')} style={styles.galleryImage} placeholder="ðŸ¥" />
-        <Text style={styles.galleryTitle}>Dr. Pranali â€“ BDS Dental Surgeon</Text>
+        <SafeImage source={require('./assets/dr-pranali.jpg')} style={styles.galleryImage} placeholder="Dental care team" />
+        <Text style={styles.galleryTitle}>Dr. Pranali – BDS Dental Surgeon</Text>
         <Text style={styles.gallerySub}>Patient-focused dental care with a gentle approach.</Text>
       </View>
       <View style={styles.galleryPlaceholder}>
-        <Text style={styles.galleryPlaceholderIcon}>ï¼‹</Text>
+        <Text style={styles.galleryPlaceholderIcon}>＋</Text>
         <Text style={styles.galleryTitle}>Clinic photos can be added here</Text>
         <Text style={styles.gallerySub}>We can replace these cards with real clinic, treatment and before/after images.</Text>
       </View>
@@ -533,11 +535,11 @@ function ContactScreen({ clinic }) {
       <Text style={styles.pageSub}>We are here to help you with your dental care.</Text>
       <View style={styles.contactCard}>
         <Text style={styles.contactLabel}>{clinic?.name || 'Dr. Pranali Dental Clinic'}</Text>
-        <Text style={styles.contactDegree}>BDS â€“ Dental Surgeon</Text>
-        <View style={styles.contactLine}><Text style={styles.contactIcon}>âŒ–</Text><Text style={styles.contactText}>{clinic?.address || 'Taloja, Navi Mumbai'}</Text></View>
-        <View style={styles.contactLine}><Text style={styles.contactIcon}>â—·</Text><Text style={styles.contactText}>Monday â€“ Sunday{`\n`}10:00 AM â€“ 9:00 PM{`\n`}By Appointment Only</Text></View>
+        <Text style={styles.contactDegree}>BDS – Dental Surgeon</Text>
+        <View style={styles.contactLine}><Text style={styles.contactIcon}>⌖</Text><Text style={styles.contactText}>{clinic?.address || 'Taloja, Navi Mumbai'}</Text></View>
+        <View style={styles.contactLine}><Text style={styles.contactIcon}>◷</Text><Text style={styles.contactText}>Monday – Sunday{`\n`}10:00 AM – 9:00 PM{`\n`}By Appointment Only</Text></View>
         <ActionButton label="Call Clinic" icon="?~Z" onPress={() => clinic?.phone_e164 && Linking.openURL('tel:' + clinic.phone_e164)} variant="primary" />
-        <ActionButton label="WhatsApp Clinic" icon="?-%" variant="secondary" onPress={() => clinic?.whatsapp_phone && Linking.openURL('https://wa.me/' + clinic.whatsapp_phone)} />
+        <ActionButton label="WhatsApp Clinic" icon="message-circle" variant="secondary" onPress={() => clinic?.whatsapp_phone && Linking.openURL('https://wa.me/' + clinic.whatsapp_phone)} />
         <Pressable onPress={openMaps} style={styles.mapButton}><Text style={styles.mapButtonText}>Open Location in Google Maps</Text></Pressable>
       </View>
       <View style={styles.infoCard}><Text style={styles.infoTitle}>Emergency Dental Care</Text><Text style={styles.aboutText}>For urgent dental pain, swelling, bleeding or a dental injury, call the clinic directly so we can guide you on the next step.</Text></View>
@@ -570,7 +572,7 @@ function AppContent() {
           <Text style={styles.headerTitle}>{BRAND.name}</Text>
           <Text style={styles.headerSub}>{BRAND.tagline}</Text>
         </View>
-        <Pressable onPress={() => Alert.alert('Oralyn', 'BDS ? Dental Surgeon\n\n' + (clinic?.address || 'Taloja, Navi Mumbai') + '\n' + (clinic?.phone || 'Contact details unavailable'))} style={styles.settings}><Text style={styles.settingsText}>?</Text></Pressable>
+        <Pressable onPress={() => Alert.alert('Oralyn', 'BDS - Dental Surgeon\n\n' + (clinic?.address || 'Taloja, Navi Mumbai') + '\n' + (clinic?.phone || 'Contact details unavailable'))} style={styles.settings}><Feather name="settings" size={18} color={COLORS.navy} /></Pressable>
       </View>
       <View style={styles.body}>{screen}</View>
       <View style={styles.bottomNav}>
@@ -578,7 +580,7 @@ function AppContent() {
           const active = tab === name;
           return (
             <Pressable key={name} onPress={() => setTab(name)} style={styles.tab}>
-              <Text style={[styles.tabIcon, active && styles.tabActive]}>{icon}</Text>
+              <Feather name={icon} size={18} color={active ? COLORS.blue : COLORS.muted} />
               <Text style={[styles.tabLabel, active && styles.tabActive]}>{name}</Text>
             </Pressable>
           );
@@ -766,5 +768,9 @@ const styles = StyleSheet.create({
   bottomSpacer: { height: 8 },
 });
 
-export default function App() { return <SafeAreaProvider><LanguageProvider><AppContent /></LanguageProvider></SafeAreaProvider>; }
+export default function App() {
+  const [fontsLoaded] = useFonts(Feather.font);
+  if (!fontsLoaded) return null;
+  return <SafeAreaProvider><LanguageProvider><AppContent /></LanguageProvider></SafeAreaProvider>;
+}
 

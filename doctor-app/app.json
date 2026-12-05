@@ -15,7 +15,7 @@
       "package": "com.drpranali.dental.doctor",
       "adaptiveIcon": {
         "foregroundImage": "./assets/doctor-adaptive-foreground.png",
-        "backgroundColor": "#071F3C"
+        "backgroundColor": "#0C3B82"
       }
     },
     "ios": {
@@ -32,6 +32,7 @@
       }
     },
     "web": {
+      "favicon": "./assets/oralyn-icon.png",
       "bundler": "metro"
     }
   }

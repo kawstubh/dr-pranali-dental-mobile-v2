@@ -1,10 +1,10 @@
 export const BRAND = {
   name: 'Oralyn',
-  tagline: 'Healthy Smiles â€¢ Happier Lives',
+  tagline: 'Complete Dental Care Platform',
   supportEmail: '',
   colors: {
-    navy: '#082B4F',
-    blue: '#0B477A',
+    navy: '#0C3B82',
+    blue: '#0A84E8',
     teal: '#00C6C8',
     pale: '#F4FBFF',
     background: '#F4FBFF',

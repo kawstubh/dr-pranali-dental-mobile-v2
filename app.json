@@ -14,7 +14,7 @@
       "package": "com.drpranali.dental",
       "adaptiveIcon": {
         "foregroundImage": "./assets/patient-adaptive-foreground.png",
-        "backgroundColor": "#082B4F",
+        "backgroundColor": "#0C3B82",
         "monochromeImage": "./assets/patient-monochrome.png"
       }
     },
@@ -35,7 +35,8 @@
           "color": "#00C6C8"
         }
       ],
-      "expo-image"
+      "expo-image",
+      "expo-font"
     ],
     "extra": {
       "eas": {
