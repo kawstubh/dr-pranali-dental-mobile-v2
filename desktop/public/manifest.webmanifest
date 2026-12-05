@@ -1,14 +1,14 @@
 {
   "id": "/",
-  "name": "Oralyn Dental Care Portal",
+  "name": "Oralyn Dental Care Platform",
   "short_name": "Oralyn",
-  "description": "Secure dental clinic care, appointments and records from Dr. Pranali Dental Clinic.",
+  "description": "Secure access to appointments, patient records and coordinated dental practice workflows.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "any",
   "background_color": "#F4FBFF",
-  "theme_color": "#0C3B82",
+  "theme_color": "#082B4F",
   "lang": "en-IN",
   "icons": [
     {
@@ -21,7 +21,7 @@
       "src": "/oralyn-pwa-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ]
 }

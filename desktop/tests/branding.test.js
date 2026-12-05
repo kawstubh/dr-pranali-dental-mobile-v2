@@ -36,16 +36,16 @@ test("licensed display and body fonts are bundled locally with traceable source 
 });
 
 test("the approved Oralyn wordmark and app mark are used; provisional artwork is not shipped", () => {
-  for (const path of ["../public/oralyn-logo-approved.webp", "../public/oralyn-app-icon-approved.webp"]) {
+  for (const path of ["../public/oralyn-official-logo.png", "../public/oralyn-app-icon.png"]) {
     assert.ok(existsSync(new URL(path, import.meta.url)), path + " must exist");
     assert.ok(statSync(new URL(path, import.meta.url)).size > 1000);
   }
-  assert.ok(patientHome.includes('href="/oralyn-app-icon-approved.webp"'));
-  assert.match(main, /src="\/oralyn-logo-approved\.webp"/);
-  assert.match(html, /href="\/oralyn-app-icon-approved\.webp"/);
-  assert.doesNotMatch(main + html, /oralyn-app-icon\.png|oralyn-mark\.png|oralyn-logo-recovered\.jpg/);
+  assert.ok(patientHome.includes('href="/oralyn-app-icon.png"'));
+  assert.match(main, /src="\/oralyn-official-logo\.png"/);
+  assert.match(html, /href="\/oralyn-app-icon\.png"/);
+  assert.doesNotMatch(main + html, /oralyn-logo-approved\.webp|oralyn-mark\.png|oralyn-logo-recovered\.jpg/);
   assert.doesNotMatch(css, /\.brand img,\s*\.authbrand img\s*\{\s*display:\s*none/i);
-  assert.match(brandDoc, /Oralyn Investor Presentation_20261020_200633_0000\.pptx/);
+  assert.match(brandDoc, /Smart Dental Care For Healthier Smiles/);
   assert.match(brandDoc, /ppt\/media\/image1\.png/);
 });
 

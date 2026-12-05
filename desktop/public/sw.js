@@ -4,8 +4,8 @@ const SHELL = [
   "/manifest.webmanifest",
   "/oralyn-pwa-192.png",
   "/oralyn-pwa-512.png",
-  "/oralyn-logo-approved.webp",
-  "/oralyn-app-icon-approved.webp"
+  "/oralyn-app-icon.png",
+  "/oralyn-official-logo.png"
 ];
 
 self.addEventListener("install", (event) => {
