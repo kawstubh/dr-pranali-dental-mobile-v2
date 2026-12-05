@@ -1,9 +1,15 @@
 /* Oralyn approved full-image homepage hero.
-   Artwork remains at its native 1672:941 aspect ratio; no crop or internal re-layout. */
+   Artwork remains at its native 1672:941 aspect ratio; no crop or re-layout. */
 .oralyn-image-hero{position:relative;width:100%;margin:0;padding:0;line-height:0;overflow:hidden;background:#eaf8fb;scroll-margin-top:0}
 .oralyn-image-hero-art{display:block;width:100%;height:auto;max-width:none;margin:0;object-fit:contain}
 .oralyn-image-hotspots{position:absolute;inset:0;z-index:5;pointer-events:none}
-.oralyn-hotspot{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:var(--h);display:block;pointer-events:auto;border-radius:8px;background:transparent;outline-offset:2px}
-.oralyn-hotspot:hover{background:rgba(0,190,204,.08)}
-.oralyn-hotspot:focus-visible{outline:3px solid #007f9d;background:rgba(0,190,204,.12)}
-@media(prefers-reduced-motion:no-preference){.oralyn-hotspot{transition:background .15s ease}}
+.oralyn-hotspot{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:var(--h);display:block;pointer-events:auto;cursor:pointer;border-radius:12px;background:transparent;text-decoration:none;-webkit-tap-highlight-color:transparent;outline:none}
+.oralyn-hotspot::after{content:"";position:absolute;inset:2px;border:1px solid transparent;border-radius:inherit;background:transparent;opacity:0;pointer-events:none;transition:opacity .18s ease,box-shadow .18s ease,background .18s ease}
+.oralyn-hotspot:hover::after{opacity:1;background:rgba(0,185,195,.11);border-color:rgba(0,137,158,.5);box-shadow:0 4px 15px rgba(0,115,140,.16),inset 0 0 0 1px rgba(255,255,255,.45)}
+.oralyn-hotspot:active::after{opacity:1;background:rgba(0,158,176,.2);box-shadow:inset 0 2px 5px rgba(0,90,115,.16)}
+.oralyn-hotspot:focus-visible::after{opacity:1;border:2px solid #009eae;background:rgba(0,185,195,.09);box-shadow:0 0 0 3px rgba(0,185,195,.18)}
+.oralyn-hotspot-nav{border-radius:8px}
+.oralyn-hotspot-nav::after{inset:auto 3px 5px;height:2px;border:0;border-radius:2px;background:#00aebe;box-shadow:none}
+.oralyn-hotspot-nav:hover::after{border:0;background:#00aebe;box-shadow:0 1px 5px rgba(0,160,180,.25)}
+.oralyn-hotspot-nav:active::after{background:#007f91}
+@media(prefers-reduced-motion:reduce){.oralyn-hotspot::after{transition:none}}
