@@ -8,7 +8,7 @@
   "display": "standalone",
   "orientation": "any",
   "background_color": "#F4FBFF",
-  "theme_color": "#082B4F",
+  "theme_color": "#0A2850",
   "lang": "en-IN",
   "icons": [
     {
@@ -25,3 +25,4 @@
     }
   ]
 }
+

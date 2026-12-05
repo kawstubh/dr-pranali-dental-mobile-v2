@@ -1,4 +1,4 @@
-@font-face {
+﻿@font-face {
   font-family: "Plus Jakarta Sans";
   src: url("/fonts/PlusJakartaSans-Variable.ttf") format("truetype");
   font-style: normal;
@@ -19,7 +19,7 @@
   font-synthesis: none;
   --navy: #082b4f;
   --blue: #0b477a;
-  --teal: #00c6c8;
+  --teal: #00bfc2;
   --pale: #f4fbff;
   --line: #e2ebf3;
   --muted: #718398;
@@ -53,7 +53,7 @@ strong {
   width: 254px;
   position: fixed;
   inset: 0 auto 0 0;
-  background: #0c3b82;
+  background: #0a2850;
   color: #fff;
   padding: 25px 17px;
   display: flex;
@@ -338,7 +338,7 @@ main {
 .primary {
   border: 0;
   border-radius: 9px;
-  background: linear-gradient(100deg, #00bfc5, #0a84e8);
+  background: linear-gradient(100deg, #00bfc5, #087f9d);
   color: white;
   padding: 11px 16px;
   font-size: 11px;
@@ -465,10 +465,10 @@ main {
   border-radius: 5px;
 }
 .dot.teal {
-  background: #00c6c8;
+  background: #00bfc2;
 }
 .dot.blue {
-  background: #0a84e8;
+  background: #087f9d;
 }
 .dot.purple {
   background: #9c8be9;
@@ -645,7 +645,7 @@ td {
 }
 .tabs button.selected {
   color: #078fa4;
-  border-bottom: 2px solid #00c6c8;
+  border-bottom: 2px solid #00bfc2;
   font-weight: 800;
 }
 .schedule {
@@ -680,7 +680,7 @@ td {
 }
 .schedcard.blue {
   background: #edf6ff;
-  border-left: 3px solid #0a84e8;
+  border-left: 3px solid #087f9d;
 }
 .schedcard.purple {
   background: #f3f0ff;
@@ -828,7 +828,7 @@ td {
 }
 .workspace-summary code,
 .created-doctor code {
-  color: #0c3b82;
+  color: #0a2850;
   font-size: 10px;
   overflow-wrap: anywhere;
 }
@@ -1007,7 +1007,7 @@ td {
 .teeth button.chosen {
   border: 1px solid #00bfc5;
   background: #eafafa;
-  box-shadow: 0 0 0 2px #00c6c822;
+  box-shadow: 0 0 0 2px #00bfc222;
 }
 .teeth small {
   font-size: 8px;
@@ -1126,7 +1126,7 @@ td {
 }
 .heroart b {
   font-size: 19px;
-  color: #0c3b82;
+  color: #0a2850;
   line-height: 1.25;
 }
 .heroart small {
@@ -1344,7 +1344,7 @@ td {
   width: 11px;
   height: 11px;
   border-radius: 50%;
-  background: #00c6c8;
+  background: #00bfc2;
   margin-top: 24px;
   box-shadow: 0 0 0 5px #dff7f5;
 }
@@ -1636,7 +1636,7 @@ td {
   align-items: center;
   gap: 12px;
   margin-bottom: 38px;
-  color: #0c3b82;
+  color: #0a2850;
 }
 .authbrand img {
   width: 48px;
@@ -1768,7 +1768,7 @@ td {
 .servicegrid .service.selected {
   border-color: #00bdc4;
   background: #effbfb;
-  box-shadow: 0 0 0 2px #00c6c81a;
+  box-shadow: 0 0 0 2px #00bfc21a;
 }
 .servicegrid .service svg {
   width: 19px;
@@ -1895,7 +1895,7 @@ td {
 }
 .airesult-section h3 {
   margin: 0 0 8px;
-  color: #0c3b82;
+  color: #0a2850;
   font-size: 13px;
   line-height: 1.45;
 }
@@ -1941,7 +1941,7 @@ td {
 /* Oralyn Advanced Clinical Technology: light, spacious navigation and visible approved brand marks. */
 .sidebar {
   background: #FFFFFF;
-  color: #0C3B82;
+  color: #0A2850;
   border-right: 1px solid #E4EDF4;
   box-shadow: 8px 0 24px rgba(12, 59, 130, 0.035);
   overflow-y: auto;
@@ -1976,32 +1976,32 @@ td {
 .nav:hover { background: #F4FBFF; }
 .nav.active {
   background: linear-gradient(100deg, #DDF8F5, #E8F2FF);
-  color: #0C3B82;
-  box-shadow: inset 3px 0 #00C6C8;
+  color: #0A2850;
+  box-shadow: inset 3px 0 #00BFC2;
 }
 .nav i {
   background: #E6F2F8;
-  color: #0C3B82;
+  color: #0A2850;
 }
 .help {
   background: #F4FBFF;
   border-color: #DDEBF5;
-  color: #0C3B82;
+  color: #0A2850;
 }
 .help svg { color: #00AEB8; }
-.help b { color: #0C3B82; }
+.help b { color: #0A2850; }
 .help p { color: #70859A; }
 .user { border-top-color: #E6EEF5; }
 .user b { color: #193F66; }
 .user small { color: #7A8FA2; }
 .user > svg { color: #7C90A3; }
-.close { color: #0C3B82; }
+.close { color: #0A2850; }
 .authbrand {
   display: flex;
   align-items: center;
   justify-content: center;
   margin-bottom: 18px;
-  color: #0C3B82;
+  color: #0A2850;
 }
 .authbrand img {
   display: block;
@@ -2014,7 +2014,7 @@ td {
   .brand img { width: 112px; height: 110px; }
   .authbrand img { width: 144px; height: 142px; }
 }
-/* Oralyn accessibility typography pass ï¿½ comfortable reading defaults */
+/* Oralyn accessibility typography pass Ã¯Â¿Â½ comfortable reading defaults */
 :root { font-size: 16px; }
 body { font-size: 16px; line-height: 1.6; }
 .nav { font-size: 14px; line-height: 1.45; padding-top: 13px; padding-bottom: 13px; }
@@ -2048,7 +2048,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 }
 
 
-/* ORALYN HYBRID VISUAL SYSTEM ï¿½ rich, clinical motion for Doctor + Patient */
+/* ORALYN HYBRID VISUAL SYSTEM Ã¯Â¿Â½ rich, clinical motion for Doctor + Patient */
 :root {
   --oralyn-glow: rgba(0,198,200,.18);
   --oralyn-lift: 0 18px 42px rgba(12,59,130,.10);
@@ -2105,7 +2105,7 @@ main { background: transparent; }
   position: absolute;
   inset: 0 auto 0 0;
   width: 3px;
-  background: linear-gradient(180deg, #00c6c8, #0a84e8);
+  background: linear-gradient(180deg, #00bfc2, #087f9d);
   transform: scaleY(.25);
   transform-origin: bottom;
   opacity: .55;
@@ -2128,7 +2128,7 @@ main { background: transparent; }
   position: relative;
   overflow: hidden;
   background-size: 180% 100%;
-  background-image: linear-gradient(105deg, #00bfc5 0%, #0a84e8 52%, #00aeb8 100%);
+  background-image: linear-gradient(105deg, #00bfc5 0%, #087f9d 52%, #00aeb8 100%);
   box-shadow: 0 8px 20px rgba(0,153,190,.20);
   transition: transform .24s ease, box-shadow .24s ease, background-position .45s ease;
 }
@@ -2385,12 +2385,12 @@ button:active { transform: scale(.985); }
   .patient-clinic-switcher { max-width: 180px; }
 }
 
-/* ORALYN ï¿½ Direction D: Premium + Vibrant + Clinical */
+/* ORALYN Ã¯Â¿Â½ Direction D: Premium + Vibrant + Clinical */
 :root {
   --oralyn-violet: #7161e8;
   --oralyn-coral: #ff7c91;
-  --oralyn-aqua: #00c6c8;
-  --oralyn-sky: #0a84e8;
+  --oralyn-aqua: #00bfc2;
+  --oralyn-sky: #087f9d;
   --oralyn-ink: #12385f;
   --oralyn-surface: rgba(255,255,255,.94);
   --oralyn-elevated: 0 18px 48px rgba(28,65,112,.10);
@@ -2416,8 +2416,8 @@ body {
 }
 .nav.active {
   background: linear-gradient(105deg,rgba(0,198,200,.18),rgba(10,132,232,.13),rgba(113,97,232,.10));
-  color: #0c3b82;
-  box-shadow: inset 3px 0 #00c6c8, 0 7px 18px rgba(10,132,232,.07);
+  color: #0a2850;
+  box-shadow: inset 3px 0 #00bfc2, 0 7px 18px rgba(10,132,232,.07);
 }
 .nav.active::after {
   background: linear-gradient(90deg,transparent,rgba(255,255,255,.9),transparent);
@@ -2440,11 +2440,11 @@ body {
 .metric { position:relative; overflow:hidden; }
 .metric::before {
   content:""; position:absolute; inset:0 0 auto; height:4px;
-  background:linear-gradient(90deg,#00c6c8,#0a84e8,#7161e8,#ff7c91);
+  background:linear-gradient(90deg,#00bfc2,#087f9d,#7161e8,#ff7c91);
 }
 .metrichead i {
   color:#fff;
-  background:linear-gradient(140deg,#00c6c8,#0a84e8);
+  background:linear-gradient(140deg,#00bfc2,#087f9d);
   box-shadow:0 7px 16px rgba(10,132,232,.18);
 }
 .metric:nth-child(2) .metrichead i { background:linear-gradient(140deg,#7161e8,#9b76ed); }
@@ -2459,7 +2459,7 @@ body {
 }
 .clinicalpromo > svg { color:#0a9fae; }
 .primary {
-  background:linear-gradient(105deg,#00bfc5 0%,#0a84e8 48%,#7161e8 100%);
+  background:linear-gradient(105deg,#00bfc5 0%,#087f9d 48%,#7161e8 100%);
   box-shadow:0 9px 22px rgba(10,132,232,.22);
   border-radius:11px;
 }
@@ -2489,8 +2489,8 @@ body {
   background:linear-gradient(130deg,#e7fbf9,#edf5ff);
   box-shadow:0 0 0 3px rgba(0,198,200,.11),0 12px 25px rgba(10,132,232,.09);
 }
-.collection h2 { background:linear-gradient(90deg,#0c3b82,#0a84e8,#7161e8); -webkit-background-clip:text; background-clip:text; color:transparent; }
-.tabs button.selected { color:#0a84e8; border-bottom-color:#7161e8; }
+.collection h2 { background:linear-gradient(90deg,#0a2850,#087f9d,#7161e8); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.tabs button.selected { color:#087f9d; border-bottom-color:#7161e8; }
 .status { background:#edf7ff; color:#315d83; }
 .schedcard.teal { background:linear-gradient(100deg,#e5faf8,#effbff); }
 .schedcard.blue { background:linear-gradient(100deg,#eaf3ff,#f1f2ff); }
@@ -2544,7 +2544,7 @@ body {
   border: 0;
   border-radius: 9px;
   color: #fff;
-  background: #0c3b82;
+  background: #0a2850;
   font-weight: 700;
   font-size: 11px;
 }
@@ -2555,12 +2555,12 @@ body {
   font-size: 19px;
 }
 
-/* ORALYN FINAL OVERRIDE ï¿½ HYBRID VISUAL DIRECTION + RICH MOTION + READABLE TYPE */
+/* ORALYN FINAL OVERRIDE Ã¯Â¿Â½ HYBRID VISUAL DIRECTION + RICH MOTION + READABLE TYPE */
 :root {
   font-size: 17px;
   --oralyn-hybrid-ink: #12385f;
   --oralyn-hybrid-teal: #00aeb5;
-  --oralyn-hybrid-blue: #0a84e8;
+  --oralyn-hybrid-blue: #087f9d;
   --oralyn-hybrid-violet: #7161e8;
 }
 html { font-size: 17px; }
@@ -2601,7 +2601,7 @@ h3 { font-size: 18px !important; line-height: 1.35; }
 .nav:hover { transform: translateX(3px); background: #edf8fc; }
 .nav.active {
   background: linear-gradient(105deg,rgba(0,198,200,.18),rgba(10,132,232,.12),rgba(113,97,232,.09));
-  color: #0c3b82;
+  color: #0a2850;
   box-shadow: inset 3px 0 #00bfc5,0 7px 18px rgba(10,132,232,.07);
 }
 .topbar {
@@ -2634,7 +2634,7 @@ h3 { font-size: 18px !important; line-height: 1.35; }
 .metric::before {
   content: "";
   position: absolute; inset: 0 0 auto; height: 4px;
-  background: linear-gradient(90deg,#00c6c8,#0a84e8,#7161e8);
+  background: linear-gradient(90deg,#00bfc2,#087f9d,#7161e8);
 }
 .metrichead, .metrichead span { font-size: 14px !important; }
 .metric strong, .collection h2 { font-size: 30px !important; }
@@ -2652,7 +2652,7 @@ td { font-size: 14px !important; }
   min-height: 44px;
 }
 .primary {
-  background: linear-gradient(105deg,#00bfc5 0%,#0a84e8 58%,#7161e8 100%);
+  background: linear-gradient(105deg,#00bfc5 0%,#087f9d 58%,#7161e8 100%);
   box-shadow: 0 8px 20px rgba(10,132,232,.19);
   transition: transform .24s ease,box-shadow .24s ease,filter .24s ease;
 }
@@ -2715,14 +2715,14 @@ table, td { font-size: 15px !important; }
 .primary, .outline, .link, .tabs button { font-size: 16px !important; }
 .servicegrid button.service b { font-size: 17px !important; }
 
-/* ORALYN DESIGN SYSTEM ï¿½ THEME D / PREMIUM + VIBRANT + CLINICAL
+/* ORALYN DESIGN SYSTEM Ã¯Â¿Â½ THEME D / PREMIUM + VIBRANT + CLINICAL
    Coordinated Doctor + Patient surfaces; dynamic motion; accessible typography. */
 :root {
   color-scheme: light;
   --oralyn-ink: #12385f;
-  --oralyn-navy: #0c3b82;
+  --oralyn-navy: #0a2850;
   --oralyn-teal: #00b8bd;
-  --oralyn-blue: #0a84e8;
+  --oralyn-blue: #087f9d;
   --oralyn-violet: #7161e8;
   --oralyn-coral: #ff8299;
   --oralyn-mist: #f4fbff;
@@ -2918,7 +2918,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .patient-linked-clinic, .schedcard p, .workspace-row small { font-size: 14px !important; }
 
 
-/* ORALYN â€” Unified typography and layout pass (Nov 2026)
+/* ORALYN Ã¢â‚¬â€ Unified typography and layout pass (Nov 2026)
    One measured type scale; consistent rhythm across Doctor and Patient workspaces. */
 :root {
   --type-xs: 12px;
@@ -3173,7 +3173,7 @@ input, select, textarea,
   align-items: center;
   flex-wrap: wrap;
   gap: 12px;
-  color: #0c3b82;
+  color: #0a2850;
   font-size: 12px;
 }
 .message-meta time {
@@ -3258,7 +3258,7 @@ input, select, textarea,
 }
 
 
-/* ORALYN RESPONSIVE APPLICATION SHELL â€” mobile, tablet and desktop */
+/* ORALYN RESPONSIVE APPLICATION SHELL Ã¢â‚¬â€ mobile, tablet and desktop */
 .sidebar {
   overflow-x: hidden;
   overflow-y: auto;
@@ -3320,7 +3320,7 @@ table { max-width: 100%; }
     border: 1px solid #dce8f2;
     border-radius: 11px;
     background: #fff;
-    color: #0c3b82;
+    color: #0a2850;
   }
   .menu svg { width: 21px; height: 21px; }
   .close {
@@ -3333,7 +3333,7 @@ table { max-width: 100%; }
     border: 1px solid #dce8f2;
     border-radius: 10px;
     background: #fff;
-    color: #0c3b82;
+    color: #0a2850;
   }
   .brand { align-items: center; padding-bottom: 18px; }
   .brand img { width: auto; height: 54px; max-width: 168px; object-fit: contain; }
@@ -3539,7 +3539,7 @@ table { max-width: 100%; }
 }
 
 
-/* ORALYN PREMIUM DOCTOR SIGN-IN â€” approved brand assets, responsive split layout */
+/* ORALYN PREMIUM DOCTOR SIGN-IN Ã¢â‚¬â€ approved brand assets, responsive split layout */
 body:has(.oralyn-auth-layout) { background:#071f3b; }
 main.oralyn-auth-layout {
   margin:0 !important; min-height:100vh; width:100%; display:grid;
@@ -3579,7 +3579,7 @@ main.oralyn-auth-layout {
 .oralyn-auth-subtitle {text-align:center;color:#71859a;font-size:13px;margin:0 0 28px}
 .oralyn-field {display:flex;flex-direction:column;gap:8px;margin:0 0 18px;color:#183b5b;font-size:13px;font-weight:750}
 .oralyn-field input {width:100%;height:54px;border:1px solid #d7e4ef;border-radius:12px;background:#f8fbfe;padding:0 15px;color:#173653;font-size:14px;outline:none;transition:border-color .2s,box-shadow .2s}
-.oralyn-field input:focus {border-color:#0a84e8;box-shadow:0 0 0 4px rgba(10,132,232,.11)}
+.oralyn-field input:focus {border-color:#087f9d;box-shadow:0 0 0 4px rgba(10,132,232,.11)}
 .oralyn-field input::placeholder {color:#9aabba}
 .oralyn-password-wrap {display:flex;position:relative}
 .oralyn-password-wrap input {padding-right:65px}
@@ -3723,7 +3723,7 @@ main.oralyn-auth-layout {
 }
 
 
-/* ORALYN MOTION SYSTEM â€” restrained, high-performance CSS micro-interactions */
+/* ORALYN MOTION SYSTEM Ã¢â‚¬â€ restrained, high-performance CSS micro-interactions */
 @keyframes oralyn-enter {
   from { opacity:0; transform:translate3d(0,8px,0); }
   to { opacity:1; transform:translate3d(0,0,0); }
@@ -3812,7 +3812,7 @@ main.oralyn-auth-layout {
 }
 
 
-/* ORALYN DOCTOR PORTAL â€” single-viewport vector-first composition */
+/* ORALYN DOCTOR PORTAL Ã¢â‚¬â€ single-viewport vector-first composition */
 html:has(.oralyn-auth-layout), body:has(.oralyn-auth-layout), body:has(.oralyn-auth-layout) #root {
   width:100%;height:100%;min-height:0;margin:0;overflow:hidden;
 }
@@ -3892,7 +3892,7 @@ main.oralyn-auth-layout {
 .oralyn-input-wrap>svg,.oralyn-input-icon {position:absolute;left:14px;z-index:1;width:17px;height:17px;color:#8098ad;pointer-events:none;}
 .oralyn-field input {width:100%;height:clamp(46px,6.5vh,52px);border:1px solid #d9e5ef;border-radius:11px;background:#f9fbfd;padding:0 14px 0 42px;color:#173653;font-size:12px;outline:none;transition:border-color .24s,box-shadow .24s,background .24s;}
 .oralyn-password-wrap input {padding-left:42px;padding-right:66px;}
-.oralyn-field input:focus {border-color:#0a84e8;background:#fff;box-shadow:0 0 0 3px rgba(10,132,232,.11),0 5px 18px rgba(10,132,232,.06);}
+.oralyn-field input:focus {border-color:#087f9d;background:#fff;box-shadow:0 0 0 3px rgba(10,132,232,.11),0 5px 18px rgba(10,132,232,.06);}
 .oralyn-field input::placeholder {color:#9aabba;}
 .oralyn-password-toggle {position:absolute;right:8px;top:50%;transform:translateY(-50%);height:32px;padding:0 9px;border:0;border-radius:7px;background:transparent;color:#087bd2;font-size:11px;font-weight:750;}
 .oralyn-signin {position:relative;width:100%;height:clamp(48px,6.7vh,54px);margin-top:2px;padding:0 44px;border:0;border-radius:11px;background:linear-gradient(105deg,#087fe0,#0756c7);color:#fff;font-size:13px;font-weight:800;box-shadow:0 10px 23px rgba(7,105,207,.2);transition:transform .2s,box-shadow .2s;}
@@ -3946,7 +3946,7 @@ main.oralyn-auth-layout {
 }
 
 
-/* SUPPLIED REFERENCE MATCH â€” editorial clinic scene + focused Doctor sign-in */
+/* SUPPLIED REFERENCE MATCH Ã¢â‚¬â€ editorial clinic scene + focused Doctor sign-in */
 html:has(.oralyn-reference-layout),body:has(.oralyn-reference-layout),body:has(.oralyn-reference-layout) #root {
   width:100%;height:100%;min-height:0;margin:0;overflow:hidden;
 }
@@ -4455,9 +4455,10 @@ html:has(.shell),body:has(.shell),body:has(.shell) #root{width:100%;height:100%;
 
 
 /* Oralyn reference lockup: one horizontal master logo across all portals. */
-:root { --navy:#082B4F; --blue:#0B477A; --teal:#00C6C8; }
+:root { --navy:#082B4F; --blue:#0B477A; --teal:#00BFC2; }
 .sidebar { background:linear-gradient(165deg,#082B4F 0%,#071F3C 100%); }
 .brand img { width:168px !important; height:auto !important; max-height:56px; object-fit:contain; border-radius:0 !important; background:transparent !important; }
 .oralyn-approved-wordmark { width:clamp(160px,15vw,220px) !important; max-height:74px; object-fit:contain; }
 .oralyn-app-squircle { background:transparent !important; box-shadow:none !important; }
 .oralyn-app-squircle img { width:96px; height:96px; object-fit:contain; }
+

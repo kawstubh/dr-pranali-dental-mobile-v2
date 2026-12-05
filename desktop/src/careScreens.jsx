@@ -141,7 +141,7 @@ export function DoctorCareManagement({ page, token, activePatient, ping }) {
   }
 
   if (loading || loadedScope !== scopeKey) {
-    return <StateMessage>Loading this patient's protected clinic records…</StateMessage>;
+    return <StateMessage>Loading this patient's protected clinic recordsâ€¦</StateMessage>;
   }
 
   const patientLabel = activePatient.name || activePatient.id;
@@ -175,15 +175,15 @@ export function DoctorCareManagement({ page, token, activePatient, ping }) {
       <>
         <CareHeader eyebrow="CLINICAL CARE" title="Treatment plans" description={`Clinician-authored care plans for ${patientLabel}. Treatment plans remain private to the Doctor workspace; patient sharing is not enabled.`} action={<button className="outline" onClick={refresh}><RefreshCw size={16} /> Refresh</button>} />
         {error && <StateMessage error>{error}</StateMessage>}
-        {loading ? <StateMessage>Loading treatment plans from the clinic record…</StateMessage> : (
+        {loading ? <StateMessage>Loading treatment plans from the clinic recordâ€¦</StateMessage> : (
           <div className="care-grid">
             <section className="panel care-panel">
               <div className="care-panel-heading"><HeartPulse /><div><h2>Plans for this patient</h2><p>{plans.length} persistent plan{plans.length === 1 ? "" : "s"}</p></div></div>
               {plans.length ? plans.map((plan) => (
                 <article className="care-record" key={plan.id}>
-                  <div className="care-record-top"><div><b>{plan.title}</b><small>{plan.status.replaceAll("_", " ")} · Version {plan.version}</small></div><span className="care-pill private">{plan.patient_visible ? "Legacy share flag disabled" : "Clinic only"}</span></div>
+                  <div className="care-record-top"><div><b>{plan.title}</b><small>{plan.status.replaceAll("_", " ")} Â· Version {plan.version}</small></div><span className="care-pill private">{plan.patient_visible ? "Legacy share flag disabled" : "Clinic only"}</span></div>
                   {plan.summary && <p>{plan.summary}</p>}
-                  <ul>{(plan.items || []).map((item) => <li key={item.id}>{item.description}{item.tooth_fdi ? ` · Tooth ${item.tooth_fdi}` : ""}</li>)}</ul>
+                  <ul>{(plan.items || []).map((item) => <li key={item.id}>{item.description}{item.tooth_fdi ? ` Â· Tooth ${item.tooth_fdi}` : ""}</li>)}</ul>
                   {plan.patient_visible && <small className="care-hint">No patient access is available; this legacy visibility flag is ignored.</small>}
                 </article>
               )) : <StateMessage>No treatment plans have been created for this patient.</StateMessage>}
@@ -276,25 +276,25 @@ export function DoctorCareManagement({ page, token, activePatient, ping }) {
       <>
         <CareHeader eyebrow="PRACTICE FINANCE" title="Billing & invoices" description={`Persistent INR billing for ${patientLabel}. Totals are calculated by the clinic API, never by the browser.`} action={<button className="outline" onClick={refresh}><RefreshCw size={16} /> Refresh</button>} />
         {error && <StateMessage error>{error}</StateMessage>}
-        {loading ? <StateMessage>Loading invoices and receipts…</StateMessage> : (
+        {loading ? <StateMessage>Loading invoices and receiptsâ€¦</StateMessage> : (
           <div className="care-grid">
             <section className="panel care-panel">
               <div className="care-panel-heading"><Receipt /><div><h2>Patient invoices</h2><p>{invoices.length} persistent invoice{invoices.length === 1 ? "" : "s"}</p></div></div>
               {invoices.length ? invoices.map((invoice) => (
                 <article className="care-record" key={invoice.id}>
-                  <div className="care-record-top"><div><b>{invoice.invoice_number}</b><small>{invoice.status.replaceAll("_", " ")} · {dateLabel(invoice.created_at)}</small></div><strong>{inr(invoice.total_paise)}</strong></div>
+                  <div className="care-record-top"><div><b>{invoice.invoice_number}</b><small>{invoice.status.replaceAll("_", " ")} Â· {dateLabel(invoice.created_at)}</small></div><strong>{inr(invoice.total_paise)}</strong></div>
                   <div className="care-finance-row"><span>Paid {inr(invoice.paid_paise)}</span><span>Balance {inr(invoice.balance_paise)}</span></div>
-                  <ul>{(invoice.items || []).map((item) => <li key={item.id}>{item.description} · {inr(item.total_paise)}</li>)}</ul>
+                  <ul>{(invoice.items || []).map((item) => <li key={item.id}>{item.description} Â· {inr(item.total_paise)}</li>)}</ul>
                   {invoice.status === "draft" && <button className="primary" disabled={busy} onClick={() => issueInvoice(invoice)}>Issue invoice</button>}
                   {["issued", "partially_paid", "overdue"].includes(invoice.status) && (
                     <div className="care-receipt-form">
-                      <label>Amount received (₹)<input type="number" min="0.01" step="0.01" value={receiptDraft[invoice.id]?.amount || ""} onChange={(e) => setReceiptDraft((current) => ({ ...current, [invoice.id]: { ...current[invoice.id], amount: e.target.value } }))} /></label>
+                      <label>Amount received (â‚¹)<input type="number" min="0.01" step="0.01" value={receiptDraft[invoice.id]?.amount || ""} onChange={(e) => setReceiptDraft((current) => ({ ...current, [invoice.id]: { ...current[invoice.id], amount: e.target.value } }))} /></label>
                       <label>Method<select value={receiptDraft[invoice.id]?.method || "upi"} onChange={(e) => setReceiptDraft((current) => ({ ...current, [invoice.id]: { ...current[invoice.id], method: e.target.value } }))}><option value="upi">UPI</option><option value="cash">Cash</option><option value="bank_transfer">Bank transfer</option><option value="razorpay">Razorpay reference</option><option value="other">Other</option></select></label>
                       <label>Reference (optional)<input value={receiptDraft[invoice.id]?.reference || ""} onChange={(e) => setReceiptDraft((current) => ({ ...current, [invoice.id]: { ...current[invoice.id], reference: e.target.value } }))} maxLength={128} /></label>
                       <button className="outline" disabled={busy} onClick={() => recordReceipt(invoice)}>Record receipt</button>
                     </div>
                   )}
-                  {(invoice.receipts || []).map((receipt) => <small className="care-hint" key={receipt.id}>{receipt.receipt_number} · {inr(receipt.amount_paise)} · {receipt.method}</small>)}
+                  {(invoice.receipts || []).map((receipt) => <small className="care-hint" key={receipt.id}>{receipt.receipt_number} Â· {inr(receipt.amount_paise)} Â· {receipt.method}</small>)}
                 </article>
               )) : <StateMessage>No invoices have been created for this patient.</StateMessage>}
             </section>
@@ -302,7 +302,7 @@ export function DoctorCareManagement({ page, token, activePatient, ping }) {
               <div className="care-panel-heading"><Plus /><div><h2>Create an invoice</h2><p>Amounts are submitted in INR and calculated in integer paise by the server.</p></div></div>
               <form className="care-form" onSubmit={createInvoice}>
                 <label>Line item<input value={invoiceDescription} onChange={(e) => setInvoiceDescription(e.target.value)} required maxLength={300} placeholder="e.g. Professional cleaning" /></label>
-                <label>Amount (₹)<input type="number" min="0.01" step="0.01" value={invoiceAmount} onChange={(e) => setInvoiceAmount(e.target.value)} required /></label>
+                <label>Amount (â‚¹)<input type="number" min="0.01" step="0.01" value={invoiceAmount} onChange={(e) => setInvoiceAmount(e.target.value)} required /></label>
                 <label>Tax rate (%)<input type="number" min="0" max="28" step="0.01" value={taxPercent} onChange={(e) => setTaxPercent(e.target.value)} /></label>
                 <button className="primary" disabled={busy}><Plus size={16} /> Create draft invoice</button>
               </form>
@@ -397,9 +397,9 @@ export function DoctorCareManagement({ page, token, activePatient, ping }) {
       <div className="care-grid">
         <section className="panel care-panel">
           <div className="care-panel-heading"><FileText /><div><h2>Documents for this patient</h2><p>{documents.length} document{documents.length === 1 ? "" : "s"}</p></div></div>
-          {loading ? <StateMessage>Loading private document metadata…</StateMessage> : documents.length ? documents.map((document) => (
+          {loading ? <StateMessage>Loading private document metadataâ€¦</StateMessage> : documents.length ? documents.map((document) => (
             <article className="care-record" key={document.id}>
-              <div className="care-record-top"><div><b>{document.file_name}</b><small>{document.content_type} · {Math.ceil(document.size_bytes / 1024)} KB · {dateLabel(document.created_at)}</small></div><span className="care-pill private">{document.patient_visible ? "Legacy share flag disabled" : document.reviewed_at ? "Reviewed · clinic only" : document.status === "available" ? "Review required" : document.status.replaceAll("_", " ")}</span></div>
+              <div className="care-record-top"><div><b>{document.file_name}</b><small>{document.content_type} Â· {Math.ceil(document.size_bytes / 1024)} KB Â· {dateLabel(document.created_at)}</small></div><span className="care-pill private">{document.patient_visible ? "Legacy share flag disabled" : document.reviewed_at ? "Reviewed Â· clinic only" : document.status === "available" ? "Review required" : document.status.replaceAll("_", " ")}</span></div>
               <div className="care-actions">
                 {PRIVATE_DOCUMENTS_READY && document.status === "available" && <button className="outline" onClick={() => downloadDocument(document)}><Download size={15} /> Download</button>}
                 {PRIVATE_DOCUMENTS_READY && document.status === "available" && !document.reviewed_at && <button className="outline" disabled={busy} onClick={() => reviewDocument(document)}><ShieldCheck size={15} /> Mark as reviewed</button>}
@@ -408,12 +408,12 @@ export function DoctorCareManagement({ page, token, activePatient, ping }) {
           )) : <StateMessage>No documents have been uploaded for this patient.</StateMessage>}
         </section>
         <section className="panel care-panel">
-          <div className="care-panel-heading"><Upload /><div><h2>{PRIVATE_DOCUMENTS_READY ? "Upload a document" : "Document storage disabled"}</h2><p>{PRIVATE_DOCUMENTS_READY ? "PDF, JPEG, PNG or WebP · Maximum 10 MB" : "Uploads and sharing are unavailable in this environment"}</p></div></div>
+          <div className="care-panel-heading"><Upload /><div><h2>{PRIVATE_DOCUMENTS_READY ? "Upload a document" : "Document storage disabled"}</h2><p>{PRIVATE_DOCUMENTS_READY ? "PDF, JPEG, PNG or WebP Â· Maximum 10 MB" : "Uploads and sharing are unavailable in this environment"}</p></div></div>
           {PRIVATE_DOCUMENTS_READY ? (
             <>
               <form className="care-form" onSubmit={uploadDocument}>
                 <label>Choose file<input type="file" accept=".pdf,image/jpeg,image/png,image/webp" onChange={(e) => setUploadFile(e.target.files?.[0] || null)} /></label>
-                {uploadFile && <small className="care-hint">{uploadFile.name} · {Math.ceil(uploadFile.size / 1024)} KB</small>}
+                {uploadFile && <small className="care-hint">{uploadFile.name} Â· {Math.ceil(uploadFile.size / 1024)} KB</small>}
                 <button className="primary" disabled={busy || !uploadFile}><Upload size={16} /> Upload securely</button>
               </form>
               <StateMessage>Uploads remain private after verification. A doctor must explicitly review the file before the separate patient-sharing action becomes available.</StateMessage>
@@ -476,7 +476,7 @@ export function DoctorClinicalNotes({ token, activePatient }) {
   }
 
   if (loading || loadedScope !== scopeKey) {
-    return <StateMessage>Loading clinical notes for this patient…</StateMessage>;
+    return <StateMessage>Loading clinical notes for this patientâ€¦</StateMessage>;
   }
 
   const createNote = async (event) => {
@@ -532,7 +532,7 @@ export function DoctorClinicalNotes({ token, activePatient }) {
       <div className="care-grid">
         <section className="panel care-panel">
           <div className="care-panel-heading"><FileText /><div><h2>Clinical record</h2><p>{notes.length} persistent note{notes.length === 1 ? "" : "s"}</p></div></div>
-          {loading ? <StateMessage>Loading clinical notes…</StateMessage> : notes.length ? notes.map((note) => {
+          {loading ? <StateMessage>Loading clinical notesâ€¦</StateMessage> : notes.length ? notes.map((note) => {
             const draft = drafts[note.id] || {};
             const titleValue = draft.title ?? note.title;
             const contentValue = draft.content ?? note.content;
@@ -540,7 +540,7 @@ export function DoctorClinicalNotes({ token, activePatient }) {
             return (
               <article className="care-record" key={note.id}>
                 <div className="care-record-top">
-                  <div><b>{note.title}</b><small>Version {note.version} · Updated {dateLabel(note.updated_at)}</small></div>
+                  <div><b>{note.title}</b><small>Version {note.version} Â· Updated {dateLabel(note.updated_at)}</small></div>
                   <span className="care-pill private">{note.patient_visible ? "Legacy share flag disabled" : "Clinic only"}</span>
                 </div>
                 <label className="care-note-field">Title<input value={titleValue} maxLength={160} onChange={(event) => setDrafts((current) => ({ ...current, [note.id]: { ...current[note.id], title: event.target.value } }))} /></label>
@@ -641,7 +641,7 @@ export function PatientCommunication({ token, activePatient }) {
       <section className="panel communication-panel">
         <div className="care-panel-heading"><MessageCircle /><div><h2>Clinic conversation</h2><p>Plain-text messages. Documents use the separate private-file workflow.</p></div></div>
         <div className="message-list" aria-live="polite">
-          {loading || loadedScope !== scopeKey ? <StateMessage>Loading messages…</StateMessage> : messages.length ? messages.map((message) => {
+          {loading || loadedScope !== scopeKey ? <StateMessage>Loading messagesâ€¦</StateMessage> : messages.length ? messages.map((message) => {
             const own = message.sender_type === "doctor";
             return (
               <div className={own ? "message-row own" : "message-row"} key={message.id}>
@@ -655,10 +655,11 @@ export function PatientCommunication({ token, activePatient }) {
         </div>
         <form className="message-form" onSubmit={send}>
           <label className="sr-only" htmlFor="oralyn-message-draft">Write a message</label>
-          <textarea id="oralyn-message-draft" value={draft} onChange={(event) => setDraft(event.target.value)} maxLength={4000} rows={3} placeholder="Write a message to the patient…" />
-          <button className="primary" disabled={busy || loading || loadedScope !== scopeKey || !draft.trim()}><Send size={16} /> {busy ? "Sending…" : "Send message"}</button>
+          <textarea id="oralyn-message-draft" value={draft} onChange={(event) => setDraft(event.target.value)} maxLength={4000} rows={3} placeholder="Write a message to the patientâ€¦" />
+          <button className="primary" disabled={busy || loading || loadedScope !== scopeKey || !draft.trim()}><Send size={16} /> {busy ? "Sendingâ€¦" : "Send message"}</button>
         </form>
       </section>
     </>
   );
 }
+

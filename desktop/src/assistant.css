@@ -1,4 +1,4 @@
-@font-face{font-family:"Plus Jakarta Sans";src:url("/fonts/PlusJakartaSans-Variable.ttf") format("truetype");font-weight:200 800;font-display:swap}
+﻿@font-face{font-family:"Plus Jakarta Sans";src:url("/fonts/PlusJakartaSans-Variable.ttf") format("truetype");font-weight:200 800;font-display:swap}
 @font-face{font-family:"Playfair Display";src:url("/fonts/PlayfairDisplay-Variable.ttf") format("truetype");font-weight:400 900;font-display:swap}
 :root{font-family:"Plus Jakarta Sans",Arial,sans-serif;color:#173a57;background:#f4fbff}
 .assistant-shell{min-height:100vh;background:radial-gradient(circle at 90% 0%,rgba(0,198,200,.10),transparent 28%),#f4fbff}
@@ -85,3 +85,4 @@
  .assistant-auth-foot{margin-top:10px;font-size:10px}
  .assistant-back{margin-top:9px;font-size:12px}
 }
+

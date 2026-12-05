@@ -1,4 +1,4 @@
-﻿import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
   LayoutDashboard,
@@ -540,7 +540,7 @@ function LoginScreen({ loading, error, onLogin, onPatient, onAssistant }) {
       </section>
       <section className="oralyn-auth-panel oralyn-reference-panel" aria-label="Doctor sign in">
         <div className="oralyn-auth-card oralyn-reference-card">
-          <div className="oralyn-app-squircle" aria-label="Oralyn approved app icon"><img src="/oralyn-tooth-icon.png" alt="Oralyn tooth icon" /></div>
+          <div className="oralyn-app-squircle" aria-label="Oralyn approved app icon"><img src="/oralyn-official-logo.png" alt="Oralyn tooth icon" /></div>
           <span className="oralyn-auth-label">DOCTOR PORTAL</span>
           <h2>Oralyn Doctor</h2>
           <p className="oralyn-auth-subtitle">Sign in with your clinic-issued email and password.</p>
@@ -1688,6 +1688,7 @@ createRoot(document.getElementById("root")).render(
     )}
   </ErrorBoundary>,
 );
+
 
 
 
