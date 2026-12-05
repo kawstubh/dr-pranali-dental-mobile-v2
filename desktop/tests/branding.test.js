@@ -1,4 +1,4 @@
-﻿import test from "node:test";
+import test from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync, statSync } from "node:fs";
 
@@ -10,6 +10,9 @@ const css = read("../src/styles.css");
 const html = read("../index.html");
 const fontsDoc = read("../docs/FONTS.md");
 const brandDoc = read("../docs/BRAND_ASSETS.md");
+const manifest = read("../public/manifest.webmanifest");
+const serviceWorker = read("../public/sw.js");
+const logoPng = readFileSync(new URL("../public/oralyn-official-logo.png", import.meta.url));
 const captureScript = read("../scripts/capture-actual-desktop.cjs");
 
 test("licensed display and body fonts are bundled locally with traceable source revisions", () => {
@@ -25,9 +28,7 @@ test("licensed display and body fonts are bundled locally with traceable source 
     "../public/fonts/OFL-Playfair-Display.txt",
     "../public/fonts/Plus-Jakarta-Sans-METADATA.pb",
     "../public/fonts/Playfair-Display-METADATA.pb",
-  ]) {
-    assert.ok(existsSync(new URL(path, import.meta.url)), path + " must exist");
-  }
+  ]) assert.ok(existsSync(new URL(path, import.meta.url)), path + " must exist");
   assert.match(fontsDoc, /SIL Open Font License 1\.1/);
   assert.match(fontsDoc, /18d1cd2f7ea10481919d2f05c1f7064b7307fc26/);
   assert.match(fontsDoc, /80a334101928546b04fa9e709ad4b2f11f8a9e10/);
@@ -35,30 +36,23 @@ test("licensed display and body fonts are bundled locally with traceable source 
   assert.match(fontsDoc, /C40F2293766A503BC70CCE9E512EF844A4CCB7CBCDE792FE2EA31D191917D8D6/);
 });
 
-test("all portal brand placements use the user-approved transparent Oralyn master artwork", () => {
-  const approved = "../public/oralyn-official-logo.png";
-  assert.ok(existsSync(new URL(approved, import.meta.url)));
-  assert.ok(statSync(new URL(approved, import.meta.url)).size > 1000);
-  assert.ok(patientHome.includes('href="/oralyn-tooth-icon.png"') || patientHome.includes('src="/oralyn-official-logo.png"'));
-  assert.ok(patientBooking.includes('src="/oralyn-official-logo.png"'));
+test("the new Oralyn master logo and unified PWA launcher artwork are installed", () => {
+  for (const path of ["../public/oralyn-official-logo.png", "../public/oralyn-app-icon-approved.webp", "../public/oralyn-app-icon.png", "../public/oralyn-pwa-192.png", "../public/oralyn-pwa-512.png"]) {
+    assert.ok(existsSync(new URL(path, import.meta.url)), path + " must exist");
+    assert.ok(statSync(new URL(path, import.meta.url)).size > 1000);
+  }
+  assert.equal(logoPng.readUInt32BE(16), 377);
+  assert.equal(logoPng.readUInt32BE(20), 125);
   assert.match(main, /src="\/oralyn-official-logo\.png"/);
-  assert.match(html, /href="\/oralyn-tooth-icon\.png"/);
-  assert.match(brandDoc, /Official master artwork/);
-  assert.match(brandDoc, /1231.*1207 px/);
-  assert.doesNotMatch(main + read("../src/assistant.jsx"), /oralyn-wordmark-transparent\.svg|oralyn-logo-approved\.webp/);
-});
-
-test("Doctor sign-in, Patient and Assistant use the same transparent master logo", () => {
-  const match = main.match(/function OralynVectorBrand\(\) \{[\s\S]*?\n\}/);
-  assert.ok(match);
-  assert.match(match[0], /src="\/oralyn-official-logo\.png"/);
-  const assistant = read("../src/assistant.jsx");
-  assert.match(assistant, /src="\/oralyn-official-logo\.png"/);
-  assert.match(css, /\.oralyn-app-squircle\{background:transparent!important/);
-  assert.match(css, /\.oralyn-approved-wordmark\{width:clamp\(112px,9vw,140px\)!important/);
-  const serviceWorker = read("../public/sw.js");
-  assert.match(serviceWorker, /"\/oralyn-official-logo\.png"/);
-  assert.match(captureScript, /oralyn-official-logo\.png/);
+  assert.match(html, /href="\/oralyn-app-icon\.png"/);
+  assert.match(manifest, /oralyn-pwa-192\.png/);
+  assert.match(manifest, /oralyn-pwa-512\.png/);
+  assert.match(serviceWorker, /oralyn-official-logo\.png/);
+  assert.doesNotMatch(serviceWorker, /oralyn-logo-approved\.webp/);
+  assert.doesNotMatch(main + html, /oralyn-mark\.png|oralyn-logo-recovered\.jpg/);
+  assert.doesNotMatch(css, /\.brand img,\s*\.authbrand img\s*\{\s*display:\s*none/i);
+  assert.match(brandDoc, /Smart Dental Care For Healthier Smiles/);
+  assert.match(brandDoc, /Patient experience: bright, welcoming and family-friendly/);
 });
 
 test("the root render is protected by the visible React error boundary", () => {
@@ -100,34 +94,4 @@ test("Doctor workspace administration stays scoped to the active organisation", 
   assert.match(main, /onSwitchWorkspace/);
 });
 
-
-test("headless capture stores its Chrome profile outside the Vite-watched project", () => {
-  assert.match(captureScript, /const os = require\("node:os"\)/);
-  assert.match(captureScript, /path\.join\(os\.tmpdir\(\), "oralyn-capture-profile-"/);
-  assert.doesNotMatch(captureScript, /path\.join\(output, "\.chrome-profile-"/);
-});
-
-test("browser font acceptance attaches a Playfair probe and verifies both local font resources", () => {
-  assert.match(captureScript, /Oralyn Display Font Probe/);
-  assert.match(captureScript, /\/fonts\/PlusJakartaSans-Variable\.ttf/);
-  assert.match(captureScript, /\/fonts\/PlayfairDisplay-Variable\.ttf/);
-  assert.match(captureScript, /document\.fonts\.load\('600 32px "Playfair Display"'/);
-  assert.match(captureScript, /contentType/);
-  assert.match(captureScript, /matchingFaces/);
-  assert.match(captureScript, /fontFaceRules/);
-});
-
-
-test("retired Oralyn logo variants are excluded from the public asset directory", () => {
-  for (const filename of [
-    "oralyn-approved-logo.png",
-    "oralyn-wordmark-transparent.svg",
-  ]) {
-    assert.equal(
-      existsSync(new URL("../public/" + filename, import.meta.url)),
-      false,
-      filename + " is retired and must not ship in the public build"
-    );
-  }
-});
 

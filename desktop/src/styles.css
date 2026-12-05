@@ -1,4 +1,4 @@
-﻿@font-face {
+@font-face {
   font-family: "Plus Jakarta Sans";
   src: url("/fonts/PlusJakartaSans-Variable.ttf") format("truetype");
   font-style: normal;
@@ -17,8 +17,8 @@
   color: #16314c;
   background: #f4fbff;
   font-synthesis: none;
-  --navy: #0c3b82;
-  --blue: #0a84e8;
+  --navy: #082b4f;
+  --blue: #0b477a;
   --teal: #00c6c8;
   --pale: #f4fbff;
   --line: #e2ebf3;
@@ -4453,3 +4453,11 @@ html:has(.shell),body:has(.shell),body:has(.shell) #root{width:100%;height:100%;
  .shell>main>.content{min-height:0;overflow-y:auto;overflow-x:hidden;padding-top:18px!important;padding-bottom:calc(22px + env(safe-area-inset-bottom))!important}
 }
 
+
+/* Oralyn reference lockup: one horizontal master logo across all portals. */
+:root { --navy:#082B4F; --blue:#0B477A; --teal:#00C6C8; }
+.sidebar { background:linear-gradient(165deg,#082B4F 0%,#071F3C 100%); }
+.brand img { width:168px !important; height:auto !important; max-height:56px; object-fit:contain; border-radius:0 !important; background:transparent !important; }
+.oralyn-approved-wordmark { width:clamp(160px,15vw,220px) !important; max-height:74px; object-fit:contain; }
+.oralyn-app-squircle { background:transparent !important; box-shadow:none !important; }
+.oralyn-app-squircle img { width:96px; height:96px; object-fit:contain; }

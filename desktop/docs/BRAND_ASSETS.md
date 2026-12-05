@@ -1,12 +1,29 @@
-﻿# Oralyn brand asset provenance
+# Oralyn unified brand assets
 
-## Official master artwork
+## Master logo
+- The exact horizontal Oralyn logo in the supplied reference image is the source of truth.
+- Master file: public/oralyn-official-logo.png (377 Ã— 125 px).
+- Keep this full logo for portal headers, patient/doctor sign-in, documents and presentations.
+- Do not use a tooth-only icon where the full logo is required.
 
-The current approved Oralyn logo is the exact transparent master supplied by the user on 17 November 2026 (`oralyn-official-logo-transparent-clean.png`). It contains the blue/cyan tooth mark, Oralyn wordmark, and tagline “Smart Dental Care For Healthier Smiles”. Do not redraw, crop into a different logo, or substitute the tooth-only app icon where the full logo is required.
+## Palette and product roles
+- Deep navy: #082B4F.
+- Secondary navy: #0B477A.
+- Teal: #00C6C8.
+- Pale background: #F4FBFF.
+- Official tagline: Smart Dental Care For Healthier Smiles.
+- Patient experience: bright, welcoming and family-friendly.
+- Doctor: premium deep-navy clinical interface.
+- Assistant: same Oralyn identity, distinct staff role.
 
-- Full master: `public/oralyn-official-logo.png`
-- Original dimensions: 1231 × 1207 px (RGBA transparency)
-- SHA-256: `F0BFD671CA7CA8A0122F027A6E9B7F02B676CB7D98003B9ADF32227788CA6803`
+## App and web derivatives
+- Browser/PWA icons: public/oralyn-app-icon.png, public/oralyn-pwa-192.png, public/oralyn-pwa-512.png, public/favicon.ico.
+- Patient and Doctor launcher icons and splash assets live in their respective app asset folders.
+- All portals use /oralyn-official-logo.png as the master wordmark.
 
-`public/oralyn-app-icon-approved.webp` is for the compact app/favicon icon only. `public/oralyn-logo-approved.webp` is retired and must not be used in full-logo placements. The Dr Pranali Dental Clinic logo is separate and must never be substituted for Oralyn branding.
+## Safety and technical boundaries
+- Patient-facing surfaces do not offer AI diagnosis or self-diagnosis.
+- Clinical AI remains Doctor-only.
+- Assistant is a reception/staff role and does not receive Doctor clinical intelligence.
+- Preserve package IDs, bundle IDs, OAuth settings, signing configuration and authentication flows.
 

@@ -1,4 +1,4 @@
-import crypto from "node:crypto";
+﻿import crypto from "node:crypto";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -15,10 +15,10 @@ const app = fs.readFileSync(path.join(root, "src", "main.jsx"), "utf8");
 const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
 
 test("Oralyn manifest is installable and uses approved brand icon derivatives", () => {
-  assert.equal(manifest.name, "Oralyn Dental Care Portal");
+  assert.equal(manifest.name, "Oralyn Dental Care Platform");
   assert.equal(manifest.display, "standalone");
-  assert.equal(manifest.theme_color, "#0C3B82");
-  assert.deepEqual(manifest.icons.map((icon) => icon.sizes).sort(), ["512x512"]);
+  assert.equal(manifest.theme_color, "#082B4F");
+  assert.deepEqual(manifest.icons.map((icon) => icon.sizes).sort(), ["192x192", "512x512"]);
   for (const icon of manifest.icons) {
     const iconPath = path.join(root, "public", icon.src.replace(/^\//, ""));
     assert.ok(fs.statSync(iconPath).size > 1000);
@@ -130,3 +130,4 @@ test("build manifest stamps a unique service-worker cache before checksumming ou
     fs.rmSync(outputDir, { recursive: true, force: true });
   }
 });
+
