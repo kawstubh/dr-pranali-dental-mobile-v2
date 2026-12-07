@@ -599,7 +599,7 @@ const styles = StyleSheet.create({
   imageFallback:{backgroundColor:'#EAF5FF',alignItems:'center',justifyContent:'center',overflow:'hidden'},
   imageFallbackText:{fontSize:30,color:'#0B477A'},
   loginBrand:{alignItems:'center',marginTop:10,marginBottom:8},
-  loginBrandLogo:{width:220,height:74},
+  loginBrandLogo:{width:136,height:118},
   loginBrandName:{display:'none'},
   loginBrandClinic:{fontSize:9,fontWeight:'900',letterSpacing:2.4,color:'#0B477A',marginTop:2},
   patientLoginCard:{width:'100%',backgroundColor:'#FFFFFF',borderRadius:26,borderWidth:1,borderColor:'#DDEEF7',padding:20,marginTop:22,shadowColor:'#082B4F',shadowOpacity:0.07,shadowRadius:16,elevation:3},
@@ -616,7 +616,7 @@ const styles = StyleSheet.create({
   patientTrustLabel:{fontSize:9.5,fontWeight:'800',color:'#082B4F',textAlign:'center'},
 
   welcomeSafe:{flex:1,backgroundColor:'#F4FBFF'},
-  welcomeContent:{flexGrow:1,paddingHorizontal:22,paddingTop:12,paddingBottom:24,alignItems:'center',justifyContent:'center'},
+  welcomeContent:{flexGrow:1,width:'100%',maxWidth:520,alignSelf:'center',paddingHorizontal:22,paddingTop:12,paddingBottom:24,alignItems:'center',justifyContent:'center'},
   welcomeTop:{width:'100%',flexDirection:'row',alignItems:'center',justifyContent:'space-between'},
   brandBadge:{flexDirection:'row',alignItems:'center',gap:9},
   brandBadgeLogo:{width:42,height:42},
