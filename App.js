@@ -106,13 +106,13 @@ function WelcomeScreen({ onStart }) {
           <Text style={styles.loginBrandClinic}>SMART DENTAL CARE FOR HEALTHIER SMILES</Text>
         </View>
 
-        <Text style={styles.welcomeTitle}>Healthy Smiles</Text>
-        <Text style={styles.welcomeTitleBlue}>Happier Lives</Text>
-        <Text style={styles.welcomeSub}>Book appointments, follow your care and stay connected with your clinic.</Text>
+        <Text style={styles.welcomeTitle}>Your Smile</Text>
+        <Text style={styles.welcomeTitleBlue}>Our Care</Text>
+        <Text style={styles.welcomeSub}>Easy appointments, personalised care and a healthier smile for you and your family.</Text>
 
         <View style={styles.patientLoginCard}>
-          <Text style={styles.patientLoginHeading}>Welcome</Text>
-          <Text style={styles.patientLoginCopy}>Your family's dental care, all in one place.</Text>
+          <Text style={styles.patientLoginHeading}>Sign in to Oralyn</Text>
+          <Text style={styles.patientLoginCopy}>Continue with your account to book appointments, manage your profile and more.</Text>
           <Pressable disabled={googleBusy} onPress={googleLogin} style={[styles.googleButton, googleBusy && { opacity: 0.6 }]}>
             {googleBusy ? <ActivityIndicator color={COLORS.blue} /> : <><Text style={styles.googleMark}>G</Text><Text style={styles.googleButtonText}>Continue with Google</Text></>}
           </Pressable>
