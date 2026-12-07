@@ -1,15 +1,124 @@
-/* Oralyn approved full-image homepage hero.
-   Artwork remains at its native 1672:941 aspect ratio; no crop or re-layout. */
-.oralyn-image-hero{position:relative;width:100%;margin:0;padding:0;line-height:0;overflow:hidden;background:#eaf8fb;scroll-margin-top:0}
-.oralyn-image-hero-art{display:block;width:100%;height:auto;max-width:none;margin:0;object-fit:contain}
-.oralyn-image-hotspots{position:absolute;inset:0;z-index:5;pointer-events:none}
-.oralyn-hotspot{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:var(--h);display:block;pointer-events:auto;cursor:pointer;border-radius:12px;background:transparent;text-decoration:none;-webkit-tap-highlight-color:transparent;outline:none}
-.oralyn-hotspot::after{content:"";position:absolute;inset:2px;border:1px solid transparent;border-radius:inherit;background:transparent;opacity:0;pointer-events:none;transition:opacity .18s ease,box-shadow .18s ease,background .18s ease}
-.oralyn-hotspot:hover::after{opacity:1;background:rgba(0,185,195,.11);border-color:rgba(0,137,158,.5);box-shadow:0 4px 15px rgba(0,115,140,.16),inset 0 0 0 1px rgba(255,255,255,.45)}
-.oralyn-hotspot:active::after{opacity:1;background:rgba(0,158,176,.2);box-shadow:inset 0 2px 5px rgba(0,90,115,.16)}
-.oralyn-hotspot:focus-visible::after{opacity:1;border:2px solid #009eae;background:rgba(0,185,195,.09);box-shadow:0 0 0 3px rgba(0,185,195,.18)}
-.oralyn-hotspot-nav{border-radius:8px}
-.oralyn-hotspot-nav::after{inset:auto 3px 5px;height:2px;border:0;border-radius:2px;background:#00aebe;box-shadow:none}
-.oralyn-hotspot-nav:hover::after{border:0;background:#00aebe;box-shadow:0 1px 5px rgba(0,160,180,.25)}
-.oralyn-hotspot-nav:active::after{background:#007f91}
-@media(prefers-reduced-motion:reduce){.oralyn-hotspot::after{transition:none}}
+/* Oralyn reference-led responsive platform hero */
+:root{--or-navy:#092b52;--or-teal:#08b9bd;--or-aqua:#36d7d0;--or-ink:#10284a}
+.oralyn-platform-hero{position:relative;isolation:isolate;overflow:hidden;padding:34px 0 46px;background:radial-gradient(ellipse at 84% 0%,#b8f7f2 0,transparent 38%),linear-gradient(120deg,#fff 0%,#f8fcff 54%,#e8fbfa 100%);color:var(--or-ink)}
+.oralyn-platform-hero:before{content:"";position:absolute;z-index:-1;right:-12%;top:-45%;width:65%;height:90%;border-radius:50%;background:linear-gradient(140deg,#11c8c6,#087f9d);filter:blur(1px);opacity:.9}
+.oralyn-platform-hero .or-wrap{width:min(1480px,calc(100% - 64px));margin:auto}
+.or-brandbar{display:flex;align-items:center;justify-content:space-between;gap:28px;margin-bottom:34px}
+.or-brandlock{display:flex;align-items:center;gap:22px;min-width:0}
+.or-brandlock img{width:310px;max-height:110px;object-fit:contain;object-position:left center}
+.or-brandline{width:1px;height:78px;background:#0d2d5128}
+.or-brandtag{font-size:clamp(17px,2vw,27px);font-weight:650;line-height:1.15;color:#101f3b;max-width:210px}
+.or-featurebar{display:grid;grid-template-columns:repeat(6,minmax(90px,1fr));gap:10px;padding:14px 18px;border:1px solid #ffffff65;border-radius:28px;background:linear-gradient(110deg,#073c60,#075875);box-shadow:0 16px 38px #06345225;color:white}
+.or-feature{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;text-align:center;font-size:12px;font-weight:650;white-space:nowrap}
+.or-feature svg{width:32px;height:32px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.or-showcase{display:grid;grid-template-columns:minmax(260px,.88fr) minmax(460px,1.15fr) minmax(420px,1.25fr);align-items:center;gap:24px}
+.or-intro h1{font-size:clamp(34px,3.1vw,49px);line-height:1.13;letter-spacing:-.04em;color:#0a2850;margin:0 0 20px;font-weight:800}
+.or-intro p{font-size:clamp(16px,1.35vw,21px);line-height:1.48;color:#1d293b;margin:0;max-width:430px}
+.or-app-icons{display:flex;gap:15px;align-items:flex-start;margin-top:46px}
+.or-app-icon{width:clamp(84px,7.8vw,124px);text-align:center;font-weight:750;font-size:13px;color:#111827}
+.or-app-icon img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:22px;box-shadow:0 12px 25px #0b315526;margin-bottom:10px}
+.or-devices{display:flex;justify-content:center;align-items:center;gap:14px;min-width:0}
+.or-phone{width:min(46%,235px);padding:8px;border:4px solid #111923;border-radius:34px;background:#111923;box-shadow:0 18px 34px #061e3830;overflow:hidden}
+.or-phone img{display:block;width:100%;height:auto;aspect-ratio: .49;object-fit:cover;border-radius:22px}
+.or-phone.doctor{background:#081c35;border-color:#172b44}
+.or-phone-label{margin:12px auto 0;padding:9px 12px;border-radius:22px;background:linear-gradient(100deg,#0a4267,#087e9b);color:#fff;text-align:center;font-size:12px;font-weight:750;max-width:230px}
+.or-webshow{min-width:0}
+.or-laptop{padding:10px 10px 14px;border:2px solid #273746;border-radius:15px 15px 8px 8px;background:#1c2b3a;box-shadow:0 20px 38px #0a2a4329}
+.or-browser{background:#fff;border-radius:5px;overflow:hidden;min-height:255px}
+.or-browser-top{height:34px;display:flex;align-items:center;gap:7px;padding:0 12px;background:#f5f8fa;border-bottom:1px solid #e3ebf1;font-size:9px;color:#64748b}
+.or-browser-top i{width:7px;height:7px;border-radius:50%;background:#b9c9d4}
+.or-browser-body{padding:22px 20px;background:linear-gradient(125deg,#f6ffff,#fff 62%,#e4f7f6);min-height:255px}
+.or-browser-brand{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:9px;font-weight:800;color:#0b3156}
+.or-browser-brand img{width:100px;height:32px;object-fit:contain;object-position:left center}
+.or-browser-head{font-size:clamp(19px,1.9vw,28px);line-height:1.12;font-weight:850;color:#09284c;margin:20px 0 8px;max-width:330px}
+.or-browser-copy{font-size:10px;color:#31465a;line-height:1.6}
+.or-browser-actions{display:flex;gap:8px;margin-top:14px}
+.or-browser-actions span{padding:7px 12px;border-radius:5px;background:#078f91;color:#fff;font-size:9px;font-weight:800}
+.or-browser-actions span+span{background:white;border:1px solid #0b777f;color:#0b5369}
+.or-laptop-base{height:12px;margin:0 -18px;background:linear-gradient(#dce5eb,#738494 55%,#d7e0e6);clip-path:polygon(4% 0,96% 0,100% 100%,0 100%)}
+.or-web-caption{text-align:center;margin:13px 0 0;color:#0a2850;font-weight:800;font-size:17px}
+.or-web-caption small{display:block;color:#263b50;font-size:12px;font-weight:500}
+.or-capability-row{display:grid;grid-template-columns:repeat(6,1fr);gap:9px;margin-top:22px}
+.or-capability{padding:12px 6px;border:1px solid #dce8ed;border-radius:13px;background:#ffffffd9;box-shadow:0 8px 16px #0b31520b;text-align:center;color:#0d3458;font-size:10px;font-weight:750;line-height:1.25}
+.or-capability b{display:block;color:#0aa2a4;font-size:25px;margin-bottom:5px}
+.or-doc-outcomes{display:grid;grid-template-columns:2.2fr 1fr;gap:22px;margin-top:28px}
+.or-docs{padding:18px;border-radius:18px;background:linear-gradient(110deg,#e9f6f8,#f4fbfc);border:1px solid #d8e9ec}
+.or-docs h2,.or-outcomes h2{font-size:21px;line-height:1.2;color:#0a2850;margin:0 0 14px}
+.or-doc-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.or-doc-card{min-height:105px;padding:12px;border:1px solid #d8e3e9;border-radius:10px;background:#fff;box-shadow:0 6px 13px #0b31520b}
+.or-doc-card img{width:90px;height:24px;object-fit:contain;object-position:left center;margin-bottom:8px}
+.or-doc-card b{display:block;font-size:12px;line-height:1.25;color:#102c50}
+.or-doc-card small{display:block;margin-top:6px;font-size:8px;color:#617487}
+.or-outcomes{padding:12px 4px}
+.or-outcomes ul{list-style:none;padding:0;margin:0;display:grid;gap:13px}
+.or-outcomes li{display:flex;gap:9px;align-items:flex-start;color:#14243a;font-size:12px;line-height:1.4;font-weight:600}
+.or-outcomes li:before{content:"\2713";flex:0 0 21px;width:21px;height:21px;display:grid;place-items:center;border-radius:50%;background:#0aa0a1;color:#fff;font-weight:900}
+@media(max-width:1120px){.or-brandbar{align-items:flex-start;flex-direction:column}.or-featurebar{width:100%}.or-showcase{grid-template-columns:.8fr 1.2fr}.or-webshow{grid-column:1/-1;max-width:760px;width:100%;margin:15px auto 0}.or-doc-outcomes{grid-template-columns:1fr}.or-outcomes ul{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:680px){.oralyn-platform-hero:before{display:none}.oralyn-platform-hero{padding:22px 0 32px}.oralyn-platform-hero .or-wrap{width:calc(100% - 28px)}.or-brandbar{gap:15px;margin-bottom:24px}.or-brandlock{gap:12px}.or-brandlock img{width:190px;max-height:72px}.or-brandline{height:55px}.or-brandtag{font-size:15px}.or-featurebar{grid-template-columns:repeat(3,1fr);gap:12px 5px;padding:12px 8px;border-radius:18px}.or-feature{font-size:10px}.or-feature svg{width:25px;height:25px}.or-showcase{grid-template-columns:1fr;gap:24px}.or-intro h1{font-size:36px}.or-intro p{font-size:16px}.or-app-icons{margin-top:22px;gap:12px}.or-app-icon{width:88px;font-size:11px}.or-app-icon img{border-radius:16px}.or-devices{gap:9px;align-items:flex-start}.or-phone{width:calc(50% - 5px);max-width:210px;padding:5px;border-radius:26px;border-width:3px}.or-phone img{border-radius:19px}.or-phone-label{font-size:10px;padding:8px 5px}.or-webshow{grid-column:auto;margin:0}.or-browser-body{padding:15px;min-height:215px}.or-browser{min-height:215px}.or-browser-head{font-size:22px}.or-capability-row{grid-template-columns:repeat(3,1fr);gap:7px;margin-top:16px}.or-capability{font-size:9px;padding:10px 4px}.or-capability b{font-size:22px}.or-doc-outcomes{margin-top:20px;gap:14px}.or-docs{padding:13px}.or-docs h2,.or-outcomes h2{font-size:18px}.or-doc-cards{grid-template-columns:repeat(2,1fr)}.or-doc-card{min-height:95px}.or-outcomes ul{grid-template-columns:1fr}.or-outcomes li{font-size:11px}}
+/* Oralyn reference identity alignment: tooth/cross mark, navy and teal */
+.or-brandlock img{width:clamp(250px,26vw,360px);height:110px;max-height:110px;object-fit:contain;object-position:left center}
+.or-brandlock{gap:16px}
+.or-brandtag{font-weight:700;color:#0a2850}
+.or-featurebar{background:linear-gradient(110deg,#0a2850,#087f9d);border-color:#8be9e3}
+.or-phone{border-color:#0a2850}
+.or-phone.doctor{border-color:#07182b;background:#07182b}
+.or-phone-label{background:linear-gradient(100deg,#0a2850,#087f9d)}
+.or-docs{background:linear-gradient(110deg,#e8f9f9,#f6fbff);border-color:#cfe8e8}
+.or-capability b{color:#00aeb2}
+@media(max-width:680px){.or-brandlock img{width:190px;height:72px}.or-brandtag{font-size:14px}}
+
+/* Final layout repair: keep both phone screens full-size and launcher marks legible. */
+.or-devices{display:flex;align-items:flex-start;justify-content:center;gap:18px}
+.or-devices>div{flex:1 1 0;min-width:0;max-width:250px}
+.or-phone{width:100%;max-width:235px;margin:0 auto;padding:7px;box-sizing:border-box}
+.or-phone img{width:100%;height:auto;aspect-ratio:390 / 844;object-fit:contain;display:block}
+.or-phone-label{width:100%;box-sizing:border-box;max-width:235px}
+.or-app-icon img{object-fit:contain;background:#07192d;padding:0;box-sizing:border-box}
+.or-app-icon:nth-child(3) img{background:#fff}
+.or-outcomes li:before{content:"\2713";font-family:Arial,sans-serif;font-size:13px;line-height:1}
+@media(max-width:1120px){.or-devices>div{max-width:250px}}
+@media(max-width:680px){
+ .or-devices{gap:10px}
+ .or-devices>div{max-width:calc(50% - 5px)}
+ .or-phone{width:100%;max-width:210px;padding:5px}
+ .or-phone-label{max-width:210px}
+ .or-app-icon{width:88px}
+}
+ 
+/* Capability strip: real vector symbols, six compact cards without horizontal spill. */
+.or-capability-row{grid-template-columns:repeat(6,minmax(0,1fr));min-width:0;width:100%;gap:7px}
+.or-capability{min-width:0;overflow:hidden;padding:11px 3px;font-size:10px;overflow-wrap:anywhere}
+.or-capability b{height:29px;display:flex;align-items:center;justify-content:center;margin-bottom:5px}
+.or-capability b svg{width:24px;height:24px;fill:none;stroke:#00aeb2;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:680px){.or-capability-row{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.or-capability{font-size:10px;padding:10px 3px}}
+
+/* Dark Doctor App card mirrors the navy clinician workspace. */
+.access-doctor .doctor-screen {
+  background: linear-gradient(180deg, #0C3B82 0%, #07182B 100%);
+  color: #F4FBFF;
+}
+.access-doctor .ios-greeting small,
+.access-doctor .ios-appointment span,
+.access-doctor .ios-appointment small,
+.access-doctor .ios-bottom span {
+  color: rgba(244, 251, 255, .78);
+}
+.access-doctor .ios-appointment {
+  background: rgba(255, 255, 255, .10);
+  border: 1px solid rgba(255, 255, 255, .18);
+  color: #F4FBFF;
+}
+.access-doctor .ios-shortcuts i {
+  background: rgba(255, 255, 255, .12);
+  color: #F4FBFF;
+}
+.access-doctor .ios-bottom {
+  background: rgba(0, 198, 200, .14);
+  color: #F4FBFF;
+}
+
+/* Use a verified live Doctor portal capture in the laptop preview, not a fabricated marketing screen. */
+.or-browser-body{padding:0!important;min-height:0!important;background:#07182b!important;overflow:hidden}
+.or-live-portal-screen{display:block;width:100%;height:310px;object-fit:cover;object-position:center 24%;max-width:none}
+@media(max-width:1050px){.or-live-portal-screen{height:270px}}
+@media(max-width:680px){.or-live-portal-screen{height:225px}}
