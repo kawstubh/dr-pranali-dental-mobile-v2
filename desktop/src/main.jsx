@@ -526,29 +526,53 @@ function LoginScreen({ loading, error, onLogin, onPatient, onAssistant }) {
   const [busy, setBusy] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   return (
-    <main className="authscreen">
-      <section className="authcard" aria-label="Doctor sign in">
-        <div className="authbrand">
-          <img src="/oralyn-official-logo.png" alt="Oralyn" />
-          <div><b>Oralyn</b><small>SMART DENTAL CARE FOR HEALTHIER SMILES</small></div>
+    <main className="oralyn-auth-layout oralyn-reference-layout">
+      <section className="oralyn-auth-story oralyn-reference-story" aria-label="About Oralyn">
+        <div className="oralyn-reference-atmosphere" />
+        <header className="oralyn-auth-brand"><OralynVectorBrand /></header>
+        <div className="oralyn-reference-clinic-art" aria-hidden="true" />
+        <div className="oralyn-auth-copy">
+          <span className="oralyn-auth-kicker">DENTAL CLINIC MANAGEMENT</span>
+          <h1>Smarter dental care,<br/><em>beautifully organized.</em></h1>
+          <div className="oralyn-reference-swoosh" />
+          <p className="oralyn-auth-intro">Manage appointments, patients, treatment plans, and clinic workflows in one secure workspace.</p>
+          <div className="oralyn-auth-features" aria-label="Oralyn features">
+            <article><span className="oralyn-feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2" fill="none" stroke="currentColor" strokeWidth="1.7"/><path d="M7 2v5M17 2v5M3 9h18M7 13h3M14 13h3M7 17h3" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"/></svg></span><b>Appointments</b></article>
+            <article><span className="oralyn-feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3" fill="none" stroke="currentColor" strokeWidth="1.7"/><path d="M3 20c0-3.5 2.3-5.5 6-5.5s6 2 6 5.5M16 8a3 3 0 1 1 0 6M17 16c2.5.4 4 1.7 4 4" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"/></svg></span><b>Patients</b></article>
+            <article><span className="oralyn-feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C8 0 3 3 3 8c0 4 3 7 4 10 1 3 3 4 4 1l1-4 1 4c1 3 3 2 4-1 1-3 4-6 4-10 0-5-5-8-9-5Z" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round"/></svg></span><b>Treatment plans</b></article>
+            <article><span className="oralyn-feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5ZM3 13l9 5 9-5M3 17l9 5 9-5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round"/></svg></span><b>Clinic workflows</b></article>
+          </div>
         </div>
-        <span className="oralyn-auth-label">DOCTOR PORTAL</span>
-        <h1>Welcome back</h1>
-        <p>Sign in with your clinic-issued email and password.</p>
-        {error && <div className="autherror" role="alert">{error}</div>}
-        <form onSubmit={async (event) => {
-          event.preventDefault();
-          setBusy(true);
-          try { await onLogin(email, password); } finally { setBusy(false); }
-        }}>
-          <label>Clinic email<input type="email" autoComplete="username" required value={email} placeholder="doctor@clinic.com" onChange={(event) => setEmail(event.target.value)} /></label>
-          <label>Password<input type={showPassword ? "text" : "password"} autoComplete="current-password" required value={password} placeholder="Enter your password" onChange={(event) => setPassword(event.target.value)} /></label>
-          <button className="primary" disabled={busy || loading}>{(busy || loading) ? "Signing in…" : "Sign in securely"}</button>
-        </form>
-        <div className="disclaimer">Access is managed by your clinic administrator. Public sign-up is disabled.</div>
-        <button className="patientlink" onClick={onAssistant}>Clinic Assistant sign in →</button>
-        <button className="patientlink" onClick={onPatient}>Patient services &amp; appointment requests →</button>
-        <small className="authfoot">Secure clinic access · Oralyn</small>
+        <footer className="oralyn-auth-footnote"><span className="oralyn-footnote-dot"/> A clearer view of your clinic. A more connected way to care.</footer>
+      </section>
+      <section className="oralyn-auth-panel oralyn-reference-panel" aria-label="Doctor sign in">
+        <div className="oralyn-auth-card oralyn-reference-card">
+          <div className="oralyn-app-squircle" aria-label="Oralyn approved app icon"><img src="/oralyn-app-icon.png" alt="Oralyn app icon" /></div>
+          <span className="oralyn-auth-label">DOCTOR PORTAL</span>
+          <h2>Oralyn Doctor</h2>
+          <p className="oralyn-auth-subtitle">Sign in with your clinic-issued email and password.</p>
+          {error && <div className="autherror" role="alert">{error}</div>}
+          <form onSubmit={async (e) => {
+            e.preventDefault(); setBusy(true);
+            try { await onLogin(email, password); } finally { setBusy(false); }
+          }}>
+            <label className="oralyn-field"><span>Clinic email</span>
+              <span className="oralyn-input-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" strokeWidth="1.7"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"/></svg>
+              <input type="email" autoComplete="username" required value={email} placeholder="doctor@clinic.com" onChange={(e) => setEmail(e.target.value)} /></span>
+            </label>
+            <label className="oralyn-field"><span>Password</span>
+              <span className="oralyn-password-wrap"><svg className="oralyn-input-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2" fill="none" stroke="currentColor" strokeWidth="1.7"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"/></svg>
+                <input type={showPassword ? "text" : "password"} autoComplete="current-password" required value={password} placeholder="Enter your password" onChange={(e) => setPassword(e.target.value)} />
+                <button type="button" className="oralyn-password-toggle" onClick={() => setShowPassword(v => !v)} aria-label={showPassword ? "Hide password" : "Show password"}>{showPassword ? "Hide" : "Show"}</button>
+              </span>
+            </label>
+            <button className="oralyn-signin" disabled={busy || loading}>{(busy || loading) && <span className="oralyn-spinner" aria-hidden="true" />}{busy || loading ? "Signing in securely…" : "Sign in"}</button>
+          </form>
+          <div className="oralyn-auth-divider"><span>SECURE CLINIC ACCESS</span></div>
+          <div className="oralyn-reference-admin-note">Your account is issued and managed by your clinic administrator. Public sign-up is disabled.</div>
+          <button className="oralyn-team-link" onClick={onAssistant}>Clinic Assistant sign in <span>→</span></button>
+          <button className="oralyn-patient-link" onClick={onPatient}>Patient services &amp; appointment requests <span>→</span></button>
+        </div>
       </section>
     </main>
   );
