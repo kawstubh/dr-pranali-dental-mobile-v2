@@ -435,20 +435,64 @@ export default function AssistantApp() {
 
   if (!token || !user) {
     return (
-      <main className="assistant-shell assistant-auth-shell">
-        <section className="assistant-auth-card">
-          <img className="assistant-logo" src="/oralyn-official-logo.png" alt="Oralyn official wordmark" />
-          <div className="assistant-eyebrow">RECEPTION ACCESS</div>
-          <h1>Clinic Assistant</h1>
-          <p className="assistant-intro">Sign in to manage patient contact intake and appointment coordination. Clinical records and clinical intelligence remain restricted to Doctors.</p>
-          <ErrorMessage>{error}</ErrorMessage>
-          <form onSubmit={signIn}>
-            <label>Email address<input type="email" autoComplete="username" required value={email} onChange={(event) => setEmail(event.target.value)} /></label>
-            <label>Password<input type="password" autoComplete="current-password" required value={password} onChange={(event) => setPassword(event.target.value)} /></label>
-            <button className="assistant-primary" type="submit" disabled={loginBusy}>{loginBusy ? "Signing in…" : "Sign in securely"}</button>
-          </form>
-          <div className="assistant-auth-foot"><ShieldCheck size={16} /> Separate staff role · Server-verified clinic access</div>
-          <a className="assistant-back" href="/">Back to Doctor sign in</a>
+      <main className="oralyn-auth-layout oralyn-reference-layout assistant-reference-layout">
+        <section className="oralyn-auth-story oralyn-reference-story" aria-label="About Oralyn">
+          <div className="oralyn-reference-atmosphere" />
+          <header className="oralyn-auth-brand">
+            <div className="oralyn-vector-brand" aria-label="Oralyn — Smart Dental Care for Healthier Smiles">
+              <img className="oralyn-approved-wordmark" src="/oralyn-official-logo.png" alt="Oralyn — Smart Dental Care for Healthier Smiles" />
+            </div>
+          </header>
+          <div className="oralyn-reference-clinic-art" aria-hidden="true">
+            <svg className="oralyn-clinic-illustration" viewBox="0 0 700 760">
+              <defs><linearGradient id="assistant-chair" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#F8FDFF"/><stop offset=".55" stopColor="#D8EAF5"/><stop offset="1" stopColor="#7FAACB"/></linearGradient><linearGradient id="assistant-seat" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#19B9F0"/><stop offset="1" stopColor="#0756B8"/></linearGradient></defs>
+              <path d="M330 0H700V760H210L260 600 300 380Z" fill="#a9e9ff" opacity=".25"/>
+              <path d="M370 0V570M540 0V570M370 180H700" stroke="#B7E8FF" strokeOpacity=".35" strokeWidth="3"/>
+              <path d="M455 82c-42-28-87-2-86 47 1 35 20 62 34 83 10 17 14 34 15 54 2 25 18 31 28 12l10-26 10 26c10 19 26 13 28-12 1-20 5-37 15-54 14-21 33-48 34-83 1-49-44-75-88-47Z" fill="none" stroke="#B5F3FF" strokeWidth="6"/>
+              <path d="M535 270h150l-28 23H540l-48 68-24-13 54-78Z" fill="#DCEFF8" stroke="#75B4D9" strokeWidth="4"/>
+              <path d="M344 480c-27 15-45 47-37 80l35 138c9 36 41 54 77 43l150-46c35-11 48-44 31-77l-50-101c-15-29-48-41-80-30l-55 18Z" fill="url(#assistant-chair)" stroke="#7FAACB" strokeWidth="6"/>
+              <path d="M387 537c-20 7-29 29-23 49l25 83c7 22 28 33 51 27l131-39c24-7 34-30 23-52l-31-63c-10-20-31-28-53-21l-80 25Z" fill="url(#assistant-seat)"/>
+              <path d="M408 680l-22 54m174-92 40 67M350 735h252" stroke="#A7C7DD" strokeWidth="13" strokeLinecap="round"/>
+            </svg>
+          </div>
+          <div className="oralyn-auth-copy">
+            <span className="oralyn-auth-kicker">DENTAL CLINIC MANAGEMENT</span>
+            <h1>Smarter dental care,<br/><em>beautifully organized.</em></h1>
+            <div className="oralyn-reference-swoosh" />
+            <p className="oralyn-auth-intro">Coordinate appointments, welcome patients, and keep your clinic workflows beautifully organized.</p>
+            <div className="oralyn-auth-features" aria-label="Oralyn features">
+              <article><span className="oralyn-feature-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2" fill="none" stroke="currentColor" strokeWidth="1.7"/><path d="M7 2v5M17 2v5M3 9h18" fill="none" stroke="currentColor" strokeWidth="1.7"/></svg></span><b>Appointments</b></article>
+              <article><span className="oralyn-feature-icon"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3" fill="none" stroke="currentColor" strokeWidth="1.7"/><path d="M3 20c0-3.5 2.3-5.5 6-5.5s6 2 6 5.5M16 8a3 3 0 1 1 0 6M17 16c2.5.4 4 1.7 4 4" fill="none" stroke="currentColor" strokeWidth="1.7"/></svg></span><b>Patients</b></article>
+              <article><span className="oralyn-feature-icon"><svg viewBox="0 0 24 24"><path d="M12 3C8 0 3 3 3 8c0 4 3 7 4 10 1 3 3 4 4 1l1-4 1 4c1 3 3 2 4-1 1-3 4-6 4-10 0-5-5-8-9-5Z" fill="none" stroke="currentColor" strokeWidth="1.7"/></svg></span><b>Care coordination</b></article>
+              <article><span className="oralyn-feature-icon"><svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5ZM3 13l9 5 9-5M3 17l9 5 9-5" fill="none" stroke="currentColor" strokeWidth="1.7"/></svg></span><b>Clinic workflows</b></article>
+            </div>
+          </div>
+          <footer className="oralyn-auth-footnote"><span className="oralyn-footnote-dot"/> A clearer view of your clinic. A more connected way to care.</footer>
+        </section>
+        <section className="oralyn-auth-panel oralyn-reference-panel" aria-label="Clinic Assistant sign in">
+          <div className="oralyn-auth-card oralyn-reference-card">
+            <div className="oralyn-app-squircle"><img src="/oralyn-app-icon.png" alt="Oralyn app icon" /></div>
+            <span className="oralyn-auth-label">CLINIC ASSISTANT PORTAL</span>
+            <h2>Oralyn Assistant</h2>
+            <p className="oralyn-auth-subtitle">Sign in with your clinic-issued email and password.</p>
+            {error && <div className="autherror" role="alert">{error}</div>}
+            <form className="assistant-reference-form" onSubmit={signIn}>
+              <label className="oralyn-field"><span>Clinic email</span>
+                <span className="oralyn-input-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" strokeWidth="1.7"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" strokeWidth="1.7"/></svg>
+                  <input type="email" autoComplete="username" required value={email} placeholder="assistant@clinic.com" onChange={(event) => setEmail(event.target.value)} />
+                </span>
+              </label>
+              <label className="oralyn-field"><span>Password</span>
+                <span className="oralyn-password-wrap"><svg className="oralyn-input-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2" fill="none" stroke="currentColor" strokeWidth="1.7"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" strokeWidth="1.7"/></svg>
+                  <input type="password" autoComplete="current-password" required value={password} placeholder="Enter your password" onChange={(event) => setPassword(event.target.value)} />
+                </span>
+              </label>
+              <button className="oralyn-signin" type="submit" disabled={loginBusy}>{loginBusy ? "Signing in securely…" : "Sign in"}</button>
+            </form>
+            <div className="oralyn-auth-divider"><span>SECURE CLINIC ACCESS</span></div>
+            <div className="oralyn-reference-admin-note">Your account is issued and managed by your clinic administrator. Public sign-up is disabled.</div>
+            <a className="oralyn-team-link assistant-reference-back" href="/doctor/login">Doctor portal sign in <span>→</span></a>
+          </div>
         </section>
       </main>
     );
