@@ -430,7 +430,7 @@ export default function AssistantApp() {
   };
 
   if (booting) {
-    return <main className="assistant-shell"><div className="assistant-loading"><img src="/oralyn-official-logo.png" alt="Oralyn" /><p>Verifying your Clinic Assistant session…</p></div></main>;
+    return <main className="assistant-shell"><div className="assistant-loading"><img src="/oralyn-wordmark-transparent.svg" alt="Oralyn" /><p>Verifying your Clinic Assistant session…</p></div></main>;
   }
 
   if (!token || !user) {
@@ -440,7 +440,7 @@ export default function AssistantApp() {
           <div className="oralyn-reference-atmosphere" />
           <header className="oralyn-auth-brand">
             <div className="oralyn-vector-brand" aria-label="Oralyn — Smart Dental Care for Healthier Smiles">
-              <img className="oralyn-approved-wordmark" src="/oralyn-official-logo.png" alt="Oralyn — Smart Dental Care for Healthier Smiles" />
+              <img className="oralyn-approved-wordmark" src="/oralyn-wordmark-transparent.svg" alt="Oralyn — Smart Dental Care for Healthier Smiles" />
             </div>
           </header>
           <div className="oralyn-reference-clinic-art" aria-hidden="true">
@@ -501,7 +501,7 @@ export default function AssistantApp() {
   return (
     <main className="assistant-shell">
       <header className="assistant-topbar">
-        <div className="assistant-brand"><img src="/oralyn-official-logo.png" alt="Oralyn" /><span>RECEPTION WORKSPACE</span></div>
+        <div className="assistant-brand"><img src="/oralyn-wordmark-transparent.svg" alt="Oralyn" /><span>RECEPTION WORKSPACE</span></div>
         <div className="assistant-user"><div><b>{user.email}</b><small>Clinic Assistant · {user.clinic_id}</small></div><button className="assistant-icon-button" onClick={signOut} aria-label="Sign out"><LogOut size={18} /></button></div>
       </header>
       <div className="assistant-content">
