@@ -4296,3 +4296,12 @@ main.oralyn-reference-layout {
 .oralyn-approved-wordmark { width:clamp(160px,15vw,220px) !important; max-height:74px; object-fit:contain; }
 .oralyn-app-squircle { background:transparent !important; box-shadow:none !important; }
 .oralyn-app-squircle img { width:96px; height:96px; object-fit:contain; }
+
+
+/* Final approved Oralyn wordmark treatment: transparent canvas and restrained sizing. */
+.oralyn-reference-story .oralyn-auth-brand { background:transparent!important; }
+.oralyn-reference-story .oralyn-vector-brand { background:transparent!important; padding:0!important; border:0!important; box-shadow:none!important; }
+.oralyn-approved-wordmark { width:clamp(128px,10vw,160px)!important; max-width:100%; max-height:54px!important; height:auto!important; object-fit:contain!important; object-position:left center!important; background:transparent!important; padding:0!important; border:0!important; box-shadow:none!important; filter:none!important; }
+.oralyn-reference-card .oralyn-app-squircle { width:clamp(62px,8vh,78px); height:clamp(62px,8vh,78px); background:transparent!important; box-shadow:none!important; padding:0!important; }
+.oralyn-reference-card .oralyn-app-squircle img { width:100%; height:100%; object-fit:contain; background:transparent!important; }
+@media(max-width:760px){.oralyn-approved-wordmark{width:138px!important;max-height:46px!important}.oralyn-reference-card .oralyn-app-squircle{width:68px;height:68px}}
