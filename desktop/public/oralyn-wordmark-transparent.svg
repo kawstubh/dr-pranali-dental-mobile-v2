@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="377" height="125" viewBox="0 0 377 125" role="img" aria-labelledby="title desc">
+<title id="title">Oralyn</title><desc id="desc">Oralyn dental care wordmark with a teal tooth-heart symbol</desc>
+<defs><linearGradient id="oralyn-mark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00C9C8"/><stop offset="1" stop-color="#087FC2"/></linearGradient></defs>
+<g fill="none" stroke="url(#oralyn-mark)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M54 19C36 3 11 14 10 39c-1 20 11 33 22 44 7 7 11 16 13 27 2 10 9 12 14 3l10-18 10 18c5 9 12 7 14-3 2-11 6-20 13-27 11-11 23-24 22-44-1-25-26-36-44-20-10 9-20 9-30 0Z"/>
+<path d="M39 61h31M54.5 45.5v31" stroke-width="7"/>
+</g>
+<text x="145" y="83" fill="#10345F" font-family="Arial,Helvetica,sans-serif" font-size="62" font-weight="700" letter-spacing="-2.4">Oralyn</text>
+<text x="358" y="40" fill="#10345F" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="700">®</text>
+</svg>
