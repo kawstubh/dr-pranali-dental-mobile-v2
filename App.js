@@ -105,7 +105,7 @@ function WelcomeScreen({ onStart }) {
       <ScrollView contentContainerStyle={[styles.welcomeContent, { width: contentWidth, alignSelf: compactViewport ? "flex-start" : "center", marginLeft: compactViewport ? 24 : 0 }]} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
         <LanguageSwitch />
         <View style={styles.loginBrand}>
-          <SafeImage source={require('./assets/oralyn-logo.png')} style={styles.loginBrandLogo} resizeMode="contain" />
+          <SafeImage source={require('./assets/oralyn-official-logo.png')} style={styles.loginBrandLogo} resizeMode="contain" />
           <Text style={styles.loginBrandName}>Oralyn</Text>
           <Text style={styles.loginBrandClinic}>SMART DENTAL CARE FOR HEALTHIER SMILES</Text>
         </View>

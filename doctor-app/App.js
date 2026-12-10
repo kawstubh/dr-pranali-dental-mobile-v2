@@ -12,7 +12,7 @@ import { getStoredDoctorSession, getStoredDoctorUser, refreshStoredDoctorWorkspa
 const { canManageWorkspace } = require('./src/auth/workspaceContext');
 import { runDentalIntelligence, extractEvidence, doctorPatientSummary, doctorTreatmentPlan, doctorChartInsights, doctorFollowUp, doctorDailySummary, doctorScanAnalysis, approveDoctorAI } from './src/api/intelligenceApi';
 
-const clinicLogo = require('./assets/oralyn-logo.png');
+const clinicLogo = require('./assets/oralyn-official-logo.png');
 const clinicIcon = require('./assets/oralyn-icon.png');
 
 const C = {
@@ -1060,7 +1060,7 @@ function AppContent(){
 
 const styles=StyleSheet.create({
  safe:{flex:1,backgroundColor:C.bg}, loginWrap:{width:'100%',maxWidth:560,alignSelf:'center',padding:24,paddingTop:70,flexGrow:1,justifyContent:'center'},
- loginLogo:{width:150,height:150,borderRadius:0,alignSelf:'center',marginBottom:14},
+ loginLogo:{width:'100%',maxWidth:300,height:100,borderRadius:0,alignSelf:'center',marginBottom:14},
  logo:{width:82,height:82,borderRadius:24,backgroundColor:'#0B2E4F',alignItems:'center',justifyContent:'center',alignSelf:'center',marginBottom:18},
  logoTooth:{fontSize:42,color:'#FFF'}, kicker:{fontSize:10,fontWeight:'900',letterSpacing:1.2,color:C.blue,textAlign:'center'},
  loginTitle:{fontSize:34,fontWeight:'900',color:C.text,textAlign:'center',marginTop:4},loginSub:{fontSize:14,color:C.muted,lineHeight:21,textAlign:'center',marginTop:9,marginBottom:20},
