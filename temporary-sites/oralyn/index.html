@@ -1777,7 +1777,14 @@ html{scroll-padding-top:110px!important}
 
 </style>
 
-<link rel="stylesheet" href="oralyn-reference-hero.css"><style>/* Keep the approved transparent Oralyn wordmark crisp and balanced in the site header. */ .oralyn-glass-header .logo img{width:132px!important;height:46px!important;max-height:46px;object-fit:contain;object-position:left center;background:transparent!important;padding:0!important;box-shadow:none!important} @media(max-width:900px){.oralyn-glass-header .logo img{width:96px!important;height:36px!important;max-height:36px}} @media(max-width:650px){.oralyn-glass-header .logo img{width:88px!important;height:34px!important;max-height:34px}}</style><style id="oralyn-brand-visibility-fix">
+<link rel="stylesheet" href="oralyn-reference-hero.css"><style>/* Keep the approved transparent Oralyn wordmark crisp and balanced in the site header. */ .oralyn-glass-header .logo img{width:132px!important;height:46px!important;max-height:46px;object-fit:contain;object-position:left center;background:transparent!important;padding:0!important;box-shadow:none!important} @media(max-width:900px){.oralyn-glass-header .logo img{width:96px!important;height:36px!important;max-height:36px}} @media(max-width:650px){.oralyn-glass-header .logo img{width:88px!important;height:34px!important;max-height:34px}}</style><style id="oralyn-final-logo-size">
+/* Prevent earlier mobile thumbnail rules from shrinking/cropping the official wordmark. */
+.oralyn-glass-header .oralyn-nav .logo{display:flex!important;flex:0 0 230px!important;width:230px!important;min-width:230px!important;max-width:230px!important;overflow:visible!important}
+.oralyn-glass-header .oralyn-nav .logo img{display:block!important;width:220px!important;height:76px!important;max-width:220px!important;max-height:76px!important;object-fit:contain!important;object-position:left center!important}
+.footer-brand img{width:230px!important;height:auto!important;max-width:100%!important;max-height:none!important;object-fit:contain!important;background:transparent!important;padding:0!important}
+@media(max-width:900px){.oralyn-glass-header .oralyn-nav .logo{flex:0 0 190px!important;width:190px!important;min-width:190px!important;max-width:190px!important}.oralyn-glass-header .oralyn-nav .logo img{width:184px!important;height:64px!important;max-width:184px!important;max-height:64px!important}}
+@media(max-width:650px){.oralyn-glass-header .oralyn-nav .logo{flex:0 0 160px!important;width:160px!important;min-width:160px!important;max-width:160px!important}.oralyn-glass-header .oralyn-nav .logo img{width:154px!important;height:56px!important;max-width:154px!important;max-height:56px!important}}
+</style><style id="oralyn-brand-visibility-fix">
 /* Keep the full Oralyn face-and-wordmark recognisable at every viewport. */
 .oralyn-glass-header .logo img,.oralyn-nav .logo img{width:220px!important;height:78px!important;max-width:58vw!important;max-height:78px!important;object-fit:contain!important;object-position:left center!important}
 .footer-brand img{width:205px!important;height:76px!important;max-width:70vw!important;object-fit:contain!important}
