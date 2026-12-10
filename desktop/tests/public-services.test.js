@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { test } from "node:test";
@@ -29,20 +29,26 @@ const escapeHtml = (value) => value
   .replaceAll('"', "&quot;")
   .replaceAll("'", "&#39;");
 
-test("the public catalogue publishes all twenty services as compact, image-free service cards", () => {
+test("the public catalogue publishes all twenty services with compact, treatment-matched image cards", () => {
   assert.equal(services.length, 20);
   assert.equal(new Set(services.map((service) => service.id)).size, 20);
   assert.equal((home.match(/<article class="service-card">/g) || []).length, 20);
+  assert.equal(home.split('<img src="/services/').length - 1, 20);
+  assert.equal(home.split('loading="lazy"').length - 1, 20);
+  assert.ok(home.includes(".service-media{height:188px"));
+  assert.ok(home.includes(".service-media{height:148px;min-height:148px}"));
   assert.ok(home.includes("@media(max-width:700px){.service-grid{grid-template-columns:repeat(2"));
-  assert.doesNotMatch(home, /class="service-image"|<img src="\/services\//);
-  assert.match(home, /min-height:176px/);
-  assert.ok(home.includes("@media(max-width:380px){.service-grid{grid-template-columns:1fr"));
+  assert.ok(home.includes("@media(max-width:380px){.service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}"));
 
   for (const service of services) {
-    assert.ok(home.includes(escapeHtml(service.name)), `Home page is missing ${service.name}`);
-    assert.ok(home.includes(`/patient/booking/?service=${service.id}`), `Service link is missing for ${service.id}`);
-    assert.ok(booking.includes(`<option value="${escapeHtml(service.name)}">`), `Booking option is missing for ${service.name}`);
-    assert.ok(booking.includes(`"${service.id}":"${service.name}"`), `Booking preselection is missing for ${service.id}`);
+    const imagePath = "/services/" + service.image + ".jpg";
+    const imageFile = path.join(repositoryRoot, "desktop", "public", "services", service.image + ".jpg");
+    assert.ok(home.includes('src="' + imagePath + '"'), "Treatment image is missing from home page for " + service.id);
+    assert.ok(existsSync(imageFile), "Treatment image asset is missing for " + service.id);
+    assert.ok(home.includes(escapeHtml(service.name)), "Home page is missing " + service.name);
+    assert.ok(home.includes("/patient/booking/?service=" + service.id), "Service link is missing for " + service.id);
+    assert.ok(booking.includes('<option value="' + escapeHtml(service.name) + '">'), "Booking option is missing for " + service.name);
+    assert.ok(booking.includes('"' + service.id + '":"' + service.name + '"'), "Booking preselection is missing for " + service.id);
   }
 });
 

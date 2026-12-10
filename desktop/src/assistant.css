@@ -1,3 +1,7 @@
+/* Approved app icon in the compact Assistant workspace bar. */
+.assistant-brand img{width:44px!important;height:44px!important;max-height:44px!important;object-fit:contain!important}
+@media(max-width:640px){.assistant-brand img{width:40px!important;height:40px!important;max-height:40px!important}}
+
 @font-face{font-family:"Plus Jakarta Sans";src:url("/fonts/PlusJakartaSans-Variable.ttf") format("truetype");font-weight:200 800;font-display:swap}
 @font-face{font-family:"Playfair Display";src:url("/fonts/PlayfairDisplay-Variable.ttf") format("truetype");font-weight:400 900;font-display:swap}
 :root{font-family:"Plus Jakarta Sans",Arial,sans-serif;color:#173a57;background:#f4fbff}

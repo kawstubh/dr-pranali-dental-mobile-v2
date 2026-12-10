@@ -4,6 +4,7 @@ import { existsSync, readFileSync, statSync } from "node:fs";
 
 const read = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
 const main = read("../src/main.jsx");
+const assistant = read("../src/assistant.jsx");
 const patientHome = read("../public/patient/home/index.html");
 const patientBooking = read("../public/patient/booking/index.html");
 const css = read("../src/styles.css");
@@ -35,14 +36,18 @@ test("licensed display and body fonts are bundled locally with traceable source 
   assert.match(fontsDoc, /C40F2293766A503BC70CCE9E512EF844A4CCB7CBCDE792FE2EA31D191917D8D6/);
 });
 
-test("the approved Oralyn wordmark and app mark are used; provisional artwork is not shipped", () => {
+test("the exact approved Oralyn logo is used across Doctor, Assistant and public patient surfaces", () => {
   for (const path of ["../public/oralyn-official-logo.png", "../public/oralyn-app-icon.png"]) {
     assert.ok(existsSync(new URL(path, import.meta.url)), path + " must exist");
     assert.ok(statSync(new URL(path, import.meta.url)).size > 1000);
   }
   assert.ok(patientHome.includes('href="/oralyn-app-icon.png"'));
-  assert.match(main, /src="\/oralyn-wordmark-transparent\.svg"/);
+  assert.match(main, /src="\/oralyn-official-logo\.png"/);
+  assert.match(assistant, /src="\/oralyn-official-logo\.png"/);
+  assert.match(patientHome, /src="\/oralyn-official-logo\.png"/);
+  assert.match(patientBooking, /src="\/oralyn-official-logo\.png"/);
   assert.match(html, /href="\/oralyn-app-icon\.png"/);
+  assert.doesNotMatch(main + assistant + patientHome + patientBooking, /oralyn-wordmark-transparent\.svg/);
   assert.doesNotMatch(main + html, /oralyn-logo-approved\.webp|oralyn-mark\.png|oralyn-logo-recovered\.jpg/);
   assert.doesNotMatch(css, /\.brand img,\s*\.authbrand img\s*\{\s*display:\s*none/i);
   assert.match(brandDoc, /Smart Dental Care For Healthier Smiles/);

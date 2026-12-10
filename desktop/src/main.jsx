@@ -359,7 +359,7 @@ function App() {
         </div>
       )}
       <aside className={mobile ? "sidebar open" : "sidebar"}>
-        <div className="brand"><img src="/oralyn-wordmark-transparent.svg" alt="Oralyn official wordmark" /><button className="close" onClick={() => B(false)}>
+        <div className="brand"><img src="/oralyn-app-icon.png" alt="Oralyn app icon" /><button className="close" onClick={() => B(false)}>
             <X />
           </button>
         </div>
@@ -494,7 +494,7 @@ function App() {
 }
 function OralynVectorBrand() {
   return <div className="oralyn-vector-brand" aria-label="Oralyn — Smart Dental Care for Healthier Smiles">
-    <img className="oralyn-approved-wordmark" src="/oralyn-wordmark-transparent.svg" alt="Oralyn — Smart Dental Care for Healthier Smiles" />
+    <img className="oralyn-approved-wordmark" src="/oralyn-official-logo.png" alt="Oralyn — approved teal tooth and navy wordmark" />
   </div>;
 }
 function OralynClinicIllustration() {
@@ -547,7 +547,7 @@ function LoginScreen({ loading, error, onLogin, onPatient, onAssistant }) {
       </section>
       <section className="oralyn-auth-panel oralyn-reference-panel" aria-label="Doctor sign in">
         <div className="oralyn-auth-card oralyn-reference-card">
-          <div className="oralyn-login-card-wordmark"><img src="/oralyn-wordmark-transparent.svg" alt="Oralyn" /></div>
+          <div className="oralyn-login-card-wordmark"><img src="/oralyn-official-logo.png" alt="Oralyn official logo" /></div>
           <span className="oralyn-auth-label">DOCTOR PORTAL</span>
           <h2>Oralyn Doctor</h2>
           <p className="oralyn-auth-subtitle">Sign in with your clinic-issued email and password.</p>
