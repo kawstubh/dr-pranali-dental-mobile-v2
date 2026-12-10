@@ -35,26 +35,26 @@ const COLORS = {
 };
 
 const SERVICE_IMAGES = {
-  'checkup': require('./assets/services/checkup.png'),
-  'scaling': require('./assets/services/scaling.png'),
-  'whitening': require('./assets/services/whitening.png'),
-  'filling': require('./assets/services/filling.png'),
-  'rct': require('./assets/services/rct.png'),
-  'crowns': require('./assets/services/crowns.png'),
-  'implants': require('./assets/services/implants.png'),
-  'extraction': require('./assets/services/extraction.png'),
-  'braces': require('./assets/services/braces.png'),
-  'aligners': require('./assets/services/aligners.png'),
-  'dentures': require('./assets/services/dentures.png'),
-  'veneers': require('./assets/services/veneers.png'),
-  'gum-care': require('./assets/services/gum-care.png'),
-  'kids': require('./assets/services/kids.png'),
-  'emergency': require('./assets/services/emergency.png'),
-  'sensitivity': require('./assets/services/sensitivity.png'),
-  'sealants': require('./assets/services/sealants.png'),
-  'hygiene': require('./assets/services/hygiene.png'),
-  'smile-makeover': require('./assets/services/smile-makeover.png'),
-  'tmj': require('./assets/services/tmj.png')
+  'checkup': require('./assets/services/checkup.jpg'),
+  'scaling': require('./assets/services/scaling.jpg'),
+  'whitening': require('./assets/services/whitening.jpg'),
+  'filling': require('./assets/services/filling.jpg'),
+  'rct': require('./assets/services/rct.jpg'),
+  'crowns': require('./assets/services/crowns.jpg'),
+  'implants': require('./assets/services/implants.jpg'),
+  'extraction': require('./assets/services/extraction.jpg'),
+  'braces': require('./assets/services/braces.jpg'),
+  'aligners': require('./assets/services/aligners.jpg'),
+  'dentures': require('./assets/services/dentures.jpg'),
+  'veneers': require('./assets/services/veneers.jpg'),
+  'gum-care': require('./assets/services/gum-care.jpg'),
+  'kids': require('./assets/services/kids.jpg'),
+  'emergency': require('./assets/services/emergency.jpg'),
+  'sensitivity': require('./assets/services/sensitivity.jpg'),
+  'sealants': require('./assets/services/sealants.jpg'),
+  'hygiene': require('./assets/services/hygiene.jpg'),
+  'smile-makeover': require('./assets/services/smile-makeover.jpg'),
+  'tmj': require('./assets/services/tmj.jpg')
 };
 
 const services = DENTAL_SERVICES.map(({ name, description, icon, image }) => [name, description, icon, SERVICE_IMAGES[image]]);
@@ -598,8 +598,8 @@ function AppContent() {
 const styles = StyleSheet.create({
   imageFallback:{backgroundColor:'#EAF5FF',alignItems:'center',justifyContent:'center',overflow:'hidden'},
   imageFallbackText:{fontSize:30,color:'#0B477A'},
-  loginBrand:{alignItems:'center',alignSelf:'stretch',width:'100%',marginTop:10,marginBottom:8},
-  loginBrandLogo:{width:'100%',maxWidth:420,height:150},
+  loginBrand:{alignItems:'center',alignSelf:'stretch',width:'100%',marginTop:8,marginBottom:10},
+  loginBrandLogo:{width:'100%',maxWidth:480,height:180},
   loginBrandName:{display:'none'},
   loginBrandClinic:{fontSize:9,fontWeight:'900',letterSpacing:2.4,color:'#0B477A',marginTop:2},
   patientLoginCard:{width:'100%',backgroundColor:'#FFFFFF',borderRadius:28,borderWidth:1,borderColor:'#D5EAF6',padding:22,marginTop:22,shadowColor:'#0C3B82',shadowOpacity:0.11,shadowRadius:22,elevation:5},
