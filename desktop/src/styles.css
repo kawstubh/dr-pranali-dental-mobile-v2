@@ -4398,3 +4398,11 @@ main.oralyn-auth-layout.oralyn-reference-layout {
   .oralyn-reference-story .oralyn-auth-features { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .oralyn-reference-card { border-radius:22px; padding:26px 20px; }
 }
+
+
+/* BRAND VISIBILITY + LIGHT ORALYN AUTH THEME — desktop doctor and assistant entry */
+.oralyn-reference-story .oralyn-vector-brand { width:min(100%,340px); }
+.oralyn-reference-story .oralyn-vector-brand .oralyn-approved-wordmark { display:block;width:100%;height:auto;max-height:110px;object-fit:contain;object-position:left center; }
+.oralyn-reference-card .oralyn-app-squircle { width:124px;height:124px;margin-bottom:18px; }
+.oralyn-reference-card .oralyn-app-squircle img { width:82%;height:82%; }
+@media(max-width:900px){.oralyn-reference-story .oralyn-vector-brand{width:min(100%,280px)}.oralyn-reference-story .oralyn-vector-brand .oralyn-approved-wordmark{max-height:88px}}
