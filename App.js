@@ -9,6 +9,7 @@ import {
   StyleSheet,
   Text as NativeText, TextInput as NativeTextInput,
   View,
+  useWindowDimensions,
 } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
@@ -76,6 +77,8 @@ function SafeImage({ source, style, resizeMode = 'cover', placeholder = '🦷' }
 }
 
 function WelcomeScreen({ onStart }) {
+  const { width: windowWidth } = useWindowDimensions();
+  const contentWidth = Math.max(280, Math.min(windowWidth - 48, 560));
   const [googleBusy, setGoogleBusy] = useState(false);
   const [googleMessage, setGoogleMessage] = useState('');
 
@@ -98,7 +101,7 @@ function WelcomeScreen({ onStart }) {
   return (
     <SafeAreaView style={styles.welcomeSafe}>
       <StatusBar style="dark" />
-      <ScrollView contentContainerStyle={styles.welcomeContent} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
+      <ScrollView contentContainerStyle={[styles.welcomeContent, { width: contentWidth }]} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
         <LanguageSwitch />
         <View style={styles.loginBrand}>
           <SafeImage source={require('./assets/oralyn-logo.png')} style={styles.loginBrandLogo} resizeMode="contain" />
@@ -110,7 +113,7 @@ function WelcomeScreen({ onStart }) {
         <Text style={styles.welcomeTitleBlue}>Our Care</Text>
         <Text style={styles.welcomeSub}>Easy appointments, personalised care and a healthier smile for you and your family.</Text>
 
-        <View style={styles.patientLoginCard}>
+        <View style={[styles.patientLoginCard, { width: contentWidth - 44 }]}>
           <Text style={styles.patientLoginHeading}>Sign in to Oralyn</Text>
           <Text style={styles.patientLoginCopy}>Continue with your account to book appointments, manage your profile and more.</Text>
           <Pressable disabled={googleBusy} onPress={googleLogin} style={[styles.googleButton, googleBusy && { opacity: 0.6 }]}>
@@ -125,7 +128,7 @@ function WelcomeScreen({ onStart }) {
           <Text style={styles.guestHint}>You can browse services and request an appointment without signing in.</Text>
         </View>
 
-        <View style={styles.patientTrustRow}>
+        <View style={[styles.patientTrustRow, { width: contentWidth - 12 }]}>
           <View style={styles.patientTrustItem}><Feather name="calendar" size={20} color={COLORS.blue} /><Text style={styles.patientTrustLabel}>Appointments</Text></View>
           <View style={styles.patientTrustItem}><Feather name="heart" size={20} color={COLORS.teal} /><Text style={styles.patientTrustLabel}>Care history</Text></View>
           <View style={styles.patientTrustItem}><Feather name="book-open" size={20} color={COLORS.blue} /><Text style={styles.patientTrustLabel}>Dental guidance</Text></View>
@@ -602,7 +605,7 @@ const styles = StyleSheet.create({
   loginBrandLogo:{width:'100%',maxWidth:320,height:134,alignSelf:'center'},
   loginBrandName:{display:'none'},
   loginBrandClinic:{fontSize:8,fontWeight:'900',letterSpacing:1.3,color:'#0B477A',marginTop:2,textAlign:'center',maxWidth:'100%'},
-  patientLoginCard:{width:'88%',alignSelf:'center',backgroundColor:'#FFFFFF',borderRadius:28,borderWidth:1,borderColor:'#D5EAF6',padding:22,marginTop:22,shadowColor:'#0C3B82',shadowOpacity:0.11,shadowRadius:22,elevation:5},
+  patientLoginCard:{alignSelf:'center',backgroundColor:'#FFFFFF',borderRadius:28,borderWidth:1,borderColor:'#D5EAF6',padding:22,marginTop:22,shadowColor:'#0C3B82',shadowOpacity:0.11,shadowRadius:22,elevation:5},
   patientLoginHeading:{fontSize:24,fontWeight:'900',color:'#0C3B82',textAlign:'center'},
   patientLoginCopy:{fontSize:13,color:'#58748A',textAlign:'center',lineHeight:19,marginTop:6,marginBottom:18},
   googleMark:{fontSize:22,fontWeight:'900',color:'#4285F4',marginRight:10},
@@ -610,13 +613,13 @@ const styles = StyleSheet.create({
   loginDividerLine:{height:1,backgroundColor:'#DCEAF4',flex:1},
   loginDividerText:{fontSize:10,fontWeight:'800',color:'#9AA9B7'},
   guestHint:{fontSize:10.5,lineHeight:16,color:'#7C8B99',textAlign:'center',marginTop:10},
-  patientTrustRow:{width:'88%',alignSelf:'center',flexDirection:'row',justifyContent:'space-between',marginTop:20,paddingVertical:14,paddingHorizontal:6,backgroundColor:'#EAF8FC',borderRadius:18,borderWidth:1,borderColor:'#D4F1F1'},
+  patientTrustRow:{alignSelf:'center',flexDirection:'row',justifyContent:'space-between',marginTop:20,paddingVertical:14,paddingHorizontal:6,backgroundColor:'#EAF8FC',borderRadius:18,borderWidth:1,borderColor:'#D4F1F1'},
   patientTrustItem:{flex:1,alignItems:'center',gap:5},
   patientTrustIcon:{fontSize:22,color:'#0B477A'},
   patientTrustLabel:{fontSize:9.5,fontWeight:'800',color:'#082B4F',textAlign:'center'},
 
   welcomeSafe:{flex:1,backgroundColor:'#EAF6FF'},
-  welcomeContent:{flexGrow:1,width:'100%',maxWidth:560,alignSelf:'center',paddingHorizontal:0,paddingTop:18,paddingBottom:28,alignItems:'center',justifyContent:'center'},
+  welcomeContent:{flexGrow:1,maxWidth:560,alignSelf:'center',paddingHorizontal:0,paddingTop:18,paddingBottom:28,alignItems:'center',justifyContent:'center'},
   welcomeTop:{width:'100%',flexDirection:'row',alignItems:'center',justifyContent:'space-between'},
   brandBadge:{flexDirection:'row',alignItems:'center',gap:9},
   brandBadgeLogo:{width:42,height:42},
