@@ -78,7 +78,8 @@ function SafeImage({ source, style, resizeMode = 'cover', placeholder = '🦷' }
 
 function WelcomeScreen({ onStart }) {
   const { width: windowWidth } = useWindowDimensions();
-  const contentWidth = Math.max(280, Math.min(windowWidth - 48, 560));
+  const compactViewport = windowWidth <= 600;
+  const contentWidth = compactViewport ? Math.max(280, Math.min(windowWidth - 48, 342)) : Math.min(windowWidth - 80, 560);
   const [googleBusy, setGoogleBusy] = useState(false);
   const [googleMessage, setGoogleMessage] = useState('');
 
@@ -101,7 +102,7 @@ function WelcomeScreen({ onStart }) {
   return (
     <SafeAreaView style={styles.welcomeSafe}>
       <StatusBar style="dark" />
-      <ScrollView contentContainerStyle={[styles.welcomeContent, { width: contentWidth }]} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
+      <ScrollView contentContainerStyle={[styles.welcomeContent, { width: contentWidth, alignSelf: compactViewport ? "flex-start" : "center", marginLeft: compactViewport ? 24 : 0 }]} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
         <LanguageSwitch />
         <View style={styles.loginBrand}>
           <SafeImage source={require('./assets/oralyn-logo.png')} style={styles.loginBrandLogo} resizeMode="contain" />
