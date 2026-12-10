@@ -122,3 +122,23 @@ main.oralyn-auth-layout.oralyn-reference-layout {
 .assistant-reference-layout .oralyn-login-card-wordmark img{display:block;width:100%;height:auto;max-height:118px;object-fit:contain}
 @media(max-width:900px){.assistant-reference-layout .oralyn-auth-story .oralyn-vector-brand{width:min(100%,440px)!important}.assistant-reference-layout .oralyn-auth-story .oralyn-approved-wordmark{max-width:440px!important}}
 @media(max-width:560px){.assistant-reference-layout .oralyn-auth-story .oralyn-vector-brand{width:min(100%,340px)!important}.assistant-reference-layout .oralyn-auth-story .oralyn-approved-wordmark{max-width:340px!important}}
+
+
+/* Full official SVG wordmark on both Doctor and Assistant sign-in cards. */
+.assistant-reference-layout .oralyn-reference-story .oralyn-auth-brand{display:block!important;width:100%!important;max-width:560px!important;flex:0 0 auto!important;overflow:visible!important}
+.assistant-reference-layout .oralyn-reference-story .oralyn-vector-brand{display:block!important;width:min(100%,500px)!important;max-width:500px!important;min-width:0!important;margin:0!important}
+.assistant-reference-layout .oralyn-reference-story .oralyn-vector-brand .oralyn-approved-wordmark{display:block!important;width:100%!important;height:auto!important;max-width:500px!important;max-height:160px!important;object-fit:contain!important;object-position:left center!important}
+.assistant-reference-layout .oralyn-reference-card .oralyn-login-card-wordmark{display:flex!important;align-items:center!important;justify-content:center!important;width:min(100%,360px)!important;max-width:360px!important;height:auto!important;min-height:0!important;margin:0 auto 14px!important;overflow:visible!important}
+.assistant-reference-layout .oralyn-reference-card .oralyn-login-card-wordmark img{display:block!important;width:100%!important;height:auto!important;max-height:120px!important;object-fit:contain!important}
+@media(max-width:900px){
+ .assistant-reference-layout .oralyn-reference-story .oralyn-vector-brand{width:min(100%,420px)!important;max-width:420px!important}
+ .assistant-reference-layout .oralyn-reference-story .oralyn-vector-brand .oralyn-approved-wordmark{max-width:420px!important;max-height:132px!important}
+ .assistant-reference-layout .oralyn-reference-card .oralyn-login-card-wordmark{width:min(100%,320px)!important;max-width:320px!important}
+ .assistant-reference-layout .oralyn-reference-card .oralyn-login-card-wordmark img{max-height:104px!important}
+}
+@media(max-width:560px){
+ .assistant-reference-layout .oralyn-reference-story .oralyn-vector-brand{width:min(100%,340px)!important;max-width:340px!important}
+ .assistant-reference-layout .oralyn-reference-story .oralyn-vector-brand .oralyn-approved-wordmark{max-width:340px!important;max-height:108px!important}
+ .assistant-reference-layout .oralyn-reference-card .oralyn-login-card-wordmark{width:min(100%,290px)!important;max-width:290px!important}
+ .assistant-reference-layout .oralyn-reference-card .oralyn-login-card-wordmark img{max-height:92px!important}
+}
