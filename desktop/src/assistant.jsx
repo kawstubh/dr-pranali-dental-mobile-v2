@@ -471,7 +471,7 @@ export default function AssistantApp() {
         </section>
         <section className="oralyn-auth-panel oralyn-reference-panel" aria-label="Clinic Assistant sign in">
           <div className="oralyn-auth-card oralyn-reference-card">
-            <div className="oralyn-app-squircle"><img src="/oralyn-app-icon.png" alt="Oralyn app icon" /></div>
+            <div className="oralyn-login-card-wordmark"><img src="/oralyn-wordmark-transparent.svg" alt="Oralyn" /></div>
             <span className="oralyn-auth-label">CLINIC ASSISTANT PORTAL</span>
             <h2>Oralyn Assistant</h2>
             <p className="oralyn-auth-subtitle">Sign in with your clinic-issued email and password.</p>
