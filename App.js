@@ -599,7 +599,7 @@ const styles = StyleSheet.create({
   imageFallback:{backgroundColor:'#EAF5FF',alignItems:'center',justifyContent:'center',overflow:'hidden'},
   imageFallbackText:{fontSize:30,color:'#0B477A'},
   loginBrand:{alignItems:'center',marginTop:10,marginBottom:8},
-  loginBrandLogo:{width:220,height:74},
+  loginBrandLogo:{width:280,height:100},
   loginBrandName:{display:'none'},
   loginBrandClinic:{fontSize:9,fontWeight:'900',letterSpacing:2.4,color:'#0B477A',marginTop:2},
   patientLoginCard:{width:'100%',backgroundColor:'#FFFFFF',borderRadius:28,borderWidth:1,borderColor:'#D5EAF6',padding:22,marginTop:22,shadowColor:'#0C3B82',shadowOpacity:0.11,shadowRadius:22,elevation:5},
