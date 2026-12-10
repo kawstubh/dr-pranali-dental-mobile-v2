@@ -4406,3 +4406,20 @@ main.oralyn-auth-layout.oralyn-reference-layout {
 .oralyn-reference-card .oralyn-app-squircle { width:124px;height:124px;margin-bottom:18px; }
 .oralyn-reference-card .oralyn-app-squircle img { width:82%;height:82%; }
 @media(max-width:900px){.oralyn-reference-story .oralyn-vector-brand{width:min(100%,280px)}.oralyn-reference-story .oralyn-vector-brand .oralyn-approved-wordmark{max-height:88px}}
+
+
+/* FINAL BRAND-SIZE OVERRIDE: the full Oralyn mark must read as a brand, not a thumbnail. */
+.oralyn-reference-story .oralyn-vector-brand{width:min(100%,460px)!important;max-width:460px!important;min-height:132px!important}
+.oralyn-reference-story .oralyn-vector-brand .oralyn-approved-wordmark{width:100%!important;max-width:460px!important;height:132px!important;max-height:132px!important;object-fit:contain!important;object-position:left center!important}
+.oralyn-reference-card .oralyn-app-squircle{width:148px!important;height:148px!important;min-width:148px!important;min-height:148px!important;margin:0 auto 20px!important}
+.oralyn-reference-card .oralyn-app-squircle img{width:100%!important;height:100%!important;object-fit:contain!important}
+@media(max-width:900px){
+ .oralyn-reference-story .oralyn-vector-brand{width:min(100%,360px)!important;min-height:108px!important}
+ .oralyn-reference-story .oralyn-vector-brand .oralyn-approved-wordmark{height:108px!important;max-height:108px!important}
+ .oralyn-reference-card .oralyn-app-squircle{width:120px!important;height:120px!important;min-width:120px!important;min-height:120px!important}
+}
+@media(max-width:560px){
+ .oralyn-reference-story .oralyn-vector-brand{width:min(100%,300px)!important;min-height:92px!important}
+ .oralyn-reference-story .oralyn-vector-brand .oralyn-approved-wordmark{height:92px!important;max-height:92px!important}
+ .oralyn-reference-card .oralyn-app-squircle{width:108px!important;height:108px!important;min-width:108px!important;min-height:108px!important}
+}
