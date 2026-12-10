@@ -104,3 +104,12 @@ main.oralyn-auth-layout.oralyn-reference-layout {
 /* Larger Oralyn brand mark on the Clinic Assistant sign-in. */
 .assistant-logo{width:min(100%,260px);max-height:100px;height:auto;object-fit:contain;margin:0 auto 30px}
 @media(max-width:640px){.assistant-logo{width:220px;max-height:84px}}
+
+
+/* FINAL Clinic Assistant brand sizing — match the Doctor portal wordmark. */
+.assistant-shell .oralyn-auth-brand .oralyn-vector-brand{width:min(100%,460px)!important;max-width:460px!important;min-height:132px!important}
+.assistant-shell .oralyn-auth-brand .oralyn-approved-wordmark{width:100%!important;max-width:460px!important;height:132px!important;max-height:132px!important;object-fit:contain!important;object-position:left center!important}
+.assistant-shell .oralyn-app-squircle{width:148px!important;height:148px!important;margin:0 auto 20px!important}
+.assistant-shell .oralyn-app-squircle img{width:100%!important;height:100%!important;object-fit:contain!important}
+@media(max-width:900px){.assistant-shell .oralyn-auth-brand .oralyn-vector-brand{width:min(100%,360px)!important;min-height:108px!important}.assistant-shell .oralyn-auth-brand .oralyn-approved-wordmark{height:108px!important;max-height:108px!important}.assistant-shell .oralyn-app-squircle{width:120px!important;height:120px!important}}
+@media(max-width:560px){.assistant-shell .oralyn-auth-brand .oralyn-vector-brand{width:min(100%,300px)!important;min-height:92px!important}.assistant-shell .oralyn-auth-brand .oralyn-approved-wordmark{height:92px!important;max-height:92px!important}.assistant-shell .oralyn-app-squircle{width:108px!important;height:108px!important}}
