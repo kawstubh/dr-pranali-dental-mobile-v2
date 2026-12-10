@@ -1942,6 +1942,35 @@ if("IntersectionObserver"in window){var links=Array.prototype.slice.call(documen
 
 </script>
 
+
+<style id="oralyn-brand-final-responsive-fix">
+/* The prior 64–78px mobile rule clipped the logo. Keep the full official wordmark visible. */
+.oralyn-glass-header .nav .logo{
+  display:flex!important;align-items:center!important;justify-content:flex-start!important;
+  flex:0 0 210px!important;width:210px!important;min-width:0!important;max-width:210px!important;
+  overflow:visible!important;
+}
+.oralyn-glass-header .nav .logo img{
+  display:block!important;width:100%!important;max-width:100%!important;height:auto!important;
+  max-height:72px!important;object-fit:contain!important;object-position:left center!important;
+}
+@media(min-width:901px) and (max-width:1120px){
+  .oralyn-glass-header .nav .logo{flex-basis:178px!important;width:178px!important;max-width:178px!important}
+  .oralyn-glass-header .nav .logo img{max-height:62px!important}
+}
+@media(max-width:900px){
+  .oralyn-glass-header .nav{gap:8px!important}
+  .oralyn-glass-header .nav .logo{
+    flex:0 0 clamp(126px,40vw,160px)!important;width:clamp(126px,40vw,160px)!important;
+    min-width:126px!important;max-width:160px!important;overflow:visible!important
+  }
+  .oralyn-glass-header .nav .logo img{width:100%!important;max-width:100%!important;height:auto!important;max-height:56px!important}
+}
+@media(max-width:380px){
+  .oralyn-glass-header .nav .logo{flex-basis:124px!important;width:124px!important;min-width:124px!important}
+  .oralyn-glass-header .nav .logo img{max-height:48px!important}
+}
+</style>
 </body>
 
 </html>
