@@ -216,3 +216,19 @@ main.oralyn-auth-layout.oralyn-reference-layout {
 .assistant-reference-layout .oralyn-reference-panel{background:#071B33!important}
 .assistant-reference-layout .oralyn-reference-card .oralyn-auth-subtitle{color:#52677D!important;white-space:nowrap!important;font-size:12px!important}
 @media(max-width:760px){.assistant-reference-layout .oralyn-reference-card .oralyn-auth-subtitle{white-space:normal!important}}
+
+
+/* Assistant-specific logo parity; preserve the shared login palette and layout. */
+.assistant-reference-layout .oralyn-reference-story .oralyn-approved-wordmark{filter:none!important}
+.assistant-reference-layout .oralyn-reference-card .oralyn-login-card-wordmark{
+  width:168px!important;max-width:168px!important;height:56px!important;min-height:56px!important;
+  margin:0 auto 12px!important;padding:0!important;background:transparent!important;
+}
+.assistant-reference-layout .oralyn-reference-card .oralyn-login-card-wordmark img{
+  width:168px!important;max-width:168px!important;height:56px!important;max-height:56px!important;
+  object-fit:contain!important;filter:none!important;background:transparent!important;
+}
+@media(max-width:760px){
+ .assistant-reference-layout .oralyn-reference-card .oralyn-login-card-wordmark{width:156px!important;max-width:156px!important;height:52px!important;min-height:52px!important}
+ .assistant-reference-layout .oralyn-reference-card .oralyn-login-card-wordmark img{width:156px!important;max-width:156px!important;height:52px!important;max-height:52px!important}
+}
