@@ -1,5 +1,6 @@
 const DEFAULT_PAGES = Object.freeze({
   doctor: "dashboard",
+  assistant: "login",
 });
 
 const PUBLIC_PATIENT_PAGES = new Set(["home", "booking"]);
@@ -27,6 +28,9 @@ export function resolvePortalRoute(pathname = "/") {
     .split("/")
     .filter(Boolean);
   const requestedRole = segments[0];
+  if (requestedRole === "assistant") {
+    return { role: "assistant", page: "login" };
+  }
   if (requestedRole && requestedRole !== "doctor" && requestedRole !== "patient") {
     return { role: "doctor", page: DEFAULT_PAGES.doctor };
   }
@@ -47,6 +51,7 @@ export function resolvePortalRoute(pathname = "/") {
 }
 
 export function portalPath(role, page) {
+  if (role === "assistant") return "/assistant/";
   if (role === "patient") {
     const candidate = String(page || "home");
     const safePage = PUBLIC_PATIENT_PAGES.has(candidate) ? candidate : "home";
