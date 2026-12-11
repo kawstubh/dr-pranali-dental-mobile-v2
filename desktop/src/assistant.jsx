@@ -139,6 +139,7 @@ export default function AssistantApp() {
   const [user, setUser] = useState(null);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [tab, setTab] = useState("appointments");
   const [patients, setPatients] = useState([]);
   const [appointments, setAppointments] = useState([]);
@@ -434,20 +435,42 @@ export default function AssistantApp() {
 
   if (!token || !user) {
     return (
-      <main className="assistant-shell assistant-auth-shell">
-        <section className="assistant-auth-card">
-          <img className="assistant-logo" src="/oralyn-official-logo.png" alt="Oralyn official wordmark" />
-          <div className="assistant-eyebrow">RECEPTION ACCESS</div>
-          <h1>Clinic Assistant</h1>
-          <p className="assistant-intro">Sign in to manage patient contact intake and appointment coordination. Clinical records and clinical intelligence remain restricted to Doctors.</p>
-          <ErrorMessage>{error}</ErrorMessage>
-          <form onSubmit={signIn}>
-            <label>Email address<input type="email" autoComplete="username" required value={email} onChange={(event) => setEmail(event.target.value)} /></label>
-            <label>Password<input type="password" autoComplete="current-password" required value={password} onChange={(event) => setPassword(event.target.value)} /></label>
-            <button className="assistant-primary" type="submit" disabled={loginBusy}>{loginBusy ? "Signing inâ€¦" : "Sign in securely"}</button>
-          </form>
-          <div className="assistant-auth-foot"><ShieldCheck size={16} /> Separate staff role Â· Server-verified clinic access</div>
-          <a className="assistant-back" href="/">Back to Doctor sign in</a>
+      <main className="oralyn-auth-layout oralyn-reference-layout assistant-reference-layout">
+        <section className="oralyn-auth-story oralyn-reference-story" aria-label="About Oralyn">
+          <div className="oralyn-reference-atmosphere" />
+          <header className="oralyn-auth-brand"><div className="oralyn-vector-brand"><img className="oralyn-approved-wordmark" src="/oralyn-official-logo.png" alt="Oralyn" /></div></header>
+          <div className="oralyn-reference-clinic-art" aria-hidden="true" />
+          <div className="oralyn-auth-copy">
+            <span className="oralyn-auth-kicker">DENTAL CLINIC MANAGEMENT</span>
+            <h1>Smarter dental care,<br/><em>beautifully organized.</em></h1>
+            <div className="oralyn-reference-swoosh" />
+            <p className="oralyn-auth-intro">Coordinate appointments, patient contact intake, and front-desk workflows in one secure workspace.</p>
+            <div className="oralyn-auth-features" aria-label="Oralyn features">
+              <article><span className="oralyn-feature-icon"><CalendarDays size={30}/></span><b>Appointments</b></article>
+              <article><span className="oralyn-feature-icon"><Users size={30}/></span><b>Patients</b></article>
+              <article><span className="oralyn-feature-icon"><ClipboardList size={30}/></span><b>Reception tasks</b></article>
+              <article><span className="oralyn-feature-icon"><ShieldCheck size={30}/></span><b>Secure access</b></article>
+            </div>
+          </div>
+          <footer className="oralyn-auth-footnote"><span className="oralyn-footnote-dot"/> A clearer view of your clinic. A more connected way to care.</footer>
+        </section>
+        <section className="oralyn-auth-panel oralyn-reference-panel" aria-label="Clinic Assistant sign in">
+          <div className="oralyn-auth-card oralyn-reference-card assistant-reference-card">
+            <div className="oralyn-app-squircle" aria-label="Oralyn app icon"><img src="/oralyn-app-icon-approved.webp" alt="Oralyn app icon" /></div>
+            <span className="oralyn-auth-label">ASSISTANT PORTAL</span>
+            <h2>Oralyn Assistant</h2>
+            <p className="oralyn-auth-subtitle">Sign in with your clinic-issued email and password.</p>
+            {error && <div className="autherror" role="alert">{error}</div>}
+            <form onSubmit={signIn}>
+              <label className="oralyn-field"><span>Clinic email</span><span className="oralyn-input-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" strokeWidth="1.7"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"/></svg><input type="email" autoComplete="username" required value={email} placeholder="assistant@clinic.com" onChange={(event) => setEmail(event.target.value)} /></span></label>
+              <label className="oralyn-field"><span>Password</span><span className="oralyn-password-wrap"><svg className="oralyn-input-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2" fill="none" stroke="currentColor" strokeWidth="1.7"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"/></svg><input type={showPassword ? "text" : "password"} autoComplete="current-password" required value={password} placeholder="Enter your password" onChange={(event) => setPassword(event.target.value)} /><button type="button" className="oralyn-password-toggle" onClick={() => setShowPassword((value) => !value)} aria-label={showPassword ? "Hide password" : "Show password"}>{showPassword ? "Hide" : "Show"}</button></span></label>
+              <button className="oralyn-signin" type="submit" disabled={loginBusy}>{loginBusy && <span className="oralyn-spinner" aria-hidden="true" />}{loginBusy ? "Signing in securely…" : "Sign in"}</button>
+            </form>
+            <div className="oralyn-auth-divider"><span>SECURE CLINIC ACCESS</span></div>
+            <div className="oralyn-reference-admin-note">Your account is issued and managed by your clinic administrator. Public sign-up is disabled.</div>
+            <a className="oralyn-team-link assistant-reference-link" href="/doctor/">Doctor sign in <span>→</span></a>
+            <a className="oralyn-patient-link assistant-reference-link" href="/patient/home/">Patient services &amp; appointment booking <span>→</span></a>
+          </div>
         </section>
       </main>
     );
