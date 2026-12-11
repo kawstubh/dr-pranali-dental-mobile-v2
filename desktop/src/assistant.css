@@ -151,3 +151,44 @@ main.oralyn-auth-layout.oralyn-reference-layout {
 .assistant-shell .assistant-brand img{width:48px!important;height:48px!important;max-height:48px!important;object-fit:contain!important}
 .assistant-shell .assistant-brand span{font-size:10px!important;letter-spacing:.12em!important}
 @media(max-width:640px){.assistant-shell .assistant-brand img{width:44px!important;height:44px!important;max-height:44px!important}}
+
+
+/* Oralyn login brand correction — compact, proportional wordmark on every staff login. */
+.oralyn-auth-layout .oralyn-auth-story .oralyn-auth-brand{
+  width:auto!important;max-width:150px!important;min-height:0!important;
+  margin:0!important;padding:0!important;background:transparent!important;
+  border:0!important;box-shadow:none!important;overflow:visible!important;
+}
+.oralyn-auth-layout .oralyn-auth-story .oralyn-vector-brand{
+  display:flex!important;align-items:center!important;width:150px!important;
+  max-width:150px!important;min-height:0!important;margin:0!important;padding:0!important;
+  background:transparent!important;border:0!important;box-shadow:none!important;
+}
+.oralyn-auth-layout .oralyn-auth-story .oralyn-approved-wordmark{
+  display:block!important;width:150px!important;height:48px!important;
+  max-width:150px!important;max-height:48px!important;object-fit:contain!important;
+  object-position:left center!important;background:transparent!important;
+  border:0!important;border-radius:0!important;padding:0!important;box-shadow:none!important;
+}
+.oralyn-auth-layout .oralyn-reference-card .oralyn-login-card-wordmark{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:56px!important;height:56px!important;min-height:56px!important;
+  max-width:56px!important;margin:0 auto 12px!important;padding:0!important;
+  background:transparent!important;border:0!important;border-radius:0!important;
+  box-shadow:none!important;overflow:visible!important;
+}
+.oralyn-auth-layout .oralyn-reference-card .oralyn-login-card-wordmark img{
+  display:block!important;width:56px!important;height:56px!important;
+  max-width:56px!important;max-height:56px!important;object-fit:contain!important;
+  object-position:center!important;background:transparent!important;
+  border:0!important;border-radius:0!important;padding:0!important;box-shadow:none!important;
+}
+@media(max-width:760px){
+ .oralyn-auth-layout .oralyn-auth-story .oralyn-vector-brand,
+ .oralyn-auth-layout .oralyn-auth-story .oralyn-approved-wordmark{
+   width:140px!important;max-width:140px!important;
+ }
+ .oralyn-auth-layout .oralyn-auth-story .oralyn-approved-wordmark{
+   height:46px!important;max-height:46px!important;
+ }
+}
