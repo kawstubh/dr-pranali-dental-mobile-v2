@@ -71,3 +71,13 @@
 .assistant-reschedule-actions{display:flex;gap:9px;flex-wrap:wrap}
 .assistant-reschedule-actions button{min-height:42px}
 @media(max-width:640px){.assistant-reschedule-actions{display:grid}.assistant-reschedule-actions button{width:100%}}
+
+
+/* Approved Oralyn split-screen sign-in for Clinic Assistant. */
+.assistant-reference-layout .assistant-reference-card form{display:grid;gap:0;margin-top:0;}
+.assistant-reference-layout .assistant-reference-card .assistant-reference-link{display:flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;}
+.assistant-reference-layout .assistant-reference-card .oralyn-team-link{color:#087fe4;font-weight:800;}
+.assistant-reference-layout .assistant-reference-card .oralyn-patient-link{color:#59758b;font-weight:700;}
+.assistant-reference-layout .oralyn-reference-story .oralyn-approved-wordmark{width:clamp(150px,14vw,205px);max-height:74px;object-fit:contain;object-position:left center;}
+.assistant-reference-layout .oralyn-reference-story .oralyn-auth-brand{background:#fff;border-radius:12px;padding:8px 13px;width:max-content;box-shadow:0 8px 26px rgba(0,10,34,.16);}
+@media(max-width:760px){.assistant-reference-layout .oralyn-reference-story .oralyn-approved-wordmark{width:150px;}}
