@@ -4651,3 +4651,14 @@ main.oralyn-auth-layout.oralyn-reference-layout {
  .oralyn-auth-layout .oralyn-reference-card .oralyn-login-card-wordmark{height:60px!important;min-height:60px!important}
  .oralyn-auth-layout .oralyn-reference-card .oralyn-login-card-wordmark img{height:60px!important;max-height:60px!important}
 }
+
+
+/* Complete Oralyn brand lockup on Doctor and Patient-facing entry surfaces. */
+.oralyn-reference-story .oralyn-vector-brand{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:3px!important;width:min(100%,260px)!important;max-width:260px!important}
+.oralyn-reference-story .oralyn-approved-wordmark{display:block!important;width:100%!important;max-width:220px!important;height:auto!important;max-height:none!important;object-fit:contain!important;object-position:left center!important}
+.oralyn-platform-tagline{display:block!important;white-space:nowrap!important;overflow:visible!important;font-size:clamp(10px,1vw,13px)!important;line-height:1.35!important;font-weight:700!important;letter-spacing:.025em!important;color:#fff!important;text-align:left!important;margin:0!important;padding:0 0 0 2px!important}
+.oralyn-login-card-wordmark{width:min(100%,220px)!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;margin:0 auto 20px!important}
+.oralyn-login-card-wordmark img{display:block!important;width:100%!important;height:auto!important;max-height:none!important;object-fit:contain!important}
+.oralyn-login-card-wordmark .oralyn-platform-tagline{color:#173a57!important;font-size:11px!important;text-align:center!important;padding:0!important;white-space:nowrap!important}
+@media(max-width:900px){.oralyn-reference-story .oralyn-vector-brand{width:min(100%,230px)!important}.oralyn-reference-story .oralyn-approved-wordmark{max-width:205px!important}}
+@media(max-width:560px){.oralyn-reference-story .oralyn-vector-brand{width:min(100%,210px)!important}.oralyn-reference-story .oralyn-approved-wordmark{max-width:190px!important}.oralyn-login-card-wordmark{width:min(100%,205px)!important}}
