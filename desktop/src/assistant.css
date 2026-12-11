@@ -146,3 +146,8 @@ main.oralyn-auth-layout.oralyn-reference-layout {
  .assistant-reference-layout .oralyn-reference-card .oralyn-login-card-wordmark{width:min(100%,290px)!important;max-width:290px!important}
  .assistant-reference-layout .oralyn-reference-card .oralyn-login-card-wordmark img{max-height:92px!important}
 }
+
+/* Assistant workspace brand sizing aligned with Patient and Doctor headers. */
+.assistant-shell .assistant-brand img{width:48px!important;height:48px!important;max-height:48px!important;object-fit:contain!important}
+.assistant-shell .assistant-brand span{font-size:10px!important;letter-spacing:.12em!important}
+@media(max-width:640px){.assistant-shell .assistant-brand img{width:44px!important;height:44px!important;max-height:44px!important}}
