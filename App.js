@@ -764,8 +764,8 @@ const styles = StyleSheet.create({
   homeGreeting:{fontSize:23,fontWeight:'900',letterSpacing:-0.6,color:COLORS.navy},
   homeGreetingSub:{fontSize:12,color:COLORS.muted,marginTop:3},
   homeDashBrand:{flexDirection:'row',alignItems:'center',gap:6},
-  homeDashBrandMark:{width:30,height:30},
-  homeDashBrandText:{fontSize:17,fontWeight:'900',color:COLORS.navy},
+  homeDashBrandMark:{width:38,height:38},
+  homeDashBrandText:{fontSize:18,fontWeight:'900',color:COLORS.navy},
   homeDashHero:{minHeight:196,flexDirection:'row',alignItems:'center',overflow:'hidden',borderRadius:22,backgroundColor:'#0A8E9C',marginBottom:23},
   homeDashHeroCopy:{flex:1,padding:18},
   homeDashEyebrow:{fontSize:8,fontWeight:'900',letterSpacing:1.5,color:'#BDF8F3',marginBottom:8},
@@ -785,7 +785,7 @@ const styles = StyleSheet.create({
 
 export default function App() {
   const [fontsLoaded] = useFonts(Feather.font);
-  if (!fontsLoaded) return null;
+  if (!fontsLoaded) return <SafeAreaProvider><View style={{flex:1,alignItems:'center',justifyContent:'center',backgroundColor:'#F4FBFF',padding:24}}><SafeImage source={require('./assets/oralyn-official-logo.png')} style={{width:280,height:105,marginBottom:22}} resizeMode="contain" placeholder="Oralyn"/><ActivityIndicator size="large" color="#00BFC2"/><NativeText style={{marginTop:14,color:'#102C50',fontSize:13,fontWeight:'700'}}>Preparing your Oralyn experience…</NativeText></View></SafeAreaProvider>;
   return <SafeAreaProvider><LanguageProvider><AppContent /></LanguageProvider></SafeAreaProvider>;
 }
 
