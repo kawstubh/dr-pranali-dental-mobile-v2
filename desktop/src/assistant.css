@@ -192,3 +192,27 @@ main.oralyn-auth-layout.oralyn-reference-layout {
    height:46px!important;max-height:46px!important;
  }
 }
+
+/* Assistant login contrast parity with the shared Oralyn Doctor login. */
+.assistant-reference-layout .oralyn-reference-story{
+ background:linear-gradient(118deg,#06172f 0%,#082743 58%,#07334a 100%)!important;
+}
+.assistant-reference-layout .oralyn-reference-atmosphere,
+.assistant-reference-layout .oralyn-reference-clinic-art,
+.assistant-reference-layout .oralyn-reference-swoosh{display:none!important}
+.assistant-reference-layout .oralyn-reference-story .oralyn-approved-wordmark{filter:brightness(0) invert(1)!important;background:transparent!important}
+.assistant-reference-layout .oralyn-reference-story .oralyn-auth-kicker{color:#38BDF8!important}
+.assistant-reference-layout .oralyn-reference-story .oralyn-auth-copy h1{color:#fff!important}
+.assistant-reference-layout .oralyn-reference-story .oralyn-auth-copy h1 em{color:#2DD4BF!important}
+.assistant-reference-layout .oralyn-reference-story .oralyn-auth-intro{color:#F1F5F9!important}
+.assistant-reference-layout .oralyn-reference-story .oralyn-auth-features article{
+ display:flex!important;flex-direction:row!important;align-items:center!important;text-align:left!important;
+ padding:12px 14px!important;border:1px solid rgba(226,242,255,.18)!important;border-radius:13px!important;
+ background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.055))!important;
+ backdrop-filter:blur(12px)!important;
+}
+.assistant-reference-layout .oralyn-reference-story .oralyn-auth-features b{color:#fff!important}
+.assistant-reference-layout .oralyn-reference-story .oralyn-auth-footnote{color:#E2E8F0!important}
+.assistant-reference-layout .oralyn-reference-panel{background:#071B33!important}
+.assistant-reference-layout .oralyn-reference-card .oralyn-auth-subtitle{color:#52677D!important;white-space:nowrap!important;font-size:12px!important}
+@media(max-width:760px){.assistant-reference-layout .oralyn-reference-card .oralyn-auth-subtitle{white-space:normal!important}}
