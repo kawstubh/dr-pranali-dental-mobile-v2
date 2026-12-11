@@ -133,6 +133,7 @@ function WelcomeScreen({ onStart }) {
           <View style={styles.patientTrustItem}><Feather name="calendar" size={20} color={COLORS.blue} /><Text style={styles.patientTrustLabel}>Appointments</Text></View>
           <View style={styles.patientTrustItem}><Feather name="heart" size={20} color={COLORS.teal} /><Text style={styles.patientTrustLabel}>Care history</Text></View>
           <View style={styles.patientTrustItem}><Feather name="book-open" size={20} color={COLORS.blue} /><Text style={styles.patientTrustLabel}>Dental guidance</Text></View>
+          <View style={styles.patientTrustItem}><Feather name="shield" size={20} color={COLORS.teal} /><Text style={styles.patientTrustLabel}>Secure care</Text></View>
         </View>
         <Pressable onPress={() => onStart('Services')} style={styles.exploreButton}>
           <Text style={styles.exploreText}>Browse dental services</Text><Feather name="arrow-right" size={16} color={COLORS.blue} />
