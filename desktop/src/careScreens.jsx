@@ -256,8 +256,9 @@ export function DoctorCareManagement({ page, token, activePatient, ping }) {
       }
     };
     const printInvoice = (invoice) => {
-      const popup = window.open("", "_blank", "noopener,noreferrer");
+      const popup = window.open("", "_blank");
       if (!popup) { ping("Allow pop-ups to print this invoice."); return; }
+      popup.opener = null;
       const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[char]));
       const money = (paise) => new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR" }).format((Number(paise) || 0) / 100);
       const items = (invoice.items || []).map((item) => `<tr><td>${escapeHtml(item.description || "Dental service")}</td><td class="amount">${money(item.total_paise)}</td></tr>`).join("");
