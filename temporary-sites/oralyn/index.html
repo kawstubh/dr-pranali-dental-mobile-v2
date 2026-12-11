@@ -1831,8 +1831,8 @@ html{scroll-padding-top:110px!important}
     <img class="oralyn-photo-art" src="assets/oralyn-hero-consultation.jpg" width="1672" height="941" alt="Dentist consulting with a patient in a bright modern dental clinic" fetchpriority="high" decoding="async">
     <div class="oralyn-photo-shade" aria-hidden="true"></div>
     <div class="oralyn-photo-brand">
-      <a href="#home" aria-label="Oralyn home"><img src="assets/oralyn-official-logo.png" width="377" height="125" alt="Oralyn"></a>
-      <div class="oralyn-brand-actions"><span>Complete Dental Care Platform</span><a href="founders.html">Meet Our Founders <span aria-hidden="true">↗</span></a></div>
+      <div class="oralyn-photo-brand-lockup"><a href="#home" aria-label="Oralyn home"><img src="assets/oralyn-official-logo.png" width="377" height="125" alt="Oralyn"></a><span class="oralyn-platform-tagline">Complete Dental Care Platform</span></div>
+      <div class="oralyn-brand-actions"><a href="founders.html">Meet Our Founders <span aria-hidden="true">↗</span></a></div>
     </div>
     <div class="oralyn-photo-copy">
       <span class="oralyn-photo-kicker">THE CONNECTED DENTAL PRACTICE</span>
@@ -2082,3 +2082,14 @@ body{font-size:16px}
 
 </html>
 
+
+<style>
+/* Brand lockup correction: tagline sits directly below the official Oralyn wordmark. */
+.oralyn-photo-brand{align-items:flex-start!important;gap:22px!important}
+.oralyn-photo-brand-lockup{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0}
+.oralyn-photo-brand-lockup>a{display:block;line-height:0}
+.oralyn-photo-brand-lockup img{display:block;width:clamp(190px,19vw,245px)!important;height:auto!important;max-width:100%;object-fit:contain;object-position:left center}
+.oralyn-platform-tagline{display:block;margin:0;padding-left:2px;color:#fff;font-size:clamp(11px,1vw,14px);font-weight:700;letter-spacing:.035em;line-height:1.35;white-space:nowrap}
+.oralyn-brand-actions{display:flex;align-items:flex-start;justify-content:flex-start;padding-top:8px}
+@media(max-width:650px){.oralyn-photo-brand{gap:12px!important;flex-wrap:wrap}.oralyn-photo-brand-lockup img{width:min(205px,58vw)!important}.oralyn-platform-tagline{font-size:11px}.oralyn-brand-actions{padding-top:4px}}
+</style>
