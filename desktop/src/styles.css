@@ -4460,3 +4460,7 @@ main.oralyn-auth-layout.oralyn-reference-layout {
  .oralyn-reference-card .oralyn-login-card-wordmark{width:min(100%,290px)!important;max-width:290px!important}
  .oralyn-reference-card .oralyn-login-card-wordmark img{max-height:92px!important}
 }
+
+/* Branded boot state shared by the Oralyn Doctor web workspace. */
+.oralyn-boot-indicator{display:flex;align-items:center;justify-content:center;gap:12px;margin:12px auto 16px;padding:12px 14px;border:1px solid #d8e8ef;border-radius:12px;background:#f4fbff;color:#31516a;font-size:12px;font-weight:700}
+.oralyn-boot-indicator img{width:104px;height:34px;object-fit:contain}
