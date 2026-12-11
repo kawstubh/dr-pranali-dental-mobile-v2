@@ -457,7 +457,7 @@ export default function AssistantApp() {
           </div>
           <div className="oralyn-auth-copy">
             <span className="oralyn-auth-kicker">DENTAL CLINIC MANAGEMENT</span>
-            <h1>Smarter dental care,<br/><em>beautifully organized.</em></h1>
+            <h1>Your Smile,<br/><em>Our Care.</em></h1>
             <div className="oralyn-reference-swoosh" />
             <p className="oralyn-auth-intro">Coordinate appointments, welcome patients, and keep your clinic workflows beautifully organized.</p>
             <div className="oralyn-auth-features" aria-label="Oralyn features">
