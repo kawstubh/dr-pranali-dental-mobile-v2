@@ -359,7 +359,7 @@ function App() {
         </div>
       )}
       <aside className={mobile ? "sidebar open" : "sidebar"}>
-        <div className="brand"><img src="/oralyn-app-icon.png" alt="Oralyn app icon" /><button className="close" onClick={() => B(false)}>
+        <div className="brand"><img src="/oralyn-app-icon.png" alt="Oralyn app icon" /><span className="brand-name">Oralyn</span><button className="close" onClick={() => B(false)}>
             <X />
           </button>
         </div>
