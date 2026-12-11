@@ -533,7 +533,7 @@ function LoginScreen({ loading, error, onLogin, onPatient, onAssistant }) {
         <div className="oralyn-reference-clinic-art" aria-hidden="true"><OralynClinicIllustration /></div>
         <div className="oralyn-auth-copy">
           <span className="oralyn-auth-kicker">DENTAL CLINIC MANAGEMENT</span>
-          <h1>Smarter dental care,<br/><em>beautifully organized.</em></h1>
+          <h1>Your Smile,<br/><em>Our Care.</em></h1>
           <div className="oralyn-reference-swoosh" />
           <p className="oralyn-auth-intro">Manage appointments, patients, treatment plans, and clinic workflows in one secure workspace.</p>
           <div className="oralyn-auth-features" aria-label="Oralyn features">
