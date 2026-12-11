@@ -295,7 +295,7 @@ function App() {
         loading={booting}
         error={authError}
         onPatient={() => {
-          window.location.assign("/patient/home/");
+          window.location.assign("/patient/booking/");
         }}
         onAssistant={() => {
           window.location.assign("/assistant/");
