@@ -138,6 +138,7 @@ export default function AssistantApp() {
   const [user, setUser] = useState(null);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [tab, setTab] = useState("appointments");
   const [patients, setPatients] = useState([]);
   const [appointments, setAppointments] = useState([]);
@@ -484,14 +485,16 @@ export default function AssistantApp() {
               </label>
               <label className="oralyn-field"><span>Password</span>
                 <span className="oralyn-password-wrap"><svg className="oralyn-input-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2" fill="none" stroke="currentColor" strokeWidth="1.7"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" strokeWidth="1.7"/></svg>
-                  <input type="password" autoComplete="current-password" required value={password} placeholder="Enter your password" onChange={(event) => setPassword(event.target.value)} />
+                  <input type={showPassword ? "text" : "password"} autoComplete="current-password" required value={password} placeholder="Enter your password" onChange={(event) => setPassword(event.target.value)} />
+                  <button type="button" className="oralyn-password-toggle" onClick={() => setShowPassword((value) => !value)} aria-label={showPassword ? "Hide password" : "Show password"}>{showPassword ? "Hide" : "Show"}</button>
                 </span>
               </label>
               <button className="oralyn-signin" type="submit" disabled={loginBusy}>{loginBusy ? "Signing in securely…" : "Sign in"}</button>
             </form>
             <div className="oralyn-auth-divider"><span>SECURE CLINIC ACCESS</span></div>
             <div className="oralyn-reference-admin-note">Your account is issued and managed by your clinic administrator. Public sign-up is disabled.</div>
-            <a className="oralyn-team-link assistant-reference-back" href="/doctor/login">Doctor portal sign in <span>→</span></a>
+            <a className="oralyn-team-link assistant-reference-back" href="/doctor/">Doctor portal sign in <span>→</span></a>
+            <a className="oralyn-patient-link assistant-reference-back" href="/patient/booking/">Book a patient appointment <span>→</span></a>
           </div>
         </section>
       </main>
