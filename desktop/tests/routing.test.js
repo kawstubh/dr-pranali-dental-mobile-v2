@@ -26,6 +26,11 @@ test("all patient SPA paths redirect to the account-free static pages", () => {
   assert.deepEqual(resolvePortalRoute("/patient/booking/"), booking);
 });
 
+test("the Clinic Assistant route resolves to its separate sign-in surface", () => {
+  assert.deepEqual(resolvePortalRoute("/assistant/"), { role: "assistant", page: "login" });
+  assert.equal(portalPath("assistant", "login"), "/assistant/");
+});
+
 test("Doctor clinical routes resolve to the matching workspace page", () => {
   assert.deepEqual(resolvePortalRoute("/doctor/clinical"), {
     role: "doctor",
