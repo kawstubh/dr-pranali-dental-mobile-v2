@@ -26,10 +26,14 @@ test("mobile hero headline and both primary actions fit within the first viewpor
   expect(await page.locator(".hero-actions").evaluate((el) => el.scrollWidth <= el.clientWidth)).toBeTruthy();
 });
 
-test("mobile role tab panel stacks media below text without overlap", async ({ page }) => {
+test("mobile role panel leads with a large uncropped preview above concise copy", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
   const copy = await page.locator(".role-copy").boundingBox();
   const media = await page.locator(".role-media").boundingBox();
-  expect(copy && media && copy.y + copy.height <= media.y).toBeTruthy();
+  const preview = await page.locator(".role-media img").boundingBox();
+  expect(copy && media && media.y + media.height <= copy.y).toBeTruthy();
+  expect(media?.height).toBeGreaterThanOrEqual(290);
+  expect(preview?.height).toBeGreaterThanOrEqual(270);
+  expect(await page.locator(".role-media img").evaluate((img) => getComputedStyle(img).objectFit)).toBe("contain");
 });
