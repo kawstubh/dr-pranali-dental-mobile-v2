@@ -1970,19 +1970,42 @@ html{scroll-padding-top:110px!important}
 
 </div></section>
 
-<section class="section portal-section" id="portals"><div class="wrap"><div class="center"><span class="eyebrow">Choose your workspace</span><h2>One platform. The right portal for every role.</h2><p class="lead">Select a role to explore its experience and open the corresponding Oralyn workspace.</p></div><div class="portal-shell"><div class="tabs" role="tablist" aria-label="Select an Oralyn portal"><button class="tab active" id="tabPatient" role="tab" aria-selected="true" aria-controls="portalPanel" data-role="patient">Patient Portal</button><button class="tab" id="tabDoctor" role="tab" aria-selected="false" aria-controls="portalPanel" data-role="doctor">Doctor Workspace</button><button class="tab" id="tabAssistant" role="tab" aria-selected="false" aria-controls="portalPanel" data-role="assistant">Assistant Portal</button></div><div class="portal-content" id="portalPanel" role="tabpanel" aria-labelledby="tabPatient"><div class="portal-copy"><span class="eyebrow" id="portalEyebrow">For patients</span><h3 id="portalTitle">Your dental care, made simpler.</h3><p id="portalDescription">Find clinic information, manage appointments and stay connected with your dental care journey through a welcoming patient experience.</p><ul class="portal-list" id="portalFeatures"><li>Appointment discovery and booking</li><li>Patient profile and visit information</li><li>Clinic services and communication</li></ul><a class="btn primary" id="portalAction" href="https://oralyn-patient-web.onrender.com/" target="_blank" rel="noopener">Open Patient Portal &rarr;</a></div><div class="portal-phone-stage patient" id="portalPreview" aria-label="Interactive Oralyn workspace preview">
-
-<div class="portal-device-frame"><div class="portal-device-camera"></div>
-
-<div class="portal-ui-fallback" id="portalUiPreview">
-
-<section class="workspace-mock patient-mock is-active" data-preview="patient" aria-hidden="false"><div class="mock-topline"><span>ORALYN</span><span class="mini-status-indicators"><i></i><i></i><i></i></span></div><div class="mock-patient-hero"><small>YOUR DENTAL CARE</small><strong>Your smile,<br>your care.</strong><p>Everything you need to stay connected with your clinic.</p><span>Request an appointment</span></div><div class="mock-section-title"><small>START WITH YOUR CARE</small><b>Choose a dental service</b></div><div class="mock-service-row"><i>PD</i><span><b>General dentistry</b><small>Explore clinic services</small></span><em>Open</em></div><div class="mock-service-row"><i>AP</i><span><b>My appointments</b><small>View your visit requests</small></span><em>Open</em></div><div class="mock-bottom-nav"><span>HOME<small>Home</small></span><span>LIST<small>Services</small></span><span>VISIT<small>Visits</small></span><span>USER<small>Profile</small></span></div></section>
-
-<section class="workspace-mock doctor-mock" data-preview="doctor" aria-hidden="true"><div class="mock-topline"><span>ORALYN / DOCTOR</span><span>DR</span></div><div class="mock-doctor-heading"><small>CLINICAL WORKSPACE</small><strong>Good morning, Doctor.</strong><span>Tuesday | Clinic overview</span></div><div class="mock-doctor-metrics"><div><small>Today's visits</small><b>08</b><em>Scheduled</em></div><div><small>Active patients</small><b>24</b><em>In practice</em></div></div><div class="mock-queue-title"><b>Today's appointments</b><small>View schedule</small></div><div class="mock-appointment"><i></i><span><b>Patient visit</b><small>09:30 | Consultation</small></span><em>Confirmed</em></div><div class="mock-appointment"><i></i><span><b>Follow-up visit</b><small>10:15 | Review</small></span><em>Upcoming</em></div><div class="mock-chart-card"><small>CLINICAL WORKFLOW</small><b>Patient record | Dental chart</b><span>Doctor-reviewed documentation</span></div><div class="mock-bottom-nav"><span>HOME<small>Overview</small></span><span>TIME<small>Schedule</small></span><span>LIST<small>Patients</small></span><span>SET<small>Settings</small></span></div></section>
-
-<section class="workspace-mock assistant-mock" data-preview="assistant" aria-hidden="true"><div class="mock-topline"><span>ORALYN / ASSISTANT</span><span>TEAM</span></div><div class="mock-assistant-heading"><small>FRONT DESK / TODAY</small><strong>Clinic operations.</strong><p>Keep the day organised and moving.</p></div><div class="mock-assistant-stats"><div><b>12</b><small>Appointments</small></div><div><b>04</b><small>Arrivals</small></div><div><b>03</b><small>To confirm</small></div></div><div class="mock-queue-title"><b>Reception queue</b><small>Today's list</small></div><div class="mock-appointment"><i></i><span><b>New patient</b><small>Registration | 09:30</small></span><em>Arrived</em></div><div class="mock-appointment"><i></i><span><b>Appointment check-in</b><small>Follow-up | 10:15</small></span><em>Next</em></div><div class="mock-assistant-action"><b>+</b><span><strong>Register a patient</strong><small>Start a new intake</small></span><em>Open</em></div><div class="mock-bottom-nav"><span>HOME<small>Overview</small></span><span>TIME<small>Appointments</small></span><span>LIST<small>Patients</small></span><span>MORE<small>More</small></span></div></section>
-
-</div></div></div></div></div></div></div></section>
+<section class="section portal-section" id="portals"><div class="wrap">
+<div class="center"><span class="eyebrow">Choose your workspace</span><h2>One platform. The right portal for every role.</h2><p class="lead">Select a role to explore its experience and open the corresponding Oralyn workspace.</p></div>
+<div class="portal-shell portal-shell-editorial">
+<div class="tabs" role="tablist" aria-label="Select an Oralyn portal">
+<button class="tab active" id="tabPatient" role="tab" aria-selected="true" aria-controls="portalPanel" data-role="patient"><span aria-hidden="true">♙</span> Patient Portal</button>
+<button class="tab" id="tabDoctor" role="tab" aria-selected="false" aria-controls="portalPanel" data-role="doctor"><span aria-hidden="true">⚕</span> Doctor Workspace</button>
+<button class="tab" id="tabAssistant" role="tab" aria-selected="false" aria-controls="portalPanel" data-role="assistant"><span aria-hidden="true">▣</span> Assistant Portal</button>
+</div>
+<div class="portal-content portal-content-editorial" id="portalPanel" role="tabpanel" aria-labelledby="tabPatient">
+<div class="portal-copy portal-copy-editorial">
+<span class="eyebrow" id="portalEyebrow">For patients</span>
+<h3 id="portalTitle">Your dental care, made simpler.</h3>
+<p id="portalDescription">Find clinic information, manage appointments and stay connected with your dental care journey through a welcoming patient experience.</p>
+<ul class="portal-list portal-highlights" id="portalFeatures">
+<li><span class="highlight-icon" aria-hidden="true">▦</span><span>Book appointments</span></li>
+<li><span class="highlight-icon" aria-hidden="true">♧</span><span>View treatments &amp; services</span></li>
+<li><span class="highlight-icon" aria-hidden="true">♧</span><span>Stay updated with your clinic</span></li>
+</ul>
+<a class="btn primary" id="portalAction" href="https://oralyn-patient-web.onrender.com/" target="_blank" rel="noopener">Open Patient Portal <span aria-hidden="true">→</span></a>
+</div>
+<div class="portal-showcase patient" id="portalPreview" aria-label="Oralyn Patient Portal visual preview">
+<div class="portal-scene patient-scene is-active" data-preview="patient" aria-hidden="false">
+<img class="scene-photo" src="assets/oralyn-hero-consultation.jpg" alt="Dentist welcoming a patient in a bright modern dental clinic" loading="lazy" decoding="async" width="1600" height="900">
+<div class="scene-caption"><span>ORALYN PATIENT</span><strong>Your care, in one place.</strong><small>Appointments · Treatments · Clinic updates</small></div>
+<div class="scene-phone"><img src="assets/patient-mobile.png" alt="Preview of the Oralyn patient appointment experience" loading="lazy" decoding="async" width="430" height="932"></div>
+</div>
+<div class="portal-scene doctor-scene" data-preview="doctor" aria-hidden="true">
+<img class="scene-photo" src="assets/oralyn-doctor-portal-preview.svg" alt="Oralyn Doctor clinical workspace dashboard preview" loading="lazy" decoding="async" width="1280" height="800">
+<div class="scene-caption"><span>ORALYN DOCTOR</span><strong>Clinical work, clearly organised.</strong><small>Patient records · Appointments · Clinical tools</small></div>
+</div>
+<div class="portal-scene assistant-scene" data-preview="assistant" aria-hidden="true">
+<img class="scene-photo" src="assets/oralyn-assistant-frontdesk.svg" alt="Oralyn assistant coordinating appointments at a modern clinic reception" loading="lazy" decoding="async" width="960" height="540">
+<div class="scene-caption"><span>ORALYN ASSISTANT</span><strong>Every clinic day, in sync.</strong><small>Registration · Scheduling · Front-desk operations</small></div>
+</div>
+</div>
+</div></div></div></section>
 
 <section class="section" id="security"><div class="wrap"><div class="center"><span class="eyebrow">Security &amp; Privacy</span><h2>Designed for responsible clinical workflows.</h2><p class="lead">Access controls and privacy-conscious product design support accountable handling of clinic information.</p></div><div class="security-strip">
 
@@ -2046,7 +2069,7 @@ assistant:{eyebrow:"For clinic teams",title:"Bring daily clinic operations toget
 
 var tabs=Array.prototype.slice.call(document.querySelectorAll(".tab")),panel=document.getElementById("portalPanel");
 
-function choose(role){var d=data[role];if(!d)return;tabs.forEach(function(t){var active=t.dataset.role===role;t.classList.toggle("active",active);t.setAttribute("aria-selected",String(active));t.tabIndex=active?0:-1;});var activeTab=tabs.find(function(t){return t.dataset.role===role;});panel.setAttribute("aria-labelledby",activeTab.id);document.getElementById("portalEyebrow").textContent=d.eyebrow;document.getElementById("portalTitle").textContent=d.title;document.getElementById("portalDescription").textContent=d.description;var list=document.getElementById("portalFeatures");list.replaceChildren();d.features.forEach(function(f){var li=document.createElement("li");li.textContent=f;list.appendChild(li);});var action=document.getElementById("portalAction");action.textContent=d.action+" \u2192";action.href=d.url;var preview=document.getElementById("portalPreview");preview.className="portal-phone-stage "+d.preview;var previewScreens=Array.prototype.slice.call(document.querySelectorAll(".workspace-mock"));previewScreens.forEach(function(screen){var active=screen.dataset.preview===role;screen.classList.toggle("is-active",active);screen.setAttribute("aria-hidden",String(!active));});}
+function choose(role){var d=data[role];if(!d)return;tabs.forEach(function(t){var active=t.dataset.role===role;t.classList.toggle("active",active);t.setAttribute("aria-selected",String(active));t.tabIndex=active?0:-1;});var activeTab=tabs.find(function(t){return t.dataset.role===role;});panel.setAttribute("aria-labelledby",activeTab.id);document.getElementById("portalEyebrow").textContent=d.eyebrow;document.getElementById("portalTitle").textContent=d.title;document.getElementById("portalDescription").textContent=d.description;var list=document.getElementById("portalFeatures");list.replaceChildren();d.features.forEach(function(f){var li=document.createElement("li");li.textContent=f;list.appendChild(li);});var action=document.getElementById("portalAction");action.textContent=d.action+" \u2192";action.href=d.url;var preview=document.getElementById("portalPreview");preview.className="portal-showcase "+d.preview;var previewScreens=Array.prototype.slice.call(document.querySelectorAll(".portal-scene"));previewScreens.forEach(function(screen){var active=screen.dataset.preview===role;screen.classList.toggle("is-active",active);screen.setAttribute("aria-hidden",String(!active));});}
 
 tabs.forEach(function(t,i){t.addEventListener("click",function(){choose(t.dataset.role);});t.addEventListener("keydown",function(e){if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();var next=(i+(e.key==="ArrowRight"?1:-1)+tabs.length)%tabs.length;tabs[next].focus();tabs[next].click();}});});
 
@@ -2394,6 +2417,62 @@ body{font-size:16px}
 #product-previews .product-preview-copy a:focus-visible{outline:3px solid rgba(0,198,200,.45);outline-offset:4px;border-radius:4px}
 @media(max-width:850px){#product-previews .product-preview-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#product-previews .product-preview-card:last-child{grid-column:1/-1}}
 @media(max-width:600px){#product-previews .product-preview-grid{grid-template-columns:minmax(0,1fr)}#product-previews .product-preview-card:last-child{grid-column:auto}#product-previews .product-preview-card{min-height:0}#product-previews .product-preview-copy{padding:23px!important}}
+
+/* ORALYN ROLE PORTAL EDITORIAL SHOWCASE */
+.portal-shell-editorial{overflow:hidden;border:1px solid #e8e4dc;border-radius:28px;background:#fff;box-shadow:0 22px 60px rgba(16,44,80,.09)}
+.portal-shell-editorial .tabs{gap:8px;padding:12px 14px;background:#faf8f3;border-bottom:1px solid #eee9df}
+.portal-shell-editorial .tab{display:flex;align-items:center;justify-content:center;gap:11px;min-height:64px;padding:12px 16px;border-radius:15px;color:#173d5b;font-size:clamp(12px,1.1vw,17px);font-weight:800;transition:background .2s ease,color .2s ease,transform .2s ease}
+.portal-shell-editorial .tab span{font-size:25px;line-height:1;color:#0b6385}
+.portal-shell-editorial .tab.active{background:linear-gradient(135deg,#155c80,#0b3557);color:#fff;box-shadow:0 9px 20px rgba(11,53,87,.18)}
+.portal-shell-editorial .tab.active span{color:#fff}
+.portal-content-editorial{display:block;padding:clamp(24px,4vw,52px) clamp(22px,4vw,42px) 34px}
+.portal-copy-editorial{max-width:100%}
+.portal-copy-editorial .eyebrow{display:inline-flex;align-items:center;gap:12px;margin-bottom:10px;color:#176a9b;font-size:clamp(12px,1vw,16px);font-weight:850;letter-spacing:.16em;text-transform:uppercase}
+.portal-copy-editorial .eyebrow:before{content:"";display:inline-block;width:34px;height:3px;background:#d8b86d}
+.portal-copy-editorial h3{max-width:900px;margin:0 0 12px;color:#102c50;font-size:clamp(28px,3.4vw,46px);line-height:1.12;letter-spacing:-.04em}
+.portal-copy-editorial p{max-width:900px;margin:0;color:#526273;font-size:clamp(15px,1.4vw,20px);line-height:1.55}
+.portal-highlights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:26px 0 25px}
+.portal-highlights li{display:flex;align-items:center;gap:13px;min-height:62px;padding:7px 20px 7px 0;color:#172f48;font-size:clamp(13px,1.15vw,17px);font-weight:750;line-height:1.3}
+.portal-highlights li+li{padding-left:20px;border-left:1px solid #dce4e9}
+.highlight-icon{display:grid;place-items:center;flex:0 0 54px;width:54px;height:54px;border-radius:17px;background:#eff8f8;color:#0799aa;font-size:27px;font-weight:800}
+.portal-copy-editorial .btn{min-height:58px;padding:15px 30px;border-radius:13px;font-size:clamp(15px,1.2vw,19px);font-weight:800;box-shadow:0 10px 22px rgba(9,59,91,.14)}
+.portal-showcase{position:relative;min-height:clamp(300px,38vw,500px);margin-top:30px;overflow:hidden;border-radius:25px;background:#e8f4f6}
+.portal-scene{display:none;position:relative;isolation:isolate;min-height:clamp(300px,38vw,500px);overflow:hidden;background:#eaf5f7}
+.portal-scene.is-active{display:block;animation:portalSceneIn .45s ease both}
+@keyframes portalSceneIn{from{opacity:.55;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.portal-scene .scene-photo{display:block;width:100%;height:100%;min-height:clamp(300px,38vw,500px);object-fit:cover;object-position:center}
+.patient-scene .scene-photo{object-position:center 48%}
+.scene-caption{position:absolute;z-index:2;left:clamp(20px,4vw,52px);bottom:clamp(20px,3vw,38px);display:grid;gap:7px;max-width:min(48%,520px);padding:20px 24px;border:1px solid rgba(255,255,255,.52);border-radius:16px;background:rgba(7,29,54,.78);backdrop-filter:blur(12px);color:#fff;box-shadow:0 15px 36px rgba(7,29,54,.18)}
+.scene-caption span{color:#8de9e6;font-size:10px;font-weight:850;letter-spacing:.16em}
+.scene-caption strong{font-size:clamp(17px,2vw,27px);line-height:1.15}
+.scene-caption small{color:#e0edf4;font-size:12px;line-height:1.4}
+.scene-phone{position:absolute;z-index:3;right:clamp(22px,8vw,110px);bottom:-20px;width:clamp(130px,18vw,230px);height:92%;padding:7px;border:3px solid #13283e;border-radius:28px 28px 0 0;background:#07182b;box-shadow:0 20px 45px rgba(7,29,54,.28);transform:rotate(5deg);transform-origin:center bottom}
+.scene-phone img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;border-radius:20px 20px 0 0;background:#fff}
+.doctor-scene{background:#07182b}
+.doctor-scene .scene-photo{object-fit:cover;object-position:center}
+.assistant-scene{background:#e9f8f7}
+.assistant-scene .scene-photo{object-fit:cover;object-position:center}
+@media(max-width:760px){
+ .portal-shell-editorial{border-radius:21px}
+ .portal-shell-editorial .tabs{gap:5px;padding:8px}
+ .portal-shell-editorial .tab{flex:1;min-width:0;min-height:58px;flex-direction:column;gap:4px;padding:7px 4px;border-radius:12px;font-size:10px;line-height:1.2;text-align:center}
+ .portal-shell-editorial .tab span{font-size:20px}
+ .portal-content-editorial{padding:24px 16px 18px}
+ .portal-copy-editorial h3{font-size:clamp(27px,7vw,36px)}
+ .portal-copy-editorial p{font-size:15px}
+ .portal-highlights{grid-template-columns:1fr;gap:8px;margin:20px 0}
+ .portal-highlights li,.portal-highlights li+li{min-height:48px;padding:4px 0;border:0;font-size:14px}
+ .highlight-icon{flex-basis:42px;width:42px;height:42px;border-radius:13px;font-size:22px}
+ .portal-copy-editorial .btn{width:100%;justify-content:center;min-height:54px}
+ .portal-showcase,.portal-scene{min-height:300px;margin-top:22px;border-radius:17px}
+ .portal-scene .scene-photo{min-height:300px}
+ .scene-caption{left:12px;bottom:12px;max-width:65%;padding:12px 13px;border-radius:12px}
+ .scene-caption strong{font-size:17px}
+ .scene-caption small{font-size:10px}
+ .scene-phone{right:10px;bottom:-8px;width:30%;height:78%;padding:4px;border-radius:18px 18px 0 0}
+ .scene-phone img{border-radius:13px 13px 0 0}
+}
+@media(prefers-reduced-motion:reduce){.portal-scene.is-active{animation:none}}
 </style>
 
 
