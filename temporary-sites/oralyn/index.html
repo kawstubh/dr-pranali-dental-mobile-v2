@@ -1903,8 +1903,10 @@ html{scroll-padding-top:110px!important}
   .oralyn-photo-hero .hero-capabilities { margin-top:0 !important; }
 }
 @media (min-width:761px) {
+  /* Flatten both wrappers so existing desktop grid/flex children remain direct layout items. */
+  .oralyn-mobile-accordion { display:contents !important; }
   .oralyn-mobile-accordion > summary { display:none !important; }
-  .oralyn-mobile-accordion[open] > .mobile-accordion-content { display:contents; }
+  .oralyn-mobile-accordion[open] > .mobile-accordion-content { display:contents !important; }
 }
 @media (prefers-reduced-motion:reduce) {
   .oralyn-mobile-accordion[open] .mobile-accordion-content { animation:none; }
