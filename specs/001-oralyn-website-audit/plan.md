@@ -119,3 +119,29 @@ A standalone marketing application under apps/marketing/ is selected. Existing d
 ## Complexity tracking
 
 No constitutional violations or architecture exceptions are requested.
+
+
+## Revised homepage design and interaction plan (2026-12-13)
+
+The homepage migration in this plan is now governed by spec.md §9. Its six sections are Hero, three-role switcher, Capabilities, UIE Dentistry & Clinical Safety, Transparent Pricing, and Demo Form & Compact Footer. The user-supplied CSS is a design reference only; do not append its broad global selectors.
+
+### Component additions
+- components/hero.tsx and components/hero-actions.tsx
+- components/role-switcher.tsx (client component with accessible Patient/Doctor/Assistant tabs)
+- components/capability-carousel.tsx (desktop grid; mobile swipe/scroll-snap with accessible pagination)
+- components/safety-disclosure.tsx (responsive two-column content and mobile disclosure)
+- components/pricing-section.tsx and components/pricing-card.tsx
+- components/demo-form.tsx (client-side state only) and app/api/demo/route.ts (server-side Web3Forms/API proxy only if supported by hosting/runtime)
+- components/mobile-action-bar.tsx and components/footer-disclosures.tsx
+
+### Data and behavior
+Keep pricing and role content in typed content modules, not duplicated markup. Confirm the four plan names/prices against live source evidence before rendering. Role tabs must expose selected state and keyboard operation; each portal action uses the existing verified destination. Carousels must remain keyboard/touch operable and must not trap focus. Accordions use semantic buttons and aria-expanded/controls. Sticky mobile actions include safe-area padding and content bottom offset.
+
+### Demo form security
+Use a server-side route to forward validated fields to Web3Forms or a separately verified approved endpoint. Store access keys only in hosting environment variables; never in NEXT_PUBLIC variables, committed files, browser bundles, logs or screenshots. Validate required fields server-side, return non-sensitive inline status, and include basic abuse mitigation. Confirm hosting supports the required server route before implementation; if it is static-only, pause and present a secure compatible alternative rather than exposing the key.
+
+### Layout implementation
+Use semantic scoped classes (for example .section, .container, .role-switcher, .pricing-track, .capability-track, .media-frame, .card-content). Avoid global [class*="..."] selectors and broad !important overrides. Desktop section padding 48–64px, max-width 1120px, 16–20px gaps and approximately 20px card padding. Mobile section padding 28–32px 16px, 16px card padding, 28px h1 / 22px h2 target, horizontal scroll-snap for pricing/capabilities, and a fixed bottom action bar that accounts for safe areas and focus visibility.
+
+### Revised quality gates
+Add measured page-height ratio at 360px and 390px; verify the target of <=6 viewport heights at 390px with justified exceptions documented. Assert exactly six top-level homepage sections, three role tabs, nine capabilities, four unique ordered pricing plans, Plan 02 Most Popular, no overlap, Assistant image fallback, form success/error/loading states, accessible footer disclosures and sticky-bar non-obstruction. Existing route, logo, portal, security, responsive and accessibility gates remain in force.

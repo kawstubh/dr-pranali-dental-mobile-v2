@@ -149,3 +149,37 @@ Independent test: Route/link crawl, legacy URL tests, portal destination asserti
 - DNS/domain ownership changes or new hosting provider.
 - New patient booking forms, CMS, analytics, APIs or backend functionality.
 - Production deployment before explicit approval at T055.
+
+
+## Revised compact homepage tasks (2026-12-13)
+
+These tasks refine and supersede conflicting homepage tasks above; they do not authorize production deployment. Keep the feature branch and marketing-only boundary.
+
+- [ ] T059 [US2] Reconcile current live homepage content, exact pricing plan names/prices/order, role destinations, nine capability labels and approved media into specs/001-oralyn-website-audit/homepage-content-inventory.md.
+- [ ] T060 [US2] Implement the six-section homepage structure and scoped semantic layout classes in apps/marketing/app/page.tsx and components/; remove obsolete duplicated homepage sections.
+- [ ] T061 [P] [US2] Implement accessible Patient/Doctor/Assistant tabs with three bullets, isolated screenshot frame and direct portal link in apps/marketing/components/role-switcher.tsx.
+- [ ] T062 [P] [US2] Implement nine-item desktop capability grid and mobile scroll-snap carousel with subtle accessible pagination in apps/marketing/components/capability-carousel.tsx.
+- [ ] T063 [P] [US4] Implement UIE/clinical-safety desktop two-column block and mobile disclosure; explicitly preserve doctor-in-the-loop and no patient-facing AI diagnosis in apps/marketing/components/safety-disclosure.tsx.
+- [ ] T064 [US2] Implement exactly four unique ordered pricing cards, restore Plan 01, highlight Plan 02 Most Popular, and assert no duplicate plan in apps/marketing/components/pricing-section.tsx and tests.
+- [ ] T065 [US2] Implement mobile Book Demo/WhatsApp sticky action bar with safe-area spacing and focus/content obstruction tests in apps/marketing/components/mobile-action-bar.tsx.
+- [ ] T066 [P] [US4] Implement mobile footer disclosures and keyboard/ARIA behavior in apps/marketing/components/footer-disclosures.tsx.
+- [ ] T067 [US5] Verify hosting/runtime support and implement secure server-side demo submission; replace public contact email with hello@oralyn.co.in; add validation, loading, success, error and abuse-mitigation tests. Store provider key only in server environment; stop if hosting cannot securely support this.
+- [ ] T068 [US1] Repair Assistant preview using verified local media path and fallback; separate screenshot frame from text container and test no overlap in apps/marketing/components/ and tests/media.spec.ts.
+- [ ] T069 [US2] Replace broad CSS override patterns with scoped responsive tokens/classes; implement mobile scroll-snap, pagination, accordions, image sizing and measured <=6 viewport-height target in apps/marketing/app/globals.css and responsive tests.
+- [ ] T070 [US2] Add homepage structure/content assertions: six sections, three tabs, nine capabilities, four ordered pricing plans, one Most Popular badge and measured mobile page-height ratio in apps/marketing/tests/homepage.spec.ts.
+- [ ] T071 [US4] Add interaction tests for tab keyboard behavior, carousel navigation, accordion state, sticky action bar, and demo form success/error/loading in apps/marketing/tests/interactions.spec.ts.
+
+### Updated dependencies and traceability
+T059 is a required content verification gate before T060–T064. T067 depends on T003 hosting inventory and verified provider configuration; if a secure server-side submission cannot be supported, stop and request a deployment architecture decision. T061–T066 can be parallelized after shared foundation with component ownership coordinated. T068 depends on T004/T018 media inventory. T069–T071 depend on the corresponding component work. T051–T058 remain the build, preview, explicit production approval, release and Converge gates.
+
+| New requirement | Tasks |
+|---|---|
+| Six-section homepage | T059–T060, T070 |
+| Three-role tabs and portal handoffs | T061, T071 |
+| Nine capabilities and mobile carousel | T062, T069–T071 |
+| UIE/clinical safety disclosures | T063, T071 |
+| Four-plan pricing integrity | T059, T064, T070 |
+| Demo API, email and states | T003, T067, T071 |
+| Sticky mobile actions and footer accordions | T065–T066, T071 |
+| Assistant image and screenshot overlap | T004, T018, T068 |
+| Mobile height/spacing and CSS scope | T069–T070 |

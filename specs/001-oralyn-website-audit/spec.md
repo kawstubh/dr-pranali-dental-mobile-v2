@@ -154,3 +154,37 @@ The owner needs modernization without breaking existing URLs, portals, authentic
 - Existing production configuration is authoritative; no secrets are copied into source, spec or test logs.
 - Approved logo checksums and official screenshots must be inventoried before implementation.
 - User approved the marketing-only architecture scope on 2026-12-13. Plan and Tasks are documented in plan.md and tasks.md; implementation remains blocked pending review/approval of those artifacts.
+
+
+## 9. Revised compact landing-page requirements (2026-12-13)
+
+This section supersedes any earlier homepage section-layout assumptions where they conflict. The approved marketing scope remains isolated from the authenticated Vite portal.
+
+### Six-section information architecture
+1. **Hero**: concise headline, one-line subtitle, Book a Demo and Open Portal actions, and a clean product preview. On mobile, headline and actions must be visible above the fold at the 390px reference viewport without a full-screen hero.
+2. **Three-role switcher**: one interactive Patient / Doctor / Assistant tab component consolidating platform experiences and workspace access. Each tab has exactly three concise benefit bullets, a separate media frame/mockup, and its direct existing portal link. No text may overlay screenshot pixels.
+3. **Capabilities**: nine concise capabilities; 3x3 icon grid on desktop, swipeable compact grid/carousel on mobile. Each item contains icon, title and one-line description only.
+4. **UIE Dentistry and Clinical Safety**: one compact two-column desktop block consolidating product rationale, UIE, architecture, security and privacy. Mobile uses accessible disclosure/accordion behavior. Explicitly state doctor-in-the-loop safety, role-based access and no patient-facing AI diagnosis.
+5. **Transparent pricing**: exactly four plans, in order 01 Solo, 02 Oralyn Clinic, 03 Oralyn Multi-Doctor, 04 Oralyn Multi-Clinic (use verified canonical plan names/content from the source site where different). Plan 02 is marked Most Popular. Desktop four-column row; mobile horizontal scroll-snap. No duplicate plan and no missing plan.
+6. **Demo form and footer**: direct API/Web3Forms submission with labelled fields, loading/success/error states, spam mitigation and server-side secret handling. Replace cuescene.studio@outlook.com with hello@oralyn.co.in. Footer link groups collapse accessibly on mobile.
+
+### Compactness and responsive acceptance
+- Mobile target: total page height should normally fit within five to six viewport heights at 390px; report measured document height / viewport height and any justified content-driven exception. Do not hide essential information solely to meet the target.
+- Mobile multi-card sections use horizontal overflow, scroll-snap, visible partial next-card affordance and subtle accessible pagination indication; do not vertically stack all four pricing cards or nine capability cards.
+- Secondary clinical/safety details and footer columns use keyboard-accessible disclosures on mobile.
+- Mobile section padding target 28–32px vertical and 16px horizontal; card padding 16px; h1 about 28px and h2 about 22px, with fluid adjustments where needed.
+- Decorative/redundant images may be hidden below 640px, but not essential product previews, logos or information-bearing imagery.
+- Mobile sticky bottom action bar contains Book Demo and WhatsApp, respects safe-area insets and does not obscure page content or focused controls.
+- Desktop section vertical padding 48–64px; no full-viewport-height marketing sections; main content max-width 1120px; grid gaps 16–20px; card padding about 20px; card top images max-height 180px with intentional object-fit. Feature cards have at most three concise bullets.
+- Prevent horizontal document overflow, screenshot/text overlap, clipped content and inaccessible carousel controls.
+
+### Required bug fixes and integration decisions
+- Repair Oralyn Assistant image using a verified local asset path and deliberate fallback.
+- Separate screenshot/media frame from card copy; apply overflow clipping to the media frame rather than indiscriminately to every card.
+- Remove duplicate pricing card and restore missing Plan 01. Verify all plan names, descriptions and prices against the current approved source before migration.
+- Demo submission must not expose a Web3Forms key in client code. Prefer a server route/proxy with secret in deployment environment; alternatively use a verified existing API endpoint. Do not silently fall back to mailto.
+- Use hello@oralyn.co.in for public contact display.
+- Preserve existing portal destinations and role separation. Patient surfaces must not offer AI diagnosis/self-diagnosis.
+
+### User-supplied CSS guidance
+The supplied compact-theme CSS is a visual reference, not a global stylesheet to paste unchanged. Avoid broad selectors such as [class*="card"], [class*="grid"], header and section:first-of-type where they can unintentionally alter unrelated components. Implement scoped semantic classes and tokens; use the supplied 44px desktop / compact mobile spacing, 1120px container, 16px gaps, image cap and scroll-snap concepts with component-specific selectors.
