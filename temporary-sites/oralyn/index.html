@@ -1822,7 +1822,95 @@ html{scroll-padding-top:110px!important}
 .footer-brand img{width:205px!important;height:76px!important;max-width:70vw!important;object-fit:contain!important}
 @media(max-width:900px){.oralyn-glass-header .logo img,.oralyn-nav .logo img{width:180px!important;height:64px!important;max-width:60vw!important;max-height:64px!important}}
 @media(max-width:650px){.oralyn-glass-header .logo img,.oralyn-nav .logo img{width:158px!important;height:58px!important;max-width:58vw!important;max-height:58px!important}.footer-brand img{width:180px!important;height:66px!important}}
-</style></head>
+</style>
+<style id="oralyn-mobile-scroll-rebuild">
+/* Mobile-first information architecture: compact, discoverable sections without deleting content. */
+@media (max-width: 760px) {
+  html { scroll-padding-top: 88px; }
+  body { padding-bottom: calc(78px + env(safe-area-inset-bottom)) !important; }
+  .oralyn-mobile-accordion { display:block; margin: 0; }
+  .oralyn-mobile-accordion > summary {
+    position:relative; display:block; list-style:none; cursor:pointer;
+    padding:18px 48px 18px 17px; border:1px solid #dcebf0; border-radius:15px;
+    background:linear-gradient(135deg,#fff,#f3fbfc);
+    box-shadow:0 8px 22px rgba(7,24,43,.055);
+  }
+  .oralyn-mobile-accordion > summary::-webkit-details-marker { display:none; }
+  .oralyn-mobile-accordion > summary:after {
+    content:"+"; position:absolute; right:16px; top:50%; transform:translateY(-50%);
+    display:grid; place-items:center; width:27px; height:27px; border-radius:50%;
+    color:#087f83; background:#e4f7f7; font-size:20px; font-weight:500;
+  }
+  .oralyn-mobile-accordion[open] > summary:after { content:"−"; }
+  .oralyn-mobile-accordion .mobile-accordion-eyebrow {
+    display:block; margin-bottom:5px; color:#078d8c; font-size:9px;
+    font-weight:800; letter-spacing:.13em; text-transform:uppercase;
+  }
+  .oralyn-mobile-accordion .mobile-accordion-title {
+    display:block; color:#102c50; font-size:18px; font-weight:800; line-height:1.25;
+    letter-spacing:-.025em;
+  }
+  .oralyn-mobile-accordion .mobile-accordion-lead {
+    display:-webkit-box; overflow:hidden; -webkit-box-orient:vertical;
+    -webkit-line-clamp:2; margin-top:6px; color:#61758a; font-size:11px; line-height:1.5;
+  }
+  .oralyn-mobile-accordion .mobile-accordion-content { padding-top:17px; }
+  .oralyn-mobile-accordion[open] .mobile-accordion-content { animation:oralynReveal .22s ease-out; }
+  @keyframes oralynReveal { from { opacity:.5; transform:translateY(-4px) } to { opacity:1; transform:none } }
+
+  #why.section,#uie.section,#product-previews.section,#features.section,
+  #architecture.section,#downloads.section,#portals.section,#security.section,
+  #pricing.section { padding:18px 0 !important; }
+  #why .why-editorial { gap:0 !important; }
+  #why .why-spotlight { margin-top:20px; }
+  #uie .uie-panel { padding:24px 17px !important; border-radius:17px; }
+  #architecture .command-center { padding:23px 15px !important; border-radius:17px; }
+  #downloads .downloads { grid-template-columns:minmax(0,1fr) !important; }
+  #downloads .download-card { min-height:0; }
+  #portals .portal-shell { border-radius:15px; }
+  #pricing .pricing-tiers { gap:12px; }
+  #demo.section { padding:36px 0 48px !important; }
+
+  /* Swipeable role cards replace three long stacked cards. */
+  #platform .pillars {
+    display:grid !important; grid-auto-flow:column;
+    grid-auto-columns:minmax(0,84%); grid-template-columns:none !important;
+    gap:12px !important; overflow-x:auto; overscroll-behavior-x:contain;
+    padding:2px 2px 15px; scroll-snap-type:x mandatory;
+    scrollbar-width:thin; -webkit-overflow-scrolling:touch;
+  }
+  #platform .pillars > .card { min-width:0; scroll-snap-align:start; }
+  #platform .pillars .role-visual { aspect-ratio:16/8 !important; }
+  #platform .center { margin-bottom:20px; }
+  #platform.section { padding:42px 0 28px !important; }
+
+  /* Compact the fixed navigation so it does not dominate the viewport. */
+  .oralyn-mobile-dock {
+    min-height:58px !important; padding:5px 8px !important;
+    bottom:calc(8px + env(safe-area-inset-bottom)) !important;
+  }
+  .dock-item { min-height:45px !important; gap:2px !important; font-size:8px !important; }
+  .dock-item svg { width:18px !important; height:18px !important; }
+  .dock-center { height:48px !important; }
+  .dock-center > span { width:48px !important; height:48px !important; }
+  .dock-center img { width:32px !important; height:32px !important; }
+  .oralyn-photo-hero { min-height:0 !important; padding-bottom:15px !important; }
+  .photo-hero-content { min-height:465px !important; padding-top:18px !important; padding-bottom:76px !important; }
+  .photo-hero-copy { max-width:100% !important; }
+  .photo-hero-copy h1 { font-size:clamp(35px,9vw,42px) !important; }
+  .photo-hero-copy .lead { max-width:440px; }
+  .photo-hero-caption { bottom:10px !important; }
+  .oralyn-photo-hero .hero-capabilities { margin-top:0 !important; }
+}
+@media (min-width:761px) {
+  .oralyn-mobile-accordion > summary { display:none !important; }
+  .oralyn-mobile-accordion[open] > .mobile-accordion-content { display:contents; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .oralyn-mobile-accordion[open] .mobile-accordion-content { animation:none; }
+}
+</style>
+</head>
 
 <body>
 
@@ -2078,6 +2166,70 @@ body{font-size:16px}
 @media(max-width:760px){.role-visual{height:165px}.visual-caption{font-size:9px}}
 
 </style>
+
+<script id="oralyn-mobile-scroll-controller">
+(function () {
+  "use strict";
+  var sectionIds = ["why","uie","product-previews","features","architecture","downloads","portals","security","pricing"];
+  var media = window.matchMedia("(max-width: 760px)");
+  var built = false;
+  function buildAccordions() {
+    if (built) return;
+    sectionIds.forEach(function (id) {
+      var section = document.getElementById(id);
+      if (!section || section.querySelector(".oralyn-mobile-accordion")) return;
+      var wrap = section.querySelector(".wrap");
+      if (!wrap) return;
+      var heading = wrap.querySelector("h2");
+      if (!heading) return;
+      var eyebrow = wrap.querySelector(".eyebrow");
+      var lead = wrap.querySelector(".lead");
+      var summary = document.createElement("summary");
+      summary.innerHTML =
+        (eyebrow ? '<span class="mobile-accordion-eyebrow"></span>' : '') +
+        '<span class="mobile-accordion-title"></span>' +
+        (lead ? '<span class="mobile-accordion-lead"></span>' : '');
+      if (eyebrow) summary.querySelector(".mobile-accordion-eyebrow").textContent = eyebrow.textContent.trim();
+      summary.querySelector(".mobile-accordion-title").textContent = heading.textContent.trim();
+      if (lead) summary.querySelector(".mobile-accordion-lead").textContent = lead.textContent.trim();
+      var details = document.createElement("details");
+      details.className = "oralyn-mobile-accordion";
+      details.appendChild(summary);
+      var content = document.createElement("div");
+      content.className = "mobile-accordion-content";
+      details.appendChild(content);
+      [eyebrow, heading, lead].forEach(function (node) {
+        if (node && node.parentNode) node.remove();
+      });
+      var emptyCenters = wrap.querySelectorAll(".center");
+      emptyCenters.forEach(function (center) {
+        if (!center.textContent.trim() && !center.querySelector("img,svg,button,a")) center.remove();
+      });
+      var originalNodes = Array.prototype.slice.call(wrap.childNodes);
+      wrap.insertBefore(details, wrap.firstChild);
+      originalNodes.forEach(function (node) {
+        if (node !== details && node.parentNode === wrap) content.appendChild(node);
+      });
+      if (id === "why") details.open = false;
+    });
+    built = true;
+    syncMode();
+  }
+  function syncMode() {
+    document.querySelectorAll(".oralyn-mobile-accordion").forEach(function (details) {
+      if (media.matches) details.open = false;
+      else details.open = true;
+    });
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", buildAccordions, {once:true});
+  } else {
+    buildAccordions();
+  }
+  if (media.addEventListener) media.addEventListener("change", syncMode);
+  else if (media.addListener) media.addListener(syncMode);
+})();
+</script>
 </body>
 
 </html>
