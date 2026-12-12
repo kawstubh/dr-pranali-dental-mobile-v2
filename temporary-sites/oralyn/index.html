@@ -2232,6 +2232,88 @@ body{font-size:16px}
   else if (media.addListener) media.addListener(syncMode);
 })();
 </script>
+
+<style id="oralyn-layout-overlap-repair-20261213">
+/* The page builds its editorial section into a responsive details accordion.
+   Lay out the accordion content itself, not its original pre-script wrapper. */
+@media (min-width: 761px) {
+  #why .why-editorial { grid-template-columns: minmax(0, 1fr) !important; }
+  #why .oralyn-mobile-accordion { display: contents !important; }
+  #why .oralyn-mobile-accordion > summary { display: none !important; }
+  #why .oralyn-mobile-accordion > .mobile-accordion-content {
+    display: grid !important;
+    grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr) !important;
+    align-items: start !important;
+    column-gap: clamp(32px, 5vw, 70px) !important;
+    row-gap: 30px !important;
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+}
+#why .why-lead {
+  grid-column: 1 !important;
+  grid-row: 1 !important;
+  position: static !important;
+  align-self: start !important;
+  min-width: 0 !important;
+  width: auto !important;
+  max-width: 100% !important;
+  z-index: auto !important;
+}
+#why .why-editorial-side {
+  grid-column: 2 !important;
+  grid-row: 1 !important;
+  position: relative !important;
+  min-width: 0 !important;
+  width: auto !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  z-index: auto !important;
+}
+#why .why-spotlight {
+  position: relative !important;
+  top: auto !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
+  overflow-wrap: anywhere;
+}
+#why .why-spotlight > strong,
+#why .why-spotlight p,
+#why .why-spotlight .spotlight-rule,
+#why .why-feature,
+#why .why-item,
+#why .why-pair {
+  min-width: 0 !important;
+  max-width: 100% !important;
+  overflow-wrap: anywhere;
+}
+@media (min-width: 761px) and (max-width: 900px) {
+  #why .oralyn-mobile-accordion > .mobile-accordion-content {
+    grid-template-columns: minmax(0, 1fr) !important;
+    row-gap: 30px !important;
+  }
+  #why .why-lead,
+  #why .why-editorial-side {
+    grid-column: 1 !important;
+    grid-row: auto !important;
+    position: static !important;
+    width: 100% !important;
+  }
+}
+@media (max-width: 760px) {
+  #why .why-lead,
+  #why .why-editorial-side {
+    position: static !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  #why .why-spotlight { padding: 20px !important; border-radius: 18px !important; }
+  #why .why-spotlight > strong { font-size: clamp(23px, 7vw, 30px) !important; }
+  #why .spotlight-rule { grid-template-columns: 24px minmax(0, 1fr) !important; }
+}
+</style>
 </body>
 
 </html>
