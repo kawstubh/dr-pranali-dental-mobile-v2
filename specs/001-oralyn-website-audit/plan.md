@@ -145,3 +145,12 @@ Use semantic scoped classes (for example .section, .container, .role-switcher, .
 
 ### Revised quality gates
 Add measured page-height ratio at 360px and 390px; verify the target of <=6 viewport heights at 390px with justified exceptions documented. Assert exactly six top-level homepage sections, three role tabs, nine capabilities, four unique ordered pricing plans, Plan 02 Most Popular, no overlap, Assistant image fallback, form success/error/loading states, accessible footer disclosures and sticky-bar non-obstruction. Existing route, logo, portal, security, responsive and accessibility gates remain in force.
+
+
+## Static export and Web3Forms implementation correction (preflight finding)
+
+The confirmed production Render target is a static site. Configure the Next.js marketing app with static export (output: 'export', trailingSlash: false) so App Router pages emit compatible .html route artifacts; publish apps/marketing/out. Validate actual generated paths for /, /index.html, /patient.html, /doctor.html, /assistant.html and /founders.html before any deployment. Do not depend on Next.js runtime rewrites, middleware or API routes in this static deployment.
+
+Web3Forms' official API documentation recommends browser-side submission, states the access key is public by design, and warns server-side proxy requests require paid-plan IP allowlisting. Therefore implement direct client-side fetch to https://api.web3forms.com/submit using a NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY build variable, a honeypot, client validation, loading/success/error states, and domain allowlisting. This public access key is not a secret API credential; do not describe it as one. Never add a server API route for this static service. Require the owner to create/confirm the Web3Forms form key and allowlist oralyn.co.in and www.oralyn.co.in before live form activation.
+
+Production Render settings remain untouched until the separate deployment approval gate. At that later gate, the existing service would require an explicitly reviewed build-command and publish-path change; do not push commits to its auto-deploy branch or modify the live service during this feature branch work.

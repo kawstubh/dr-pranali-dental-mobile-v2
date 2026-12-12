@@ -10,14 +10,14 @@ Status: Proposed task plan awaiting user review/approval. No implementation has 
 
 ## Phase 0: Preflight and inventory (blocks all implementation)
 
-- [ ] T001 Create route and anchor inventory from every current public marketing HTML file and crawl all internal links in temporary-sites/oralyn/.
-- [ ] T002 [P] Record current public URL status, title, canonical, metadata, robots/sitemap and redirect behavior for oralyn.co.in.
-- [ ] T003 [P] Identify exact hosting service, deploy branch, build command, publish directory, headers, redirects and rollback procedure; record configuration names only, never secret values.
-- [ ] T004 [P] Inventory media in temporary-sites/oralyn/assets/ and services/: dimensions, file type, checksum, provenance, alt-text need and usage.
-- [ ] T005 [P] Identify authoritative original Oralyn logo and record SHA-256 checksum; document permitted web use without modifying source.
-- [ ] T006 [P] Verify font provenance/licensing and select approved next/font approach or system fallback.
-- [ ] T007 Capture baseline screenshots and browser evidence for all public pages at 360, 390, 768, 1024 and 1366px; record console, image, overflow and keyboard issues.
-- [ ] T008 Produce compatibility matrix for legacy .html URLs, homepage anchors, portal destinations and mailto links in specs/001-oralyn-website-audit/route-inventory.md.
+- [x] T001 Create route and anchor inventory from every current public marketing HTML file and crawl all internal links in temporary-sites/oralyn/.
+- [x] T002 [P] Record current public URL status, title, canonical, metadata, robots/sitemap and redirect behavior for oralyn.co.in.
+- [x] T003 [P] Identify exact hosting service, deploy branch, build command, publish directory, headers, redirects and rollback procedure; record configuration names only, never secret values.
+- [x] T004 [P] Inventory media in temporary-sites/oralyn/assets/ and services/: dimensions, file type, checksum, provenance, alt-text need and usage.
+- [x] T005 [P] Identify authoritative original Oralyn logo and record SHA-256 checksum; document permitted web use without modifying source.
+- [x] T006 [P] Verify font provenance/licensing and select approved next/font approach or system fallback.
+- [x] T007 Capture baseline screenshots and browser evidence for all public pages at 360, 390, 768, 1024 and 1366px; record console, image, overflow and keyboard issues.
+- [x] T008 Produce compatibility matrix for legacy .html URLs, homepage anchors, portal destinations and mailto links in specs/001-oralyn-website-audit/route-inventory.md.
 
 Gate: Stop if hosting, canonical URLs, portal destinations, logo source or rollback cannot be identified safely.
 
@@ -183,3 +183,15 @@ T059 is a required content verification gate before T060–T064. T067 depends on
 | Sticky mobile actions and footer accordions | T065–T066, T071 |
 | Assistant image and screenshot overlap | T004, T018, T068 |
 | Mobile height/spacing and CSS scope | T069–T070 |
+
+
+## Static-host and demo-form task correction (preflight finding)
+
+The current production host is Render Static Site. These tasks supersede any implication in T067 that a server-side Next.js API route should be used:
+
+- [ ] T072 Configure apps/marketing/next.config.* for static export (output: export, trailingSlash: false) and verify the exact generated .html artifacts for all legacy paths; do not add runtime API routes, middleware or rewrites.
+- [ ] T073 [P] Implement Web3Forms browser-side JSON submission in apps/marketing/components/demo-form.tsx using NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY, honeypot, validation, loading/success/error states and domain-allowlist guidance. The access key is public by Web3Forms design; no server proxy is to be built for this static host.
+- [ ] T074 Add documented build-time configuration requirement and local .env.example placeholder (never a real key) in apps/marketing/README.md; require owner to create/confirm the Web3Forms access key and allowlist both Oralyn domains before live form activation.
+- [ ] T075 At production approval gate only, prepare a reviewed Render static-site build command and publish path update (apps/marketing/out) and confirm rollback to the current known-good deployment; do not mutate service settings during implementation or preview work.
+
+Dependencies: T072 follows isolated app setup and precedes production build. T073/T074 can be built/tested with a mocked access key; actual successful delivery test requires the owner's valid Web3Forms key. T075 is gated by T055 and must be reviewed before changing the live Render service.

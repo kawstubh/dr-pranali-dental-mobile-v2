@@ -188,3 +188,12 @@ This section supersedes any earlier homepage section-layout assumptions where th
 
 ### User-supplied CSS guidance
 The supplied compact-theme CSS is a visual reference, not a global stylesheet to paste unchanged. Avoid broad selectors such as [class*="card"], [class*="grid"], header and section:first-of-type where they can unintentionally alter unrelated components. Implement scoped semantic classes and tokens; use the supplied 44px desktop / compact mobile spacing, 1120px container, 16px gaps, image cap and scroll-snap concepts with component-specific selectors.
+
+
+## 10. Static hosting and demo submission clarification
+
+Preflight confirmed the production marketing service is a Render Static Site. The Next.js target must use static export and produce legacy .html route artifacts; it must not rely on a Next.js server runtime, middleware, rewrites or API route. Verify generated paths during build before considering migration complete.
+
+Web3Forms' own documentation recommends client-side submission for browser/static sites and states its access key is public by design. Server-side API submission requires a paid plan and IP allowlisting. Therefore use direct client-side API submission with a public build-time key, honeypot and inline states; do not create a server proxy. Owner must provide/confirm the Web3Forms access key and configure allowed domains oralyn.co.in and www.oralyn.co.in before the form can be live-tested. Sources: https://docs.web3forms.com/getting-started/api-reference and https://docs.web3forms.com/getting-started/faq.
+
+The production Render service currently auto-deploys from temporary-public-sites. Do not push feature-branch work to that branch, change service settings, or deploy until the explicit production approval gate. The current deployment and prior successful deployment history are available for rollback.
