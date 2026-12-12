@@ -1858,7 +1858,7 @@ html{scroll-padding-top:110px!important}
 
 <article class="card" id="doctor"><span class="num">02</span><div class="role-visual doctor-visual" role="img" aria-label="Illustration of a dentist reviewing a patient record in a clinical workspace"><img src="https://www.curvedental.com/hubfs/What%20Faster%2C%20More%20Accurate%20Dental%20Charting%20Actually%20Requires%20in%202026.png" alt="Dentist reviewing a digital dental chart with a patient in a modern clinic" loading="lazy" decoding="async"></div><div class="icon icon-doctor" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></svg></div><h3>Oralyn Doctor</h3><p>A professional clinical workspace designed to help dental practitioners organise patient information and clinical workflows.</p><ul class="checks"><li>Clinical workspace and patient records</li><li>Appointment and treatment workflows</li><li>Professional clinical information tools</li><li>Doctor-facing UIE Dentistry capabilities</li><li>Clinician oversight and decision control</li></ul><a class="link" href="doctor.html">Explore doctor workspace &rarr;</a></article>
 
-<article class="card" id="assistant"><span class="num">03</span><div class="role-visual assistant-visual" role="img" aria-label="Illustration of a clinic receptionist coordinating appointments at the front desk"><img src="https://www.patientxpress.us/images/dental-staff-patient-smile.png" alt="Dental receptionist welcoming a patient at the clinic front desk" loading="lazy" decoding="async"></div><div class="icon icon-assistant" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="3"/><path d="M8 9h8M8 13h5"/></svg></div><h3>Oralyn Assistant</h3><p>A practical operations experience for the people coordinating the day-to-day activities of a dental clinic.</p><ul class="checks"><li>Patient registration and administration</li><li>Appointment scheduling coordination</li><li>Reception and front-desk workflows</li><li>Billing and clinic operations support</li><li>Organised administrative handovers</li></ul><a class="link" href="assistant.html">Explore clinic operations &rarr;</a></article>
+<article class="card" id="assistant"><span class="num">03</span><div class="role-visual assistant-visual" role="img" aria-label="Illustration of a clinic receptionist coordinating appointments at the front desk"><img src="https://www.intellidentix.co.nz/_app/immutable/assets/home-hero.DIsAxpZZ.jpeg" alt="Dental receptionist welcoming a patient at a modern clinic front desk" loading="lazy" decoding="async"></div><div class="icon icon-assistant" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="3"/><path d="M8 9h8M8 13h5"/></svg></div><h3>Oralyn Assistant</h3><p>A practical operations experience for the people coordinating the day-to-day activities of a dental clinic.</p><ul class="checks"><li>Patient registration and administration</li><li>Appointment scheduling coordination</li><li>Reception and front-desk workflows</li><li>Billing and clinic operations support</li><li>Organised administrative handovers</li></ul><a class="link" href="assistant.html">Explore clinic operations &rarr;</a></article>
 
 </div></div></section>
 
@@ -2106,4 +2106,44 @@ body{font-size:16px}
 .oralyn-brand-actions>a{white-space:nowrap!important}
 @media(max-width:650px){.oralyn-photo-brand{gap:9px!important;max-width:calc(100% - 20px)!important;padding:9px 10px!important}.oralyn-photo-brand-lockup img{width:clamp(132px,42vw,178px)!important}.oralyn-platform-tagline{font-size:10px!important;letter-spacing:0!important}.oralyn-brand-actions>a{padding:8px 9px!important;font-size:9px!important}}
 @media(max-width:360px){.oralyn-photo-brand{gap:6px!important;padding:8px!important}.oralyn-photo-brand-lockup img{width:128px!important}.oralyn-platform-tagline{font-size:9px!important}.oralyn-brand-actions>a{padding:7px 7px!important;font-size:8px!important}}
+</style>
+
+
+<style id="oralyn-role-image-fit-final">
+/* Consistent, full-bleed image treatment for the three role cards. */
+#platform .pillars .role-visual{
+  position:relative!important;
+  display:block!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  aspect-ratio:16 / 9!important;
+  padding:0!important;
+  margin:0 0 22px!important;
+  overflow:hidden!important;
+  border:1px solid #e2ebf1!important;
+  border-radius:14px!important;
+  background:#eef6f8!important;
+  isolation:isolate;
+}
+#platform .pillars .role-visual img{
+  position:absolute!important;
+  inset:0!important;
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:none!important;
+  max-height:none!important;
+  object-fit:cover!important;
+  object-position:center center!important;
+  margin:0!important;
+  border:0!important;
+  border-radius:inherit!important;
+}
+#platform .pillars .patient-visual img{object-position:center 48%!important}
+#platform .pillars .doctor-visual img{object-position:center 42%!important}
+#platform .pillars .assistant-visual img{object-position:center 45%!important}
+@media(max-width:760px){
+  #platform .pillars .role-visual{aspect-ratio:16 / 9!important;margin-bottom:18px!important}
+}
 </style>
