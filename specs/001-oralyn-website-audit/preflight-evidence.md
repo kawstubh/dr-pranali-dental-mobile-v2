@@ -20,7 +20,7 @@
 
 ## Brand asset
 - Homepage currently uses assets/oralyn-official-logo.png (377x125).
-- SHA-256: 
+- SHA-256: 592C1C2CF6CDEBF9DB533598780B0B47AB16BDA0D03AE902DF39CD861E336FD7
 592C1C2CF6CDEBF9DB533598780B0B47AB16BDA0D03AE902DF39CD861E336FD7
 - assets/oralyn-original-source-1231x1207.png is a separate square source asset and is not substituted for the current horizontal wordmark.
 - Asset bytes remain unchanged in this preflight.
