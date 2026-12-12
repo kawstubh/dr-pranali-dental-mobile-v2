@@ -2,7 +2,7 @@
 
 **Feature Branch**: `spec/oralyn-website-audit-20261213`  
 **Created**: 2026-12-13  
-**Status**: Draft — awaiting user approval  
+**Status**: Approved — marketing-only scope (2026-12-13)
 **Input**: Audit oralyn.co.in and its codebase across brand/logo integrity, layout/media, design-system discipline, UX/accessibility/responsive quality; follow Spec Kit phases and do not implement before approval.
 
 ## 1. Scope and Baseline
@@ -153,4 +153,4 @@ The owner needs modernization without breaking existing URLs, portals, authentic
 - User requested Next.js App Router + Tailwind as the target. Plan must define migration boundary, route mapping, redirects and deployment strategy. Safe default: migrate marketing pages only; retain Vite portal and backend integrations.
 - Existing production configuration is authoritative; no secrets are copied into source, spec or test logs.
 - Approved logo checksums and official screenshots must be inventoried before implementation.
-- User approval is required before Plan and Tasks.
+- User approved the marketing-only architecture scope on 2026-12-13. Plan and Tasks are documented in plan.md and tasks.md; implementation remains blocked pending review/approval of those artifacts.
