@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
 import { Logo } from "@/components/logo";
 
@@ -18,7 +17,7 @@ export function SiteHeader() {
         <Logo />
         <nav className="header-nav" aria-label="Main navigation">
           {nav.map(([label, href]) => <a href={href} key={label}>{label}</a>)}
-          <Link href="/founders.html">Meet Our Founders ↗</Link>
+          <a href="/founders.html">Meet Our Founders ↗</a>
         </nav>
         <div className="header-actions">
           <a className="btn btn-primary btn-small" href="#demo">Book a Demo</a>
@@ -28,7 +27,7 @@ export function SiteHeader() {
       {open && (
         <nav className="container mobile-menu" aria-label="Mobile navigation">
           {nav.map(([label, href]) => <a href={href} key={label} onClick={() => setOpen(false)}>{label}</a>)}
-          <Link href="/founders.html" onClick={() => setOpen(false)}>Meet Our Founders ↗</Link>
+          <a href="/founders.html" onClick={() => setOpen(false)}>Meet Our Founders ↗</a>
           <a href="#demo" onClick={() => setOpen(false)}>Book a Demo</a>
         </nav>
       )}

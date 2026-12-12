@@ -98,6 +98,9 @@ test("mobile capability and pricing cards are horizontal swipe tracks", async ({
       pricingBasis: getComputedStyle(pricingCard).flexBasis,
       capabilitySnap: getComputedStyle(capabilityTrack).scrollSnapType,
       pricingSnap: getComputedStyle(pricingTrack).scrollSnapType,
+      capabilityGap: getComputedStyle(capabilityTrack).columnGap,
+      pricingGap: getComputedStyle(pricingTrack).columnGap,
+      pricingPadding: getComputedStyle(pricingCard).padding,
     };
   });
   expect(metrics.capabilityOverflow).toBe("auto");
@@ -106,6 +109,9 @@ test("mobile capability and pricing cards are horizontal swipe tracks", async ({
   expect(metrics.pricingBasis).toBe("82%");
   expect(metrics.capabilitySnap).toContain("x");
   expect(metrics.pricingSnap).toContain("x");
+  expect(metrics.capabilityGap).toBe("16px");
+  expect(metrics.pricingGap).toBe("16px");
+  expect(metrics.pricingPadding).toBe("18px");
 });
 
 test("mobile safety content is presented in accessible collapsible disclosures", async ({ page }) => {

@@ -17,19 +17,19 @@ const items = [
 export function CapabilityCarousel() {
   const track = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
-  const pageCount = Math.ceil(items.length / 2);
+  const pageCount = items.length;
   function goTo(index: number) {
     const node = track.current;
     if (!node) return;
     const card = node.querySelector<HTMLElement>(".capability-card");
-    node.scrollTo({ left: index * (card ? card.offsetWidth + 9 : node.clientWidth), behavior: "smooth" });
+    node.scrollTo({ left: index * (card ? card.offsetWidth + 16 : node.clientWidth), behavior: "smooth" });
     setActive(index);
   }
   function update() {
     const node = track.current;
     const card = node?.querySelector<HTMLElement>(".capability-card");
     if (!node || !card) return;
-    setActive(Math.min(pageCount - 1, Math.round(node.scrollLeft / (card.offsetWidth + 9))));
+    setActive(Math.min(pageCount - 1, Math.round(node.scrollLeft / (card.offsetWidth + 16))));
   }
   return (
     <>

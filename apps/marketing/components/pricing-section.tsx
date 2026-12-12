@@ -17,14 +17,14 @@ export function PricingSection() {
     const node = track.current;
     if (!node) return;
     const card = node.querySelector<HTMLElement>(".pricing-card");
-    node.scrollTo({ left: index * (card ? card.offsetWidth + 10 : node.clientWidth), behavior: "smooth" });
+    node.scrollTo({ left: index * (card ? card.offsetWidth + 16 : node.clientWidth), behavior: "smooth" });
     setActive(index);
   }
   function update() {
     const node = track.current;
     const card = node?.querySelector<HTMLElement>(".pricing-card");
     if (!node || !card) return;
-    setActive(Math.min(plans.length - 1, Math.round(node.scrollLeft / (card.offsetWidth + 10))));
+    setActive(Math.min(plans.length - 1, Math.round(node.scrollLeft / (card.offsetWidth + 16))));
   }
   return (
     <section className="section" id="pricing">
