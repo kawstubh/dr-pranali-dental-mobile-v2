@@ -20,3 +20,29 @@
 
 @media(min-width:821px){.oralyn-hero-copy h1{font-size:clamp(44px,3.7vw,58px)!important;line-height:1.08!important}}
 
+/* Compact centered page proportions: avoid stretched full-width layouts */
+@media(min-width:1200px){
+ .oralyn-topnav{width:min(1280px,calc(100% - 64px))!important}
+ .oralyn-hero-grid{width:min(1280px,calc(100% - 64px))!important;min-height:510px!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
+ .oralyn-hero-copy{padding:48px 38px 48px 12px!important;max-width:590px!important}
+ .oralyn-hero-copy h1{font-size:clamp(42px,3.2vw,52px)!important;max-width:540px!important}
+ .oralyn-hero-copy p{max-width:500px!important;font-size:15px!important}
+ .oralyn-hero-visual{min-height:510px!important;border-radius:22px!important}
+ .oralyn-hero-visual>img{object-position:58% center!important}
+ .oralyn-booking-card{right:4%!important;top:10%!important;width:285px!important}
+ .oralyn-doctor-float{left:4%!important;bottom:7%!important;width:295px!important}
+ .oralyn-role-strip{width:min(1280px,calc(100% - 64px))!important;padding-top:22px!important}
+ .oralyn-role-card{grid-template-columns:44px minmax(0,1fr) 92px!important;min-height:128px!important}
+ .oralyn-role-card img{width:92px!important;height:102px!important}
+ .oralyn-complete-grid{width:min(1220px,calc(100% - 100px))!important;gap:36px!important}
+}
+@media(min-width:821px) and (max-width:1199px){
+ .oralyn-topnav{width:calc(100% - 48px)!important}
+ .oralyn-hero-grid{width:calc(100% - 48px)!important;grid-template-columns:1fr 1fr!important;min-height:470px!important}
+ .oralyn-hero-copy{padding:36px 22px 36px 0!important}
+ .oralyn-hero-copy h1{font-size:clamp(38px,4vw,48px)!important}
+ .oralyn-hero-visual{min-height:470px!important;border-radius:18px!important}
+ .oralyn-role-strip{width:calc(100% - 48px)!important}
+ .oralyn-complete-grid{width:calc(100% - 64px)!important}
+}
+
