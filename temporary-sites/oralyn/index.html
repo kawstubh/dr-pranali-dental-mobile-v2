@@ -1802,6 +1802,28 @@ h3, h4, h3.serif, .ws-title, .plan-name, .info-card h3,
   #features .feature-card > div:not(.feature-image) { padding-top: 8px; }
 }
 </style>
+<style id="oralyn-feature-copy-compact">
+#features .feature-card > div:not(.feature-image) {
+  padding-top: 8px;
+}
+#features .feature-top {
+  margin: 0 0 5px;
+  min-height: 0;
+}
+#features .feature-card h3 {
+  margin-top: 0;
+  margin-bottom: 6px;
+}
+#features .feature-card p {
+  line-height: 1.55;
+}
+@media(max-width:640px) {
+  #features .feature-card > div:not(.feature-image) {
+    padding-top: 7px;
+  }
+  #features .feature-top { margin-bottom: 4px; }
+}
+</style>
 </head>
 <body>
 
@@ -2062,7 +2084,6 @@ h3, h4, h3.serif, .ws-title, .plan-name, .info-card h3,
         <div class="feature-card">
           <img class="feature-image" src="https://images.pexels.com/photos/6809664/pexels-photo-6809664.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" alt="Welcoming dental reception and patient check-in" loading="lazy" decoding="async">
           <div>
-            <div class="feature-top"><span class="feature-num">01</span><span class="status-pill">Core</span></div>
             <h3>Patient Management</h3>
             <p>Unified patient demographics, visit history, medical alerts, and consent records accessible across authorized clinic roles.</p>
           </div>
@@ -2071,7 +2092,6 @@ h3, h4, h3.serif, .ws-title, .plan-name, .info-card h3,
         <div class="feature-card">
           <img class="feature-image" src="https://images.pexels.com/photos/6809657/pexels-photo-6809657.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" alt="Clinic appointment calendar and scheduling" loading="lazy" decoding="async">
           <div>
-            <div class="feature-top"><span class="feature-num">02</span><span class="status-pill">Core</span></div>
             <h3>Appointment Management</h3>
             <p>Online patient requests, chair-wise slot validation, walk-in queue handling, and status updates from scheduled to completed.</p>
           </div>
@@ -2080,7 +2100,6 @@ h3, h4, h3.serif, .ws-title, .plan-name, .info-card h3,
         <div class="feature-card">
           <img class="feature-image" src="https://images.pexels.com/photos/3884117/pexels-photo-3884117.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" alt="Dentist reviewing clinical notes on a tablet" loading="lazy" decoding="async">
           <div>
-            <div class="feature-top"><span class="feature-num">03</span><span class="status-pill">Core</span></div>
             <h3>Doctor Workflows</h3>
             <p>Focused clinical workspace with chief complaints, clinical findings, prescriptions, and follow-up schedules in one view.</p>
           </div>
@@ -2089,7 +2108,6 @@ h3, h4, h3.serif, .ws-title, .plan-name, .info-card h3,
         <div class="feature-card">
           <img class="feature-image" src="https://images.pexels.com/photos/19976586/pexels-photo-19976586.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" alt="Dental team coordinating clinic operations" loading="lazy" decoding="async">
           <div>
-            <div class="feature-top"><span class="feature-num">04</span><span class="status-pill">Core</span></div>
             <h3>Clinic Operations</h3>
             <p>Front-desk intake, role-based staff permissions, daily check-ins, and clear task handoffs between assistants and doctors.</p>
           </div>
@@ -2098,7 +2116,6 @@ h3, h4, h3.serif, .ws-title, .plan-name, .info-card h3,
         <div class="feature-card">
           <img class="feature-image" src="https://images.pexels.com/photos/8296953/pexels-photo-8296953.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" alt="Digital billing desk with laptop and payment terminal" loading="lazy" decoding="async">
           <div>
-            <div class="feature-top"><span class="feature-num">05</span><span class="status-pill">Core</span></div>
             <h3>Billing &amp; Records</h3>
             <p>Itemized treatment estimates, invoice generation, payment tracking, and clean digital receipts for patients.</p>
           </div>
@@ -2107,7 +2124,6 @@ h3, h4, h3.serif, .ws-title, .plan-name, .info-card h3,
         <div class="feature-card">
           <img class="feature-image" src="https://images.pexels.com/photos/5355695/pexels-photo-5355695.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" alt="Dental X-ray displayed on a digital tablet" loading="lazy" decoding="async">
           <div>
-            <div class="feature-top"><span class="feature-num">06</span><span class="status-pill">Core</span></div>
             <h3>Dental Records &amp; Charting</h3>
             <p>Structured tooth-level charting, multi-visit care plans, and longitudinal clinical notes organized by procedure.</p>
           </div>
@@ -2116,7 +2132,7 @@ h3, h4, h3.serif, .ws-title, .plan-name, .info-card h3,
         <div class="feature-card">
           <img class="feature-image" src="https://images.pexels.com/photos/6812438/pexels-photo-6812438.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" alt="Patient using a smartphone at clinic reception" loading="lazy" decoding="async">
           <div>
-            <div class="feature-top"><span class="feature-num">07</span><span class="status-pill">Roadmap: Automated Reminders</span></div>
+            <div class="feature-top"><span class="status-pill">Roadmap: Automated Reminders</span></div>
             <h3>Patient Communication</h3>
             <p>Clear appointment confirmations and visit instructions designed to reduce no-shows and front-desk phone load.</p>
           </div>
@@ -2125,7 +2141,7 @@ h3, h4, h3.serif, .ws-title, .plan-name, .info-card h3,
         <div class="feature-card">
           <img class="feature-image" src="https://images.pexels.com/photos/12969403/pexels-photo-12969403.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" alt="Practice analytics dashboard on a computer" loading="lazy" decoding="async">
           <div>
-            <div class="feature-top"><span class="feature-num">08</span><span class="status-pill">Roadmap: Advanced Reporting</span></div>
+            <div class="feature-top"><span class="status-pill">Roadmap: Advanced Reporting</span></div>
             <h3>Practice Overview &amp; Insights</h3>
             <p>Real-time visibility into daily footfall, treatment completion, and clinic utilization across single or multiple branches.</p>
           </div>
@@ -2134,7 +2150,7 @@ h3, h4, h3.serif, .ws-title, .plan-name, .info-card h3,
         <div class="feature-card">
           <img class="feature-image" src="https://images.pexels.com/photos/5355704/pexels-photo-5355704.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" alt="Dentist reviewing dental diagnostic imaging" loading="lazy" decoding="async">
           <div>
-            <div class="feature-top"><span class="feature-num">09</span><span class="status-pill status-dev">In Development</span></div>
+            <div class="feature-top"><span class="status-pill status-dev">In Development</span></div>
             <h3>UIE Dentistry</h3>
             <p>Doctor-only clinical documentation and structured workflow assistance built with strict practitioner oversight.</p>
           </div>
