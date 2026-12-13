@@ -1483,3 +1483,5 @@ a {
 .copyright{padding-top:20px;font-size:.8rem;color:#94A3B8}
 @media(max-width:1120px){.site-header .nav-links{display:none}.menu-toggle{display:inline-flex;background:#fff;border:1px solid var(--border);border-radius:10px;padding:8px 10px;color:var(--navy)}.site-header .nav-links.open{display:flex;position:absolute;top:76px;left:0;right:0;background:#fff;padding:18px 24px;flex-direction:column;align-items:flex-start;box-shadow:var(--shadow-md)}.site-header .nav-actions .phone-link{display:none}.site-footer .footer-grid,.subhero-grid,.founder-grid{grid-template-columns:1fr}}
 @media(max-width:640px){.nav-wrap{padding:0 16px}.site-header .nav-actions .demo{display:none}.subhero{padding:44px 0}.section{padding:60px 0}.sub-content-grid{grid-template-columns:1fr}.subhero-visual img{max-height:300px}}
+
+@media(max-width:640px){.navbar-inner{gap:8px}.nav-actions .btn-gradient{display:none}.nav-actions{gap:8px}.brand{gap:8px}.brand-mark{width:34px;height:34px}.brand-name{font-size:1.22rem}.brand-tagline{font-size:.61rem}.nav-actions .mobile-toggle{margin-left:0}}
