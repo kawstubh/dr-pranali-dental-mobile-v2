@@ -41,11 +41,11 @@ test("the approved Oralyn wordmark and app mark are used; provisional artwork is
     assert.ok(statSync(new URL(path, import.meta.url)).size > 1000);
   }
   assert.ok(patientHome.includes('href="/oralyn-app-icon-approved.webp"'));
-  assert.match(main, /src="\/oralyn-official-logo\.png"/);
+  assert.match(main, /src="\\/oralyn-brand-master\\.svg"/);
   assert.match(html, /href="\/oralyn-app-icon-approved\.webp"/);
   assert.doesNotMatch(main + html, /oralyn-app-icon\.png|oralyn-mark\.png|oralyn-logo-recovered\.jpg/);
   assert.doesNotMatch(css, /\.brand img,\s*\.authbrand img\s*\{\s*display:\s*none/i);
-  assert.match(brandDoc, /oralyn-official-logo-transparent-clean\.png/);
+  assert.match(brandDoc, /oralyn-brand-master\\.svg/);
   assert.match(brandDoc, /Complete Dental Care Platform/);
 });
 
