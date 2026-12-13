@@ -1749,6 +1749,32 @@ h3, h4, h3.serif, .ws-title, .plan-name, .info-card h3,
 }
 </style>
 
+<style id="oralyn-role-card-imagery">
+  .workspace-card { isolation:isolate; min-height:276px; }
+  .ws-content { max-width:59%; }
+  .ws-photo {
+    width:49%;
+    height:100%;
+    object-fit:cover;
+    object-position:center center;
+    opacity:1;
+    mask-image:linear-gradient(to right, transparent 0%, rgba(0,0,0,.5) 22%, #000 48%);
+    -webkit-mask-image:linear-gradient(to right, transparent 0%, rgba(0,0,0,.5) 22%, #000 48%);
+  }
+  .ws-photo-patient { object-position:56% center; }
+  .ws-photo-doctor { object-position:68% center; }
+  .ws-photo-assistant { object-position:70% center; }
+  @media (max-width:900px) {
+    .workspace-card { min-height:260px; }
+    .ws-photo { width:48%; }
+    .ws-content { max-width:61%; }
+  }
+  @media (max-width:640px) {
+    .workspace-card { min-height:246px; }
+    .ws-photo { width:47%; height:100%; }
+    .ws-content { max-width:62%; }
+  }
+</style>
 </head>
 <body>
 
@@ -1859,7 +1885,7 @@ h3, h4, h3.serif, .ws-title, .plan-name, .info-card h3,
             </p>
             <a href="/patient/" class="ws-btn">Go to Patient Portal <svg class="inline-icon inline-icon-arrow" viewBox="0 0 18 18" width="18" height="18" aria-hidden="true" focusable="false"><path d="M3 9h11M9 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           </div>
-          <img class="ws-photo" src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80" alt="Dental patient booking on phone" loading="lazy" />
+          <img class="ws-photo ws-photo-patient" src="/assets/oralyn-role-patient.jpg" alt="Patient receiving a dental check-up in a modern clinic" loading="lazy" />
           <div class="ws-corner" aria-hidden="true">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M8.5 3.5C6 3.5 4 5.6 4 8.4c0 3 1.2 5.6 2 9.2.5 2.2 1.3 3.9 2.7 3.9 1.2 0 1.7-1.7 2.3-3.8.4-1.3.9-2 1.5-2s1.1.7 1.5 2c.6 2.1 1.1 3.8 2.3 3.8 1.4 0 2.2-1.7 2.7-3.9.8-3.6 2-6.2 2-9.2 0-2.8-2-4.9-4.5-4.9-1.5 0-2.7.8-4 .8s-2.5-.8-4-.8z"/>
@@ -1883,7 +1909,7 @@ h3, h4, h3.serif, .ws-title, .plan-name, .info-card h3,
             </p>
             <a href="/doctor/" class="ws-btn">Go to Doctor Portal <svg class="inline-icon inline-icon-arrow" viewBox="0 0 18 18" width="18" height="18" aria-hidden="true" focusable="false"><path d="M3 9h11M9 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           </div>
-          <img class="ws-photo" src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=600&q=80" alt="Dentist reviewing clinical chart on laptop" loading="lazy" />
+          <img class="ws-photo ws-photo-doctor" src="/assets/oralyn-role-doctor.jpg" alt="Dentist reviewing a patient dental X-ray during consultation" loading="lazy" />
           <div class="ws-corner" aria-hidden="true">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/>
@@ -1907,7 +1933,7 @@ h3, h4, h3.serif, .ws-title, .plan-name, .info-card h3,
             </p>
             <a href="/assistant/" class="ws-btn">Go to Assistant Portal <svg class="inline-icon inline-icon-arrow" viewBox="0 0 18 18" width="18" height="18" aria-hidden="true" focusable="false"><path d="M3 9h11M9 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           </div>
-          <img class="ws-photo" src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=600&q=80" alt="Dental clinic assistant managing front desk schedule" loading="lazy" />
+          <img class="ws-photo ws-photo-assistant" src="/assets/oralyn-role-assistant.jpg" alt="Dental assistant supporting the dentist during patient care" loading="lazy" />
           <div class="ws-corner" aria-hidden="true">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/>
