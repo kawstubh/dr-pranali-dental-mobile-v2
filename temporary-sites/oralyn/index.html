@@ -1464,6 +1464,46 @@ h3, h4, h3.serif, .ws-title, .plan-name, .info-card h3,
 }
 </style>
 
+
+<style id="oralyn-features-visual-update">
+/* Scoped visual enhancement: Platform Capabilities only. */
+#features {
+  position:relative;
+  isolation:isolate;
+  background-color:#F5FAFA;
+  background-image:linear-gradient(rgba(245,250,250,.92),rgba(245,250,250,.92)),url("https://images.pexels.com/photos/6809645/pexels-photo-6809645.jpeg?auto=compress&cs=tinysrgb&w=2200");
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+}
+#features > .container { position:relative; z-index:1; }
+#features .feature-card {
+  padding:0;
+  overflow:hidden;
+  background:#FFFFFF;
+  border:1px solid var(--border);
+  box-shadow:var(--shadow-sm);
+}
+#features .feature-image {
+  display:block;
+  width:100%;
+  height:110px;
+  object-fit:cover;
+  object-position:center 42%;
+  border:0;
+  border-radius:0;
+}
+#features .feature-card > div:not(.feature-image) {
+  flex:1;
+  padding:20px 24px 24px;
+  background:#FFFFFF;
+}
+@media(max-width:640px) {
+  #features .feature-image { height:110px; }
+  #features .feature-card > div:not(.feature-image) { padding:18px 20px 22px; }
+}
+</style>
+
 </head>
 <body>
 
@@ -1796,6 +1836,7 @@ h3, h4, h3.serif, .ws-title, .plan-name, .info-card h3,
 
       <div class="features-grid">
         <div class="feature-card">
+          <img class="feature-image" src="https://images.pexels.com/photos/6809664/pexels-photo-6809664.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" alt="Welcoming dental reception and patient check-in" loading="lazy" decoding="async">
           <div>
             <div class="feature-top"><span class="feature-num">01</span><span class="status-pill">Core</span></div>
             <h3>Patient Management</h3>
@@ -1804,6 +1845,7 @@ h3, h4, h3.serif, .ws-title, .plan-name, .info-card h3,
         </div>
 
         <div class="feature-card">
+          <img class="feature-image" src="https://images.pexels.com/photos/6809657/pexels-photo-6809657.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" alt="Clinic appointment calendar and scheduling" loading="lazy" decoding="async">
           <div>
             <div class="feature-top"><span class="feature-num">02</span><span class="status-pill">Core</span></div>
             <h3>Appointment Management</h3>
@@ -1812,6 +1854,7 @@ h3, h4, h3.serif, .ws-title, .plan-name, .info-card h3,
         </div>
 
         <div class="feature-card">
+          <img class="feature-image" src="https://images.pexels.com/photos/3884117/pexels-photo-3884117.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" alt="Dentist reviewing clinical notes on a tablet" loading="lazy" decoding="async">
           <div>
             <div class="feature-top"><span class="feature-num">03</span><span class="status-pill">Core</span></div>
             <h3>Doctor Workflows</h3>
@@ -1820,6 +1863,7 @@ h3, h4, h3.serif, .ws-title, .plan-name, .info-card h3,
         </div>
 
         <div class="feature-card">
+          <img class="feature-image" src="https://images.pexels.com/photos/19976586/pexels-photo-19976586.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" alt="Dental team coordinating clinic operations" loading="lazy" decoding="async">
           <div>
             <div class="feature-top"><span class="feature-num">04</span><span class="status-pill">Core</span></div>
             <h3>Clinic Operations</h3>
@@ -1828,6 +1872,7 @@ h3, h4, h3.serif, .ws-title, .plan-name, .info-card h3,
         </div>
 
         <div class="feature-card">
+          <img class="feature-image" src="https://images.pexels.com/photos/8296953/pexels-photo-8296953.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" alt="Digital billing desk with laptop and payment terminal" loading="lazy" decoding="async">
           <div>
             <div class="feature-top"><span class="feature-num">05</span><span class="status-pill">Core</span></div>
             <h3>Billing &amp; Records</h3>
@@ -1836,6 +1881,7 @@ h3, h4, h3.serif, .ws-title, .plan-name, .info-card h3,
         </div>
 
         <div class="feature-card">
+          <img class="feature-image" src="https://images.pexels.com/photos/5355695/pexels-photo-5355695.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" alt="Dental X-ray displayed on a digital tablet" loading="lazy" decoding="async">
           <div>
             <div class="feature-top"><span class="feature-num">06</span><span class="status-pill">Core</span></div>
             <h3>Dental Records &amp; Charting</h3>
@@ -1844,6 +1890,7 @@ h3, h4, h3.serif, .ws-title, .plan-name, .info-card h3,
         </div>
 
         <div class="feature-card">
+          <img class="feature-image" src="https://images.pexels.com/photos/6812438/pexels-photo-6812438.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" alt="Patient using a smartphone at clinic reception" loading="lazy" decoding="async">
           <div>
             <div class="feature-top"><span class="feature-num">07</span><span class="status-pill">Roadmap: Automated Reminders</span></div>
             <h3>Patient Communication</h3>
@@ -1852,6 +1899,7 @@ h3, h4, h3.serif, .ws-title, .plan-name, .info-card h3,
         </div>
 
         <div class="feature-card">
+          <img class="feature-image" src="https://images.pexels.com/photos/12969403/pexels-photo-12969403.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" alt="Practice analytics dashboard on a computer" loading="lazy" decoding="async">
           <div>
             <div class="feature-top"><span class="feature-num">08</span><span class="status-pill">Roadmap: Advanced Reporting</span></div>
             <h3>Practice Overview &amp; Insights</h3>
@@ -1860,6 +1908,7 @@ h3, h4, h3.serif, .ws-title, .plan-name, .info-card h3,
         </div>
 
         <div class="feature-card">
+          <img class="feature-image" src="https://images.pexels.com/photos/5355704/pexels-photo-5355704.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" alt="Dentist reviewing dental diagnostic imaging" loading="lazy" decoding="async">
           <div>
             <div class="feature-top"><span class="feature-num">09</span><span class="status-pill status-dev">In Development</span></div>
             <h3>UIE Dentistry</h3>
