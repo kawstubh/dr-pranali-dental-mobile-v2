@@ -1,8 +1,13 @@
-# Oralyn unified brand assets
+# Oralyn brand asset standard
 
-Master logo: the exact approved teal outlined tooth with medical cross and navy Oralyn wordmark, public/oralyn-official-logo.png (377 × 125 px). Use this source PNG unchanged across website, Doctor, Assistant and public patient pages; do not substitute a recreated SVG. The separate oralyn-app-icon.png is for compact app-icon placements.
-Official tagline: Smart Dental Care For Healthier Smiles.
-Palette: deep navy #082B4F, secondary navy #0B477A, teal #00C6C8, pale #F4FBFF.
-Patient experience: bright, welcoming and family-friendly. Doctor: premium deep-navy clinical workspace. Assistant: same Oralyn identity, distinct staff role.
-Patient-facing surfaces do not provide AI diagnosis or self-diagnosis. Clinical AI remains Doctor-only. Preserve app identifiers, signing, OAuth and authentication configuration.
-Legacy source presentation retained for provenance: Oralyn Investor Presentation_20261020_200633_0000.pptx. Original logo source asset: ppt/media/image1.png.
+## Current full brand master
+
+The current full Oralyn brand master is `public/oralyn-brand-master.svg`. Use this SVG wherever the complete logo and tagline are required. It contains the teal dental mark and orbit, navy Oralyn® wordmark, and “Complete Dental Care Platform” tagline aligned to the wordmark.
+
+## Compact app and favicon marks
+
+Compact square app/favicon marks remain separate because they must fit square icon masks. Native Android/iOS apps require regenerated PNG icon/splash exports and a new signed app build before the new identity is live in installed apps.
+
+## Legacy assets and rollback
+
+Previous PNG logos and app artwork are retained temporarily as rollback sources. Do not delete them until every live website, portal, PWA cache, and installed app has been migrated and verified. The Dr Pranali Dental Clinic logo is separate and must not be replaced by Oralyn assets.
