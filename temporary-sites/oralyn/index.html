@@ -2067,6 +2067,148 @@ h3, h4, h3.serif, .ws-title, .plan-name, .info-card h3,
       #pricing .price-card.featured { transform: none; }
     }
   </style>
+  <style id="oralyn-compact-imagery-system">
+    /* Compact visual rhythm across homepage cards and placards. */
+    .section-pad { padding: clamp(42px, 5vw, 58px) 0; }
+    .workspaces-section { padding: 48px 0 56px; }
+    .section-header { margin-bottom: clamp(24px, 3vw, 34px); }
+    .section-title { font-size: clamp(1.8rem, 3vw, 2.35rem); margin-bottom: 8px; }
+    .section-subtitle { font-size: .91rem; line-height: 1.55; }
+    .workspace-grid, .approach-grid, .features-grid { gap: clamp(12px, 1.6vw, 18px); }
+
+    /* Workspace placards retain the existing role-specific photographs. */
+    .workspace-card {
+      min-height: 218px;
+      padding: 19px 18px;
+      border-radius: 18px;
+      box-shadow: 0 9px 24px rgba(16,44,80,.075);
+    }
+    .ws-head { gap: 9px; margin-bottom: 9px; }
+    .ws-badge { width: 36px; height: 36px; border-radius: 10px; }
+    .ws-badge svg { width: 19px; height: 19px; }
+    .ws-title { font-size: 1.15rem; }
+    .ws-title span { font-size: .82rem; }
+    .ws-desc { font-size: .79rem; line-height: 1.43; margin-bottom: 12px; }
+    .ws-btn { padding: 7px 12px; font-size: .75rem; }
+
+    /* Approach placards gain soft, contextual clinical imagery. */
+    #approach .approach-grid { gap: 16px; }
+    #approach .approach-card {
+      min-height: 184px;
+      padding: 19px 19px 18px;
+      border-radius: 17px;
+      background-color: rgba(255,255,255,.96);
+      box-shadow: 0 8px 22px rgba(12,59,130,.05);
+    }
+    #approach .approach-card::after {
+      content: "";
+      position: absolute;
+      z-index: 0;
+      right: 0;
+      bottom: 0;
+      width: 58%;
+      height: 66%;
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-position: center;
+      opacity: .13;
+      mask-image: linear-gradient(135deg, transparent 0%, #000 78%);
+      -webkit-mask-image: linear-gradient(135deg, transparent 0%, #000 78%);
+      pointer-events: none;
+    }
+    #approach .approach-card:nth-child(1)::after { background-image: url("/assets/oralyn-hero-consultation.jpg"); }
+    #approach .approach-card:nth-child(2)::after { background-image: url("/assets/oralyn-role-patient.jpg"); }
+    #approach .approach-card:nth-child(3)::after { background-image: url("/assets/oralyn-role-doctor.jpg"); }
+    #approach .approach-card > * { position: relative; z-index: 1; }
+    #approach .approach-card-top { gap: 9px; margin-bottom: 14px; }
+    #approach .approach-icon { width: 38px; height: 38px; flex-basis: 38px; border-radius: 11px; }
+    #approach .approach-index { font-size: .62rem; letter-spacing: .09em; }
+    #approach .approach-card h3 { font-size: .98rem; line-height: 1.3; margin-bottom: 7px; }
+    #approach .approach-card p { font-size: .82rem; line-height: 1.52; }
+    #approach .safety-box { margin-top: 18px; padding: 18px 22px; border-radius: 16px; }
+
+    /* Feature cards already use relevant photos; reduce their visual height. */
+    #features .features-grid { gap: 15px; }
+    #features .feature-card { border-radius: 15px; box-shadow: 0 8px 22px rgba(16,44,80,.06); }
+    #features .feature-image { height: 88px; }
+    #features .feature-card > div:not(.feature-image) { padding: 12px 16px 15px; }
+    #features .feature-card h3 { font-size: .96rem; margin-bottom: 5px; }
+    #features .feature-card p { font-size: .8rem; line-height: 1.48; }
+    #features .feature-num, #features .status-pill { font-size: .64rem; }
+
+    /* Pricing cards: tighter proportions, subtle photographic context. */
+    #pricing .pricing-grid { gap: 16px; margin-top: 26px; }
+    #pricing .price-card {
+      padding: 22px 20px;
+      border-radius: 18px;
+      box-shadow: 0 9px 26px rgba(16,44,80,.06);
+    }
+    #pricing .price-card::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      top: 0;
+      right: 0;
+      width: 42%;
+      height: 116px;
+      background: linear-gradient(110deg, rgba(255,255,255,0), rgba(255,255,255,.20)), url("/assets/oralyn-hero-consultation.jpg") center 38% / cover no-repeat;
+      opacity: .075;
+      mask-image: linear-gradient(135deg, transparent 0%, #000 100%);
+      -webkit-mask-image: linear-gradient(135deg, transparent 0%, #000 100%);
+      pointer-events: none;
+    }
+    #pricing .plan-name { font-size: 1.35rem; margin-bottom: 10px; }
+    #pricing .plan-price { font-size: clamp(1.85rem, 2.4vw, 2.25rem); }
+    #pricing .plan-annual { margin-bottom: 15px; padding: 6px 9px; }
+    #pricing .plan-list { gap: 9px; margin-bottom: 18px; font-size: .8rem; }
+    #pricing .price-card .btn { min-height: 43px; font-size: .82rem; }
+    #pricing .pricing-note { margin-top: 20px; padding: 11px 15px; font-size: .76rem; }
+
+    /* Smaller capability placards in the hero strip. */
+    .hero-ref-capabilities { gap: 14px; }
+    .hero-ref-capability {
+      min-height: 144px;
+      padding: 17px 11px 14px;
+      gap: 8px;
+      border-radius: 18px;
+      font-size: 13px;
+      box-shadow: 0 8px 22px rgba(19,49,67,.10);
+    }
+    .hero-ref-capability svg { width: 42px; height: 42px; }
+
+    @media(max-width:900px) {
+      .workspace-card { min-height: 205px; }
+      #approach .approach-card { min-height: 170px; }
+      #features .feature-image { height: 82px; }
+      .hero-ref-capabilities { gap: 10px; }
+      .hero-ref-capability { min-height: 122px; padding: 13px 8px; }
+    }
+    @media(max-width:640px) {
+      .section-pad { padding: 36px 0; }
+      .workspaces-section { padding: 34px 0 40px; }
+      .section-header { margin-bottom: 22px; }
+      .workspace-grid, .approach-grid, .features-grid { gap: 12px; }
+      .workspace-card { min-height: 194px; padding: 16px 14px; }
+      .ws-content { max-width: 63%; }
+      .ws-desc { font-size: .74rem; line-height: 1.38; }
+      #approach .approach-card { min-height: 0; padding: 17px 16px; }
+      #approach .approach-card-top { margin-bottom: 10px; }
+      #approach .approach-card p { font-size: .8rem; }
+      #approach .safety-box { margin-top: 14px; padding: 16px; }
+      #features .feature-image { height: 76px; }
+      #features .feature-card > div:not(.feature-image) { padding: 10px 13px 13px; }
+      #features .feature-card h3 { font-size: .9rem; }
+      #features .feature-card p { font-size: .76rem; }
+      #pricing .price-card, #pricing .price-card.featured { padding: 18px 16px; }
+      #pricing .plan-list { gap: 8px; margin-bottom: 14px; }
+      .hero-ref-capabilities { gap: 8px; }
+      .hero-ref-capability { min-height: 96px; padding: 10px 6px; gap: 6px; font-size: 10px; border-radius: 13px; }
+      .hero-ref-capability svg { width: 30px; height: 30px; }
+    }
+    @media(prefers-reduced-motion:reduce) {
+      .workspace-card, #approach .approach-card, #pricing .price-card { transition: none; }
+    }
+  </style>
 </head>
 <body>
 
