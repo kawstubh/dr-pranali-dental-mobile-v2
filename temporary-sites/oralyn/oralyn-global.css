@@ -1602,3 +1602,48 @@ h1, h2, h3, h4, .serif, .hero-title, .section-title, .ws-title,
 .why-title, .plan-name, .subhero h1, .section-head h2 {
   font-family:"Playfair Display", Georgia, serif;
 }
+
+
+/* Oralyn typography system — display serif only for primary page headings. */
+:root {
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans", Arial, sans-serif;
+}
+html, body, button, input, select, textarea {
+  font-family: var(--font-sans);
+}
+body { font-family: var(--font-sans); }
+h1, h2, .subhero h1, .section-head h2 {
+  font-family: var(--font-display);
+}
+h3, h4,
+h3.serif, .cap-card h3, .safety-card h3, .founder-card h3,
+.info-card h3, .feature-card h3, .app-card h3,
+.contact-panel h3, .ws-title, .plan-name, .modal-card h3 {
+  font-family: var(--font-sans) !important;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+.currency-symbol {
+  display: inline-block;
+  font-family: "Noto Sans", var(--font-sans);
+  font-weight: 600;
+  font-variant-numeric: lining-nums;
+  line-height: 1;
+  vertical-align: 0.015em;
+  margin-right: 0.06em;
+}
+.inline-icon {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  vertical-align: -0.18em;
+}
+.inline-icon-arrow { margin-left: 0.16em; }
+.inline-icon-bidirectional { width:18px; height:18px; }
+.arch-arrow {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
