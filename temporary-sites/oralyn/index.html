@@ -2203,67 +2203,14 @@ h3, h4, h3.serif, .ws-title, .plan-name, .info-card h3,
       </div>
 
       <!-- Connected Platform Architecture -->
-      <div class="arch-box" id="architecture">
-        <div class="arch-heading">
-          <div class="arch-brand-lockup"><img src="/assets/oralyn-approved-master.png" alt="Oralyn logo" loading="lazy"></div>
-          <h3>Connected Platform <span>Architecture</span></h3>
-          <p>Role-isolated access over one synchronized clinical core</p>
-        </div>
-
-        <div class="arch-ecosystem">
-          <article class="arch-panel arch-patient-panel">
-            <div class="arch-photo-wrap">
-              <img src="/assets/oralyn-role-patient.jpg" alt="Patient and family using connected dental care services" loading="lazy">
-              <div class="arch-phone-chip"><span class="arch-mini-mark">O</span><strong>Oralyn Patient</strong><small>Patient portal</small></div>
-            </div>
-            <div class="arch-panel-copy">
-              <h4><span class="arch-role-symbol">◎</span> Oralyn <em>Patient</em></h4>
-              <p>Bookings, care timeline &amp; visit updates</p>
-            </div>
-          </article>
-
-          <div class="arch-link" aria-hidden="true"><span>↔</span></div>
-
-          <article class="arch-panel arch-core-panel">
-            <div class="arch-core-visual">
-              <div class="arch-core-orbit"></div>
-              <div class="arch-core-tooth" aria-hidden="true">✦</div>
-              <div class="arch-core-caption">ONE SYNCHRONIZED<br>CLINICAL CORE</div>
-              <div class="arch-module-grid">
-                <div class="arch-module"><b>▦</b><span>Unified<br>Schedules</span></div>
-                <div class="arch-module"><b>▤</b><span>Clinical<br>Records</span></div>
-                <div class="arch-module"><b>₹</b><span>Billing &amp;<br>Invoices</span></div>
-                <div class="arch-module arch-module-doctor"><b>✧</b><span>UIE Dentistry<br><small>Doctor only</small></span></div>
-              </div>
-            </div>
-            <div class="arch-panel-copy arch-core-copy">
-              <h4>Oralyn <em>Shared Workflows</em></h4>
-              <p>Unified schedules, records, billing &amp; doctor-only UIE Dentistry</p>
-              <span class="arch-sync-pill">↻ &nbsp; One Synchronized Clinical Core</span>
-            </div>
-          </article>
-
-          <div class="arch-link" aria-hidden="true"><span>↔</span></div>
-
-          <article class="arch-panel arch-team-panel">
-            <div class="arch-team-photos">
-              <img src="/assets/oralyn-role-doctor.jpg" alt="Dentist working with digital clinical records" loading="lazy">
-              <img src="/assets/oralyn-role-assistant.jpg" alt="Dental assistant coordinating front-desk operations" loading="lazy">
-            </div>
-            <div class="arch-panel-copy">
-              <h4><span class="arch-role-symbol">✚</span> Oralyn <em>Doctor &amp; Assistant</em></h4>
-              <div class="arch-role-line"><b>Doctor</b><span>Chairside charting, treatment planning &amp; clinical workflows</span></div>
-              <div class="arch-role-line"><b>Assistant</b><span>Front-desk operations, scheduling &amp; patient coordination</span></div>
-            </div>
-          </article>
-        </div>
-
-        <div class="arch-benefits" aria-label="Platform benefits">
-          <div><b>↻</b><span><strong>Real-time Sync</strong><small>Across roles</small></span></div>
-          <div><b>♙</b><span><strong>Secure &amp; Role-based</strong><small>Access</small></span></div>
-          <div><b>▣</b><span><strong>Web &amp; Mobile</strong><small>Access</small></span></div>
-          <div><b>▤</b><span><strong>Single Patient Record</strong><small>360° view</small></span></div>
-          <div><b>✓</b><span><strong>Clinical Safety</strong><small>Built-in</small></span></div>
+      <div class="arch-box" id="architecture" aria-label="Oralyn connected platform architecture">
+        <div class="arch-image-stage">
+          <img class="arch-architecture-image" src="/assets/oralyn-connected-care-architecture.png" alt="Oralyn connected care architecture showing the Patient portal, synchronized clinical core, and Doctor and Assistant workspaces." loading="lazy" decoding="async">
+          <button class="arch-hotspot arch-hotspot-patient" type="button" aria-label="Highlight Oralyn Patient portal" aria-pressed="false" data-arch-focus="patient"></button>
+          <button class="arch-hotspot arch-hotspot-core" type="button" aria-label="Highlight Oralyn shared clinical workflows" aria-pressed="false" data-arch-focus="core"></button>
+          <button class="arch-hotspot arch-hotspot-team" type="button" aria-label="Highlight Oralyn Doctor and Assistant workspaces" aria-pressed="false" data-arch-focus="team"></button>
+          <span class="arch-flow-glow arch-flow-left" aria-hidden="true"></span>
+          <span class="arch-flow-glow arch-flow-right" aria-hidden="true"></span>
         </div>
       </div>
     </div>
@@ -2533,6 +2480,64 @@ h3, h4, h3.serif, .ws-title, .plan-name, .info-card h3,
       });
     }
   </script>
+
+<style id="oralyn-architecture-image-interactions">
+#architecture.arch-box{margin-top:clamp(26px,4vw,52px);padding:clamp(8px,1.2vw,16px);border:1px solid #d9edf2;border-radius:24px;background:linear-gradient(145deg,#fff 0%,#eff9fc 100%);box-shadow:0 20px 54px rgba(12,59,130,.10);overflow:hidden}
+#architecture .arch-image-stage{position:relative;width:100%;line-height:0;isolation:isolate}
+#architecture .arch-architecture-image{display:block;width:100%;height:auto;border-radius:17px}
+#architecture .arch-hotspot{position:absolute;z-index:3;display:block;padding:0;border:1.5px solid transparent;border-radius:clamp(12px,1.8vw,26px);background:transparent;cursor:pointer;outline:none;transition:transform .38s cubic-bezier(.2,.75,.25,1),border-color .32s ease,box-shadow .32s ease,background .32s ease,filter .32s ease}
+#architecture .arch-hotspot-patient{left:2.1%;top:23.2%;width:26.4%;height:57.2%}
+#architecture .arch-hotspot-core{left:30.8%;top:23.2%;width:37.1%;height:57.2%}
+#architecture .arch-hotspot-team{left:69.5%;top:23.2%;width:27.1%;height:57.2%}
+#architecture .arch-hotspot:hover,
+#architecture .arch-hotspot:focus-visible,
+#architecture .arch-hotspot.is-active{transform:translateY(-4px) scale(1.012);border-color:rgba(0,198,200,.92);background:rgba(0,198,200,.045);box-shadow:0 0 0 2px rgba(10,132,232,.18),0 14px 34px rgba(0,153,190,.22),inset 0 0 28px rgba(0,198,200,.10);filter:saturate(1.08) brightness(1.035)}
+#architecture .arch-flow-glow{position:absolute;z-index:2;pointer-events:none;opacity:0;width:6.3%;height:13%;top:43%;border-radius:999px;filter:blur(7px);background:rgba(0,220,230,.58);transition:opacity .35s ease,filter .35s ease}
+#architecture .arch-flow-left{left:26.5%}
+#architecture .arch-flow-right{left:65.5%}
+#architecture:has(.arch-hotspot-patient:hover) .arch-flow-left,
+#architecture:has(.arch-hotspot-patient:focus-visible) .arch-flow-left,
+#architecture:has(.arch-hotspot-patient.is-active) .arch-flow-left,
+#architecture:has(.arch-hotspot-core:hover) .arch-flow-glow,
+#architecture:has(.arch-hotspot-core:focus-visible) .arch-flow-glow,
+#architecture:has(.arch-hotspot-core.is-active) .arch-flow-glow,
+#architecture:has(.arch-hotspot-team:hover) .arch-flow-right,
+#architecture:has(.arch-hotspot-team:focus-visible) .arch-flow-right,
+#architecture:has(.arch-hotspot-team.is-active) .arch-flow-right{opacity:.9;filter:blur(5px)}
+@media(hover:none){
+ #architecture .arch-hotspot:active{transform:scale(1.01);border-color:rgba(0,198,200,.9);box-shadow:0 0 0 2px rgba(10,132,232,.16),0 10px 24px rgba(0,153,190,.2)}
+}
+@media(max-width:680px){
+ #architecture.arch-box{padding:5px;border-radius:16px}
+ #architecture .arch-architecture-image{border-radius:11px}
+ #architecture .arch-hotspot{border-radius:10px}
+ #architecture .arch-hotspot:hover,#architecture .arch-hotspot:focus-visible,#architecture .arch-hotspot.is-active{transform:translateY(-1px) scale(1.008)}
+}
+@media(prefers-reduced-motion:reduce){
+ #architecture .arch-hotspot,#architecture .arch-flow-glow{transition:none}
+}
+</style>
+
+<script>
+(() => {
+  const stage = document.querySelector('#architecture .arch-image-stage');
+  if (!stage) return;
+  const hotspots = [...stage.querySelectorAll('.arch-hotspot')];
+  hotspots.forEach((button) => {
+    button.addEventListener('click', () => {
+      const wasActive = button.classList.contains('is-active');
+      hotspots.forEach((item) => {
+        item.classList.remove('is-active');
+        item.setAttribute('aria-pressed', 'false');
+      });
+      if (!wasActive) {
+        button.classList.add('is-active');
+        button.setAttribute('aria-pressed', 'true');
+      }
+    });
+  });
+})();
+</script>
 </body>
 </html>
 <style id="oralyn-architecture-section-refinement">
