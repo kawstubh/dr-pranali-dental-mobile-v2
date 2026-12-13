@@ -2217,6 +2217,11 @@ h3, h4, h3.serif, .ws-title, .plan-name, .info-card h3,
   #demo-enquiry .contact-brand-logo { display:block; width:174px; height:54px; padding:5px 12px; margin:0 0 14px; object-fit:contain; object-position:left center; background:#fff; border-radius:10px; box-shadow:0 5px 16px rgba(0,0,0,.12); }
   #demo-enquiry .contact-visual { height:156px; object-position:center 38%; }
   @media (max-width:640px) { #demo-enquiry .contact-brand-logo { width:154px; height:48px; margin-bottom:12px; } #demo-enquiry .contact-visual { height:126px; } }
+</style><style id="oralyn-logo-overlay-in-photo">
+  #demo-enquiry .contact-visual-wrap { position:relative; width:100%; margin:0 0 17px; overflow:hidden; border-radius:13px; isolation:isolate; }
+  #demo-enquiry .contact-visual-wrap .contact-visual { display:block; width:100%; height:156px; margin:0; border:0; border-radius:0; object-fit:cover; object-position:center 38%; }
+  #demo-enquiry .contact-visual-wrap .contact-brand-logo { position:absolute; z-index:2; left:16px; top:50%; transform:translateY(-50%); display:block; width:138px; height:56px; padding:6px 9px; margin:0; object-fit:contain; object-position:center; background:rgba(255,255,255,.94); border:1px solid rgba(255,255,255,.8); border-radius:9px; box-shadow:0 5px 18px rgba(4,35,52,.18); }
+  @media (max-width:640px) { #demo-enquiry .contact-visual-wrap { margin-bottom:14px; } #demo-enquiry .contact-visual-wrap .contact-visual { height:126px; } #demo-enquiry .contact-visual-wrap .contact-brand-logo { left:11px; width:116px; height:48px; padding:5px 7px; } }
 </style></head>
 <body>
 
@@ -2675,8 +2680,10 @@ h3, h4, h3.serif, .ws-title, .plan-name, .info-card h3,
 
       <div class="enquiry-grid">
         <div class="contact-panel">
-          <img class="contact-brand-logo" src="/assets/oralyn-approved-master.png" alt="Oralyn — Complete Dental Care Platform" loading="lazy" decoding="async">
-          <img class="contact-visual" src="/assets/oralyn-hero-consultation.jpg" alt="Dentist discussing a treatment plan with a patient in a modern clinic" loading="lazy" decoding="async">
+          <div class="contact-visual-wrap">
+            <img class="contact-visual" src="/assets/oralyn-hero-consultation.jpg" alt="Dentist discussing a treatment plan with a patient in a modern clinic" loading="lazy" decoding="async">
+            <img class="contact-brand-logo" src="/assets/oralyn-approved-master.png" alt="Oralyn — Complete Dental Care Platform" loading="lazy" decoding="async">
+          </div>
           <h3>Talk to Oralyn</h3>
           <p>
             Have questions about onboarding, data migration, or multi-chair setup? Reach us directly by phone or email.
