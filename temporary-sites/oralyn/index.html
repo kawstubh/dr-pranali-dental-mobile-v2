@@ -1792,6 +1792,16 @@ h3, h4, h3.serif, .ws-title, .plan-name, .info-card h3,
 @media(max-width:640px) { #approach .approach-card { min-height:0; padding:22px 20px; } #approach .approach-card-top { margin-bottom:16px; } #approach .safety-box { padding:20px; flex-direction:column; align-items:flex-start; gap:12px; } #approach .safety-badge { white-space:normal; } }
 @media(prefers-reduced-motion:reduce) { #approach .approach-card { transition:none; } #approach .approach-card:hover { transform:none; } }
 </style>
+<style id="oralyn-feature-image-copy-spacing">
+/* Tighten only the image-to-copy transition in the original capability cards. */
+#features .feature-card > div:not(.feature-image) {
+  padding-top: 9px;
+}
+#features .feature-card h3 { margin-top: 0; }
+@media(max-width:640px) {
+  #features .feature-card > div:not(.feature-image) { padding-top: 8px; }
+}
+</style>
 </head>
 <body>
 
