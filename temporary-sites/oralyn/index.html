@@ -2157,27 +2157,68 @@ h3, h4, h3.serif, .ws-title, .plan-name, .info-card h3,
         </div>
       </div>
 
-      <!-- Platform Architecture Flow -->
+      <!-- Connected Platform Architecture -->
       <div class="arch-box" id="architecture">
-        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
-          <strong style="font-size:1.05rem; color:var(--navy);">Connected Platform Architecture</strong>
-          <span style="font-size:0.82rem; color:var(--slate);">Role-isolated access over one synchronized clinical core</span>
+        <div class="arch-heading">
+          <div class="arch-brand-lockup"><img src="/assets/oralyn-approved-master.png" alt="Oralyn logo" loading="lazy"></div>
+          <h3>Connected Platform <span>Architecture</span></h3>
+          <p>Role-isolated access over one synchronized clinical core</p>
         </div>
-        <div class="arch-flow">
-          <div class="arch-node">
-            <strong>Oralyn Patient</strong>
-            <span>Bookings, care timeline &amp; visit updates</span>
-          </div>
-          <div class="arch-arrow"><svg class="inline-icon inline-icon-bidirectional" viewBox="0 0 18 18" width="18" height="18" aria-hidden="true" focusable="false"><path d="M2 6h13M11 2l4 4-4 4M16 12H3m4-4-4 4 4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <div class="arch-node arch-hub">
-            <strong>Oralyn Shared Workflows</strong>
-            <span>Unified schedules, records, billing &amp; doctor-only UIE Dentistry</span>
-          </div>
-          <div class="arch-arrow"><svg class="inline-icon inline-icon-bidirectional" viewBox="0 0 18 18" width="18" height="18" aria-hidden="true" focusable="false"><path d="M2 6h13M11 2l4 4-4 4M16 12H3m4-4-4 4 4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <div class="arch-node">
-            <strong>Oralyn Doctor &amp; Assistant</strong>
-            <span>Chairside charting + front-desk operations</span>
-          </div>
+
+        <div class="arch-ecosystem">
+          <article class="arch-panel arch-patient-panel">
+            <div class="arch-photo-wrap">
+              <img src="/assets/oralyn-role-patient.jpg" alt="Patient and family using connected dental care services" loading="lazy">
+              <div class="arch-phone-chip"><span class="arch-mini-mark">O</span><strong>Oralyn Patient</strong><small>Patient portal</small></div>
+            </div>
+            <div class="arch-panel-copy">
+              <h4><span class="arch-role-symbol">◎</span> Oralyn <em>Patient</em></h4>
+              <p>Bookings, care timeline &amp; visit updates</p>
+            </div>
+          </article>
+
+          <div class="arch-link" aria-hidden="true"><span>↔</span></div>
+
+          <article class="arch-panel arch-core-panel">
+            <div class="arch-core-visual">
+              <div class="arch-core-orbit"></div>
+              <div class="arch-core-tooth" aria-hidden="true">✦</div>
+              <div class="arch-core-caption">ONE SYNCHRONIZED<br>CLINICAL CORE</div>
+              <div class="arch-module-grid">
+                <div class="arch-module"><b>▦</b><span>Unified<br>Schedules</span></div>
+                <div class="arch-module"><b>▤</b><span>Clinical<br>Records</span></div>
+                <div class="arch-module"><b>₹</b><span>Billing &amp;<br>Invoices</span></div>
+                <div class="arch-module arch-module-doctor"><b>✧</b><span>UIE Dentistry<br><small>Doctor only</small></span></div>
+              </div>
+            </div>
+            <div class="arch-panel-copy arch-core-copy">
+              <h4>Oralyn <em>Shared Workflows</em></h4>
+              <p>Unified schedules, records, billing &amp; doctor-only UIE Dentistry</p>
+              <span class="arch-sync-pill">↻ &nbsp; One Synchronized Clinical Core</span>
+            </div>
+          </article>
+
+          <div class="arch-link" aria-hidden="true"><span>↔</span></div>
+
+          <article class="arch-panel arch-team-panel">
+            <div class="arch-team-photos">
+              <img src="/assets/oralyn-role-doctor.jpg" alt="Dentist working with digital clinical records" loading="lazy">
+              <img src="/assets/oralyn-role-assistant.jpg" alt="Dental assistant coordinating front-desk operations" loading="lazy">
+            </div>
+            <div class="arch-panel-copy">
+              <h4><span class="arch-role-symbol">✚</span> Oralyn <em>Doctor &amp; Assistant</em></h4>
+              <div class="arch-role-line"><b>Doctor</b><span>Chairside charting, treatment planning &amp; clinical workflows</span></div>
+              <div class="arch-role-line"><b>Assistant</b><span>Front-desk operations, scheduling &amp; patient coordination</span></div>
+            </div>
+          </article>
+        </div>
+
+        <div class="arch-benefits" aria-label="Platform benefits">
+          <div><b>↻</b><span><strong>Real-time Sync</strong><small>Across roles</small></span></div>
+          <div><b>♙</b><span><strong>Secure &amp; Role-based</strong><small>Access</small></span></div>
+          <div><b>▣</b><span><strong>Web &amp; Mobile</strong><small>Access</small></span></div>
+          <div><b>▤</b><span><strong>Single Patient Record</strong><small>360° view</small></span></div>
+          <div><b>✓</b><span><strong>Clinical Safety</strong><small>Built-in</small></span></div>
         </div>
       </div>
     </div>
@@ -2530,4 +2571,60 @@ h3, h4, h3.serif, .ws-title, .plan-name, .info-card h3,
   #architecture .arch-flow { margin-top:18px; }
   #architecture .arch-node { min-height:112px; padding:19px 15px; }
 }
+</style>
+
+<style id="oralyn-connected-architecture-live">
+#architecture{margin-top:clamp(26px,4vw,52px);padding:clamp(18px,2.4vw,32px);border:1px solid #d9edf2;border-radius:26px;background:linear-gradient(145deg,#fff 0%,#eff9fc 100%);box-shadow:0 20px 54px rgba(12,59,130,.10);overflow:hidden}
+#architecture .arch-heading{text-align:center;margin:0 auto 26px}
+#architecture .arch-brand-lockup{display:flex;justify-content:center;align-items:center;margin-bottom:10px}
+#architecture .arch-brand-lockup img{width:clamp(116px,15vw,170px);height:auto;max-height:64px;object-fit:contain}
+#architecture .arch-heading h3{margin:0;color:#0c2c50;font-family:"Playfair Display",Georgia,serif;font-size:clamp(1.55rem,3vw,2.45rem);line-height:1.12;letter-spacing:-.035em}
+#architecture .arch-heading h3 span{color:#00aeb5}
+#architecture .arch-heading p{margin:9px 0 0;color:#405a73;font-size:clamp(.84rem,1.3vw,1rem);font-weight:600}
+#architecture .arch-ecosystem{display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(1.12fr,1.16fr) 34px minmax(0,1fr);gap:10px;align-items:stretch}
+#architecture .arch-panel{min-width:0;overflow:hidden;border:1px solid #d9edf2;border-radius:22px;background:rgba(255,255,255,.94);box-shadow:0 12px 30px rgba(12,59,130,.09)}
+#architecture .arch-photo-wrap{height:clamp(155px,17vw,220px);position:relative;overflow:hidden;background:#eaf6fa}
+#architecture .arch-photo-wrap>img{width:100%;height:100%;object-fit:cover;display:block}
+#architecture .arch-phone-chip{position:absolute;right:12px;bottom:12px;display:grid;grid-template-columns:30px auto;column-gap:8px;align-items:center;padding:9px 12px;border:1px solid rgba(255,255,255,.9);border-radius:12px;background:rgba(255,255,255,.94);box-shadow:0 5px 18px rgba(8,42,72,.14);color:#0c2c50}
+#architecture .arch-phone-chip strong{font-size:.76rem;line-height:1.2}
+#architecture .arch-phone-chip small{grid-column:2;color:#63798b;font-size:.65rem}
+#architecture .arch-mini-mark{grid-row:span 2;display:grid;place-items:center;width:29px;height:29px;border-radius:9px;background:#e2f8f8;color:#009fa8;font-weight:900}
+#architecture .arch-panel-copy{padding:18px 18px 20px}
+#architecture .arch-panel-copy h4{display:flex;align-items:center;gap:8px;margin:0 0 10px;color:#0c2c50;font-family:"Plus Jakarta Sans",Arial,sans-serif;font-size:clamp(.94rem,1.35vw,1.15rem);line-height:1.3;letter-spacing:-.025em}
+#architecture .arch-panel-copy h4 em{color:#00aeb5;font-style:normal}
+#architecture .arch-panel-copy p{margin:0;color:#344f68;font-size:.88rem;line-height:1.55}
+#architecture .arch-role-symbol{color:#00aeb5;font-size:1.3rem}
+#architecture .arch-link{display:grid;place-items:center;color:#00b8c1}
+#architecture .arch-link span{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#00c6c8,#0a84e8);color:white;font-size:1.35rem;box-shadow:0 5px 15px rgba(0,174,181,.24)}
+#architecture .arch-core-panel{border-color:#0c3b82;background:#fff;box-shadow:0 16px 34px rgba(12,59,130,.16)}
+#architecture .arch-core-visual{position:relative;min-height:clamp(210px,21vw,270px);padding:18px 16px 16px;overflow:hidden;background:radial-gradient(ellipse at 50% 44%,#147e9c 0%,#07506f 46%,#0b315f 100%);color:#fff}
+#architecture .arch-core-visual:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,rgba(0,226,231,.20),transparent 46%);pointer-events:none}
+#architecture .arch-core-orbit{position:absolute;width:154px;height:154px;left:50%;top:48%;transform:translate(-50%,-50%);border:1px solid rgba(89,235,244,.7);border-radius:50%;box-shadow:0 0 0 13px rgba(0,198,200,.08),0 0 0 27px rgba(0,198,200,.06),0 0 32px rgba(0,220,232,.25)}
+#architecture .arch-core-tooth{position:absolute;left:50%;top:16px;transform:translateX(-50%);z-index:1;color:#b9ffff;font-size:2.1rem;text-shadow:0 0 18px #00dbe6}
+#architecture .arch-core-caption{position:absolute;left:50%;top:68px;transform:translateX(-50%);z-index:1;text-align:center;color:#d8ffff;font-size:.56rem;font-weight:800;letter-spacing:.13em;line-height:1.35;white-space:nowrap}
+#architecture .arch-module-grid{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:100px}
+#architecture .arch-module{display:flex;align-items:center;gap:9px;min-height:58px;padding:9px 10px;border:1px solid rgba(90,232,242,.45);border-radius:12px;background:rgba(6,38,75,.58);backdrop-filter:blur(5px)}
+#architecture .arch-module>b{display:grid;place-items:center;flex:0 0 30px;height:30px;border-radius:9px;background:rgba(0,198,200,.17);color:#8ffaff;font-size:1.2rem}
+#architecture .arch-module>span{color:#fff;font-size:.7rem;font-weight:700;line-height:1.25}
+#architecture .arch-module small{color:#a8f8fa;font-size:.62rem}
+#architecture .arch-module-doctor{border-color:#f0d58a}
+#architecture .arch-module-doctor>b{background:rgba(240,213,138,.15);color:#ffe7a8}
+#architecture .arch-core-copy{text-align:center}
+#architecture .arch-core-copy h4{justify-content:center}
+#architecture .arch-core-copy p{max-width:430px;margin:0 auto}
+#architecture .arch-sync-pill{display:inline-flex;align-items:center;justify-content:center;margin-top:13px;padding:8px 15px;border-radius:99px;background:#def6fb;color:#0b4773;font-size:.76rem;font-weight:800}
+#architecture .arch-team-photos{display:grid;grid-template-columns:1fr 1fr;height:clamp(155px,17vw,220px);overflow:hidden;background:#eaf6fa}
+#architecture .arch-team-photos img{width:100%;height:100%;object-fit:cover;min-width:0}
+#architecture .arch-team-photos img+img{border-left:2px solid white}
+#architecture .arch-role-line{display:grid;grid-template-columns:78px 1fr;gap:10px;padding:10px 0;border-top:1px solid #e4eef2;color:#3b5369;font-size:.76rem;line-height:1.4}
+#architecture .arch-role-line b{color:#0c3b82;font-size:.8rem}
+#architecture .arch-benefits{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin-top:22px;padding:14px 8px;border:1px solid #d9edf2;border-radius:18px;background:rgba(255,255,255,.82)}
+#architecture .arch-benefits>div{display:flex;align-items:center;justify-content:center;gap:9px;padding:4px 9px;border-right:1px solid #d7eaf0}
+#architecture .arch-benefits>div:last-child{border-right:0}
+#architecture .arch-benefits>div>b{color:#00aeb5;font-size:1.55rem}
+#architecture .arch-benefits span{display:flex;flex-direction:column;gap:2px}
+#architecture .arch-benefits strong{color:#123653;font-size:.7rem;line-height:1.2}
+#architecture .arch-benefits small{color:#60798b;font-size:.66rem}
+@media(max-width:1050px){#architecture .arch-ecosystem{grid-template-columns:1fr 28px 1.12fr;gap:8px}#architecture .arch-team-panel{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}#architecture .arch-team-photos{height:100%;min-height:155px}#architecture .arch-ecosystem>.arch-link:last-of-type{display:none}#architecture .arch-benefits{grid-template-columns:repeat(3,1fr);row-gap:8px}#architecture .arch-benefits>div:nth-child(3){border-right:0}}
+@media(max-width:680px){#architecture{padding:17px 12px;border-radius:19px}#architecture .arch-heading{margin-bottom:18px}#architecture .arch-brand-lockup img{width:120px}#architecture .arch-ecosystem{grid-template-columns:1fr;gap:9px}#architecture .arch-link{height:25px}#architecture .arch-link span{transform:rotate(90deg);width:29px;height:29px}#architecture .arch-panel{border-radius:17px}#architecture .arch-photo-wrap{height:190px}#architecture .arch-core-visual{min-height:240px}#architecture .arch-module-grid{margin-top:108px}#architecture .arch-team-panel{display:block;grid-column:auto}#architecture .arch-team-photos{height:170px}#architecture .arch-panel-copy{padding:15px}#architecture .arch-benefits{grid-template-columns:1fr 1fr;padding:10px 4px}#architecture .arch-benefits>div{justify-content:flex-start;border-right:0;padding:7px 10px}#architecture .arch-benefits>div:last-child{grid-column:1/-1}#architecture .arch-role-line{grid-template-columns:72px 1fr}}
 </style>
