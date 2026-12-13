@@ -44,6 +44,23 @@
 @media(max-width:1120px){.doctor-dashboard-visual{max-width:590px}.doctor-dashboard-body{min-height:330px}.doctor-dashboard-main{padding:16px 14px}}
 @media(max-width:700px){.doctor-dashboard-visual{padding:8px 0 22px;max-width:520px}.doctor-dashboard-window{transform:none;border-radius:14px}.doctor-dashboard-top{height:40px;padding:0 10px}.doctor-dashboard-brand img{width:88px}.doctor-dashboard-clinic{font-size:7px;padding-left:7px}.doctor-dashboard-user{font-size:7px}.doctor-dashboard-body{grid-template-columns:78px minmax(0,1fr);min-height:280px}.doctor-dashboard-side{padding:13px 6px}.doctor-side-label{font-size:6px;margin-left:4px}.doctor-side-item{font-size:7px;gap:5px;padding:8px 5px}.doctor-dashboard-main{padding:13px 10px}.doctor-dash-heading{font-size:17px}.doctor-dash-sub{font-size:7px;margin-bottom:10px}.doctor-dash-stats{gap:5px;margin-bottom:11px}.doctor-dash-stat{padding:7px 6px}.doctor-dash-stat strong{font-size:15px}.doctor-dash-stat span{font-size:6px;white-space:normal}.doctor-dash-quick{gap:5px;margin-bottom:9px}.doctor-dash-quick-card{padding:7px 5px}.doctor-dash-quick-card b{font-size:6px}.doctor-dash-quick-card small{font-size:6px;white-space:normal}.doctor-dash-quick-icon{width:18px;height:18px;font-size:10px}.doctor-dash-lower{grid-template-columns:1fr .8fr;gap:5px}.doctor-dash-panel{padding:7px}.doctor-dash-panel-head{font-size:7px}.doctor-dash-appt{gap:4px;padding:5px 0}.doctor-dash-avatar{width:18px;height:18px;font-size:6px}.doctor-dash-appt-text b,.doctor-dash-time{font-size:6px}.doctor-dash-appt-text small{font-size:6px}.doctor-dash-clinic{font-size:7px}.doctor-dash-clinic-copy{font-size:6px}.doctor-dash-footer{font-size:7px;right:8px}}
 @media(max-width:390px){.doctor-dashboard-body{grid-template-columns:68px minmax(0,1fr)}.doctor-dashboard-side{padding-left:4px;padding-right:4px}.doctor-side-item{font-size:6px}.doctor-dash-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.doctor-dash-quick{grid-template-columns:repeat(2,minmax(0,1fr))}.doctor-dash-lower{grid-template-columns:1fr}}
+/* Correct desktop dashboard preview proportions: wider product view, never a tall phone-shaped panel. */
+.subhero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(28px,4vw,58px)}
+.doctor-dashboard-visual{max-width:760px;padding:12px 4px 24px}
+.doctor-dashboard-window{width:100%;aspect-ratio:1.38/1;display:flex;flex-direction:column;transform:perspective(1600px) rotateY(-2deg); }
+.doctor-dashboard-body{flex:1;min-height:0;grid-template-columns:clamp(104px,18%,138px) minmax(0,1fr)}
+.doctor-dashboard-main{padding:clamp(12px,1.5vw,20px) clamp(12px,1.8vw,22px);overflow:hidden}
+.doctor-dashboard-side{padding:clamp(12px,1.6vw,20px) 10px}
+.doctor-dash-heading{font-size:clamp(18px,2vw,25px)}
+.doctor-dash-stats{gap:clamp(5px,.8vw,10px)}
+.doctor-dash-stat{padding:clamp(7px,.9vw,12px)}
+.doctor-dash-stat strong{font-size:clamp(16px,1.6vw,22px)}
+.doctor-dash-quick{gap:clamp(5px,.7vw,9px)}
+.doctor-dash-quick-card{padding:clamp(6px,.8vw,10px)}
+.doctor-dash-lower{gap:clamp(5px,.8vw,10px)}
+.doctor-dash-panel{padding:clamp(7px,.9vw,11px)}
+@media(max-width:1120px){.subhero-grid{grid-template-columns:1fr 1fr;gap:24px}.doctor-dashboard-visual{max-width:100%}.doctor-dashboard-window{aspect-ratio:1.22/1}.doctor-dashboard-body{grid-template-columns:90px minmax(0,1fr)}}
+@media(max-width:700px){.subhero-grid{grid-template-columns:1fr}.doctor-dashboard-visual{max-width:520px}.doctor-dashboard-window{aspect-ratio:auto;display:block;transform:none}.doctor-dashboard-body{min-height:280px;grid-template-columns:78px minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.doctor-dashboard-window{transform:none}}
 </style></head><body>
 <header class="site-header"><div class="nav-wrap">
@@ -89,4 +106,5 @@ const form=document.querySelector('#demo-form');form?.addEventListener('submit',
 })();
 </script>
 </body></html>
+
 
