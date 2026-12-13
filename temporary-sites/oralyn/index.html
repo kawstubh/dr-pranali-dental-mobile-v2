@@ -1674,6 +1674,30 @@ h3, h4, h3.serif, .ws-title, .plan-name, .info-card h3,
 }
 </style>
 
+
+<style id="oralyn-hero-brand-compact">
+/* Compact the hero brand card only; preserve its logo, tagline and founders link. */
+.hero-ref-brand-card { width:min(480px,100%); min-height:0; padding:10px 14px; gap:12px; border-radius:16px; box-shadow:0 7px 22px rgba(15,39,61,.09); }
+.hero-ref-brand { gap:2px; flex:0 1 auto; }
+.hero-ref-logo { width:185px; height:50px; max-height:50px; }
+.hero-ref-tagline { width:185px; font-size:10px; line-height:1.15; letter-spacing:-.01em; text-transform:none; }
+.hero-ref-founders { padding:11px 15px; gap:6px; font-size:12px; }
+.hero-ref-founders span { font-size:16px; }
+@media(max-width:1100px) {
+ .hero-ref-brand-card { width:min(460px,100%); padding:9px 12px; gap:10px; }
+ .hero-ref-logo { width:170px; height:46px; max-height:46px; }
+ .hero-ref-tagline { width:170px; font-size:9px; }
+ .hero-ref-founders { padding:10px 13px; font-size:11px; }
+}
+@media(max-width:700px) {
+ .hero-ref-brand-card { width:100%; min-height:0; padding:9px 10px; gap:8px; border-radius:14px; }
+ .hero-ref-logo { width:150px; height:42px; max-height:42px; }
+ .hero-ref-tagline { width:150px; font-size:8px; }
+ .hero-ref-founders { padding:9px 10px; gap:4px; font-size:10px; white-space:nowrap; }
+ .hero-ref-founders span { font-size:14px; }
+}
+</style>
+
 </head>
 <body>
 
