@@ -37,21 +37,21 @@ test("licensed display and body fonts are bundled locally with traceable source 
 });
 
 test("the exact approved Oralyn logo is used across Doctor, Assistant and public patient surfaces", () => {
-  for (const path of ["../public/oralyn-official-logo.png", "../public/oralyn-app-icon.png"]) {
+  for (const path of ["../public/oralyn-approved-master.png", "../public/oralyn-app-icon.png"]) {
     assert.ok(existsSync(new URL(path, import.meta.url)), path + " must exist");
     assert.ok(statSync(new URL(path, import.meta.url)).size > 1000);
   }
   assert.ok(patientHome.includes('href="/oralyn-app-icon.png"'));
-  assert.match(main, /src="\\/oralyn-brand-master\\.svg"/);
-  assert.match(assistant, /src="\/oralyn-official-logo\.png"/);
-  assert.match(patientHome, /src="\/oralyn-official-logo\.png"/);
-  assert.match(patientBooking, /src="\/oralyn-official-logo\.png"/);
+  assert.ok(main.includes('src="/oralyn-approved-master.png"'));
+  assert.ok(assistant.includes('src="/oralyn-approved-master.png"'));
+  assert.ok(patientHome.includes('src="/oralyn-approved-master.png"'));
+  assert.ok(patientBooking.includes('src="/oralyn-approved-master.png"'));
   assert.match(html, /href="\/oralyn-app-icon\.png"/);
   assert.doesNotMatch(main + assistant + patientHome + patientBooking, /oralyn-wordmark-transparent\.svg/);
   assert.doesNotMatch(main + html, /oralyn-logo-approved\.webp|oralyn-mark\.png|oralyn-logo-recovered\.jpg/);
   assert.doesNotMatch(css, /\.brand img,\s*\.authbrand img\s*\{\s*display:\s*none/i);
-  assert.match(brandDoc, /Smart Dental Care For Healthier Smiles/);
-  assert.match(brandDoc, /ppt\/media\/image1\.png/);
+  assert.match(brandDoc, /Complete Dental Care Platform/);
+  assert.match(brandDoc, /oralyn-approved-master\.png/);
 });
 
 test("the root render is protected by the visible React error boundary", () => {

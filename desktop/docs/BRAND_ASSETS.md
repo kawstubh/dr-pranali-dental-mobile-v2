@@ -2,7 +2,7 @@
 
 ## Current full brand master
 
-The current full Oralyn brand master is `public/oralyn-brand-master.svg`. Use this SVG wherever the complete logo and tagline are required. It contains the teal dental mark and orbit, navy Oralyn® wordmark, and “Complete Dental Care Platform” tagline aligned to the wordmark.
+The current full Oralyn brand master is `public/oralyn-approved-master.png`. Use this PNG wherever the complete logo and tagline are required. It contains the teal dental mark and orbit, navy Oralyn® wordmark, and “Complete Dental Care Platform” tagline aligned to the wordmark.
 
 ## Compact app and favicon marks
 

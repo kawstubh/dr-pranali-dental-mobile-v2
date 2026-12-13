@@ -431,7 +431,7 @@ export default function AssistantApp() {
   };
 
   if (booting) {
-    return <main className="assistant-shell"><div className="assistant-loading"><img src="/oralyn-official-logo.png" alt="Oralyn official logo" /><p>Verifying your Clinic Assistant session…</p></div></main>;
+    return <main className="assistant-shell"><div className="assistant-loading"><img src="/oralyn-approved-master.png" alt="Oralyn official logo" /><p>Verifying your Clinic Assistant session…</p></div></main>;
   }
 
   if (!token || !user) {
@@ -441,8 +441,8 @@ export default function AssistantApp() {
           <div className="oralyn-reference-atmosphere" />
           <header className="oralyn-auth-brand">
             <div className="oralyn-vector-brand" aria-label="Oralyn — Complete Dental Care Platform">
-              <img className="oralyn-approved-wordmark" src="/oralyn-official-logo.png" alt="Oralyn official tooth and wordmark" />
-              <span className="oralyn-platform-tagline">Complete Dental Care Platform</span>
+              <img className="oralyn-approved-wordmark" src="/oralyn-approved-master.png" alt="Oralyn official tooth and wordmark" />
+              
             </div>
           </header>
           <div className="oralyn-reference-clinic-art" aria-hidden="true">
@@ -473,7 +473,7 @@ export default function AssistantApp() {
         </section>
         <section className="oralyn-auth-panel oralyn-reference-panel" aria-label="Clinic Assistant sign in">
           <div className="oralyn-auth-card oralyn-reference-card">
-            <div className="oralyn-login-card-wordmark"><img src="/oralyn-official-logo.png" alt="Oralyn official tooth and wordmark" /><span className="oralyn-platform-tagline">Complete Dental Care Platform</span></div>
+            <div className="oralyn-login-card-wordmark"><img src="/oralyn-approved-master.png" alt="Oralyn official tooth and wordmark" /></div>
             <span className="oralyn-auth-label">CLINIC ASSISTANT PORTAL</span>
             <h2>Oralyn Assistant</h2>
             <p className="oralyn-auth-subtitle">Sign in with your clinic-issued email and password.</p>
