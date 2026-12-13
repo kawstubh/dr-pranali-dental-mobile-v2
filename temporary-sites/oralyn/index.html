@@ -1551,6 +1551,135 @@ h3, h4, h3.serif, .ws-title, .plan-name, .info-card h3,
  .navbar-inner > .brand .brand-tagline { font-size:8px; }
 }
 </style>
+
+<style id="oralyn-hero-reference-layout">
+/* Reference-led homepage hero and floating capability strip. Scoped to this section only. */
+.hero-ref {
+  position:relative;
+  min-height:720px;
+  height:min(780px,calc(100svh - 88px));
+  padding:28px 0 150px;
+  overflow:hidden;
+  isolation:isolate;
+  background:#EAF8FA;
+}
+.hero-ref-photo {
+  position:absolute;
+  inset:0;
+  z-index:-2;
+  background-image:url("https://images.unsplash.com/photo-1777331903190-341a3dd0441b?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=90&w=2400");
+  background-size:cover;
+  background-position:center 28%;
+}
+.hero-ref-overlay {
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background:linear-gradient(90deg,rgba(231,249,251,.99) 0%,rgba(231,249,251,.95) 32%,rgba(231,249,251,.62) 48%,rgba(231,249,251,.04) 72%,rgba(231,249,251,0) 100%);
+}
+.hero-ref-container { position:relative; z-index:1; }
+.hero-ref-brand-card {
+  width:min(630px,100%);
+  min-height:132px;
+  padding:18px 24px 16px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:22px;
+  background:#fff;
+  border:1px solid rgba(15,39,61,.08);
+  border-radius:22px;
+  box-shadow:0 12px 35px rgba(15,39,61,.10);
+}
+.hero-ref-brand { min-width:0; display:flex; flex-direction:column; align-items:flex-start; gap:4px; }
+.hero-ref-logo { display:block; width:285px; max-width:100%; height:76px; object-fit:contain; object-position:left center; }
+.hero-ref-tagline { display:block; width:100%; color:#263746; font-family:"Plus Jakarta Sans",Arial,sans-serif; font-size:15px; font-weight:600; line-height:1.25; letter-spacing:-.02em; }
+.hero-ref-founders {
+  flex:0 0 auto;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:17px 24px;
+  border:1px solid #D7E0E4;
+  border-radius:999px;
+  background:#fff;
+  color:#102A43;
+  text-decoration:none;
+  font-family:"Plus Jakarta Sans",Arial,sans-serif;
+  font-size:14px;
+  font-weight:700;
+  box-shadow:0 2px 5px rgba(15,39,61,.06);
+}
+.hero-ref-founders span { color:#0D9488; font-size:19px; line-height:1; }
+.hero-ref-copy { width:min(620px,52%); margin-top:58px; }
+.hero-ref-eyebrow { margin:0 0 24px; color:#368A91; font-family:"Plus Jakarta Sans",Arial,sans-serif; font-size:13px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; }
+.hero-ref-title { margin:0 0 20px; color:#0B253A; font-family:"Playfair Display",Georgia,serif; font-size:clamp(3rem,4.7vw,4.35rem); font-weight:700; line-height:1.05; letter-spacing:-.035em; }
+.hero-ref-subtitle { margin:0 0 28px; color:#34495A; font-family:"Plus Jakarta Sans",Arial,sans-serif; font-size:18px; font-weight:500; line-height:1.55; }
+.hero-ref-actions { display:flex; align-items:center; gap:16px; }
+.hero-ref-button { min-width:148px; min-height:62px; padding:0 28px; display:inline-flex; align-items:center; justify-content:center; border-radius:17px; text-decoration:none; font-family:"Plus Jakarta Sans",Arial,sans-serif; font-size:15px; font-weight:700; transition:transform .2s ease,box-shadow .2s ease; }
+.hero-ref-button:hover { transform:translateY(-2px); }
+.hero-ref-button-primary { color:#fff; background:#0DADA7; box-shadow:0 7px 18px rgba(13,148,136,.18); }
+.hero-ref-button-secondary { color:#152C3E; background:#fff; border:1.5px solid #0D9488; }
+.hero-ref-capabilities {
+  position:absolute;
+  z-index:3;
+  left:50%;
+  bottom:-1px;
+  transform:translateX(-50%);
+  display:grid;
+  grid-template-columns:repeat(6,minmax(0,1fr));
+  gap:22px;
+}
+.hero-ref-capability {
+  min-height:190px;
+  padding:24px 14px 20px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  text-align:center;
+  color:#172F42;
+  background:#fff;
+  border:1px solid rgba(15,39,61,.07);
+  border-radius:24px;
+  box-shadow:0 12px 28px rgba(19,49,67,.12);
+  font-family:"Plus Jakarta Sans",Arial,sans-serif;
+  font-size:15px;
+  font-weight:700;
+  line-height:1.35;
+}
+.hero-ref-capability svg { width:54px; height:54px; fill:none; stroke:#1689C8; stroke-width:3.2; stroke-linecap:round; stroke-linejoin:round; }
+@media(max-width:1100px) {
+  .hero-ref { min-height:680px; height:auto; padding-bottom:150px; }
+  .hero-ref-brand-card { width:min(590px,100%); }
+  .hero-ref-logo { width:245px; height:68px; }
+  .hero-ref-copy { width:min(560px,58%); margin-top:48px; }
+  .hero-ref-title { font-size:clamp(2.7rem,5.5vw,3.7rem); }
+  .hero-ref-capabilities { gap:12px; }
+  .hero-ref-capability { min-height:155px; font-size:13px; padding:18px 8px; }
+  .hero-ref-capability svg { width:46px; height:46px; }
+}
+@media(max-width:700px) {
+  .hero-ref { min-height:900px; height:auto; padding:18px 0 0; }
+  .hero-ref-photo { inset:300px 0 0; background-position:58% center; }
+  .hero-ref-overlay { background:linear-gradient(180deg,#E8F8FA 0%,rgba(232,248,250,.98) 31%,rgba(232,248,250,.55) 55%,rgba(232,248,250,.08) 100%); }
+  .hero-ref-brand-card { min-height:0; padding:14px 16px; gap:10px; border-radius:17px; }
+  .hero-ref-logo { width:190px; height:54px; }
+  .hero-ref-tagline { font-size:11px; }
+  .hero-ref-founders { padding:12px 13px; font-size:11px; gap:4px; }
+  .hero-ref-copy { width:100%; margin-top:32px; }
+  .hero-ref-eyebrow { font-size:10px; margin-bottom:14px; }
+  .hero-ref-title { max-width:480px; font-size:clamp(2.4rem,10vw,3.3rem); line-height:1.04; }
+  .hero-ref-subtitle { font-size:14px; line-height:1.55; margin-bottom:20px; }
+  .hero-ref-actions { gap:10px; }
+  .hero-ref-button { min-width:0; min-height:52px; padding:0 20px; border-radius:14px; font-size:13px; }
+  .hero-ref-capabilities { position:relative; left:auto; bottom:auto; transform:none; margin:245px auto 22px; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+  .hero-ref-capability { min-height:132px; padding:14px 8px; border-radius:17px; font-size:12px; gap:7px; }
+  .hero-ref-capability svg { width:42px; height:42px; }
+}
+</style>
+
 </head>
 <body>
 
@@ -1603,99 +1732,61 @@ h3, h4, h3.serif, .ws-title, .plan-name, .info-card h3,
     </div>
   </header>
 
-  <!-- ================= 2. HERO BANNER ================= -->
-  <section class="hero">
-    <div class="hero-bg-photo" aria-hidden="true"></div>
-    <svg class="hero-wave" viewBox="0 0 800 140" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0 140 C260 135, 510 85, 800 10 L800 140 Z" fill="#0D9488" fill-opacity="0.88"/>
-      <path d="M160 140 C390 135, 590 100, 800 45 L800 140 Z" fill="#0B253A" fill-opacity="0.35"/>
-    </svg>
+  <!-- HERO BANNER -->
+  <section class="hero hero-ref" aria-labelledby="oralyn-hero-title">
+    <div class="hero-ref-photo" aria-hidden="true"></div>
+    <div class="hero-ref-overlay" aria-hidden="true"></div>
 
-    <div class="container hero-inner">
-      <div>
-        <p class="hero-eyebrow">A Modern Dental Practice Platform</p>
-        <h1 class="hero-title">
-          The <span class="italic-teal">Connected</span> Dental Practice
-        </h1>
-        <p class="hero-subtitle">
-          Patients, doctors and clinic teams on one intelligent platform — for smoother care, smarter workflows and better outcomes.
-        </p>
-
-        <div class="hero-cta-row">
-          <a href="#workspaces" class="btn btn-teal">Choose Your Workspace <svg class="inline-icon inline-icon-arrow" viewBox="0 0 18 18" width="18" height="18" aria-hidden="true" focusable="false"><path d="M3 9h11M9 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-          <button type="button" class="btn btn-video" id="openVideoBtn">
-            <span class="play-badge">
-              <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-            </span>
-            Watch Oralyn in 2 Minutes
-          </button>
+    <div class="container hero-ref-container">
+      <div class="hero-ref-brand-card">
+        <div class="hero-ref-brand">
+          <img src="/assets/oralyn-official-logo.png" alt="Oralyn" class="hero-ref-logo">
+          <span class="hero-ref-tagline">Complete Dental Care Platform</span>
         </div>
+        <a href="/founders/" class="hero-ref-founders">Meet Our Founders <span aria-hidden="true">↗</span></a>
+      </div>
 
-        <div class="hero-trust-row">
-          <span class="hero-trust-item">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-            Connected Care
-          </span>
-          <span class="hero-trust-item">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-            Clinic-Ready Workflows
-          </span>
-          <span class="hero-trust-item">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-            Secure &amp; Compliant
-          </span>
+      <div class="hero-ref-copy">
+        <p class="hero-ref-eyebrow">The Connected Dental Practice</p>
+        <h1 class="hero-ref-title" id="oralyn-hero-title">Digital Dental Care<br>for Modern Clinics</h1>
+        <p class="hero-ref-subtitle">Appointments · Patient Records · Treatment Planning<br>Clinic Operations · Growth Analytics</p>
+        <div class="hero-ref-actions">
+          <a href="#workspaces" class="hero-ref-button hero-ref-button-primary">Get Started</a>
+          <a href="#demo-enquiry" class="hero-ref-button hero-ref-button-secondary">Book a Demo</a>
         </div>
+      </div>
+    </div>
+
+    <!-- Floating six-item capability bar -->
+    <div class="container hero-ref-capabilities" aria-label="Oralyn platform capabilities">
+      <div class="hero-ref-capability">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="10" width="32" height="32" rx="5"/><path d="M16 6v9M32 6v9M8 20h32M16 27h6M16 34h12"/></svg>
+        <span>Appointments<br>&amp; Scheduling</span>
+      </div>
+      <div class="hero-ref-capability">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M13 8c-5 0-8 4-8 10 0 7 4 12 5 20 .5 3 2 5 4 5 3 0 4-9 7-9s4 9 7 9c2 0 3.5-2 4-5 1-8 5-13 5-20 0-6-3-10-8-10-4 0-6 2-8 2s-4-2-8-2z"/></svg>
+        <span>Treatment<br>Planning</span>
+      </div>
+      <div class="hero-ref-capability">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M13 8c-5 0-8 4-8 10 0 7 4 12 5 20 .5 3 2 5 4 5 3 0 4-9 7-9s4 9 7 9c2 0 3.5-2 4-5 1-8 5-13 5-20 0-6-3-10-8-10-4 0-6 2-8 2s-4-2-8-2z"/><path d="m27 15 4 4 8-9"/></svg>
+        <span>Dental<br>Charting</span>
+      </div>
+      <div class="hero-ref-capability">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5v38M33 13c-2-3-5-4-9-4-6 0-10 3-10 8 0 12 20 5 20 17 0 5-4 9-11 9-5 0-9-2-11-6"/></svg>
+        <span>Billing &amp;<br>Invoices</span>
+      </div>
+      <div class="hero-ref-capability">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="18" cy="15" r="7"/><path d="M5 41v-4c0-7 5-12 13-12s13 5 13 12v4M34 10a7 7 0 0 1 0 13M36 27c5 1 8 5 8 11v3"/></svg>
+        <span>Patient<br>Records</span>
+      </div>
+      <div class="hero-ref-capability">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 42V28h8v14M20 42V18h8v24M33 42V7h8v35M5 42h39"/></svg>
+        <span>Reports &amp;<br>Analytics</span>
       </div>
     </div>
   </section>
 
-  <!-- ================= 3. FLOATING 6-ITEM CAPABILITY BAR ================= -->
-  <div class="container capability-bar-wrap">
-    <div class="capability-bar">
-      <div class="cap-item">
-        <svg class="cap-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M9 15l2 2 4-4"/>
-        </svg>
-        <span class="cap-label">Appointments<br>made simple</span>
-      </div>
-
-      <div class="cap-item">
-        <svg class="cap-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-        </svg>
-        <span class="cap-label">Complete<br>patient records</span>
-      </div>
-
-      <div class="cap-item">
-        <svg class="cap-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M8.5 3.5C6 3.5 4 5.6 4 8.4c0 3 1.2 5.6 2 9.2.5 2.2 1.3 3.9 2.7 3.9 1.2 0 1.7-1.7 2.3-3.8.4-1.3.9-2 1.5-2s1.1.7 1.5 2c.6 2.1 1.1 3.8 2.3 3.8 1.4 0 2.2-1.7 2.7-3.9.8-3.6 2-6.2 2-9.2 0-2.8-2-4.9-4.5-4.9-1.5 0-2.7.8-4 .8s-2.5-.8-4-.8z"/>
-        </svg>
-        <span class="cap-label">Treatment &amp;<br>care planning</span>
-      </div>
-
-      <div class="cap-item">
-        <svg class="cap-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>
-        </svg>
-        <span class="cap-label">Clinic insights<br>&amp; reporting</span>
-      </div>
-
-      <div class="cap-item">
-        <svg class="cap-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/>
-        </svg>
-        <span class="cap-label">Secure &amp;<br>private by design</span>
-      </div>
-
-      <div class="cap-item">
-        <svg class="cap-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="6" y="2" width="12" height="20" rx="2.5"/><line x1="12" y1="18" x2="12.01" y2="18"/>
-        </svg>
-        <span class="cap-label">On web<br>and mobile</span>
-      </div>
-    </div>
-  </div>
-
+  <!-- Continue with existing page sections -->
   <!-- ================= 4. CHOOSE YOUR WORKSPACE ================= -->
   <section class="workspaces-section" id="workspaces">
     <div class="container">
