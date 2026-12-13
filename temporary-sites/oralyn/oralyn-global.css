@@ -1485,3 +1485,22 @@ a {
 @media(max-width:640px){.nav-wrap{padding:0 16px}.site-header .nav-actions .demo{display:none}.subhero{padding:44px 0}.section{padding:60px 0}.sub-content-grid{grid-template-columns:1fr}.subhero-visual img{max-height:300px}}
 
 @media(max-width:640px){.navbar-inner{gap:8px}.nav-actions .btn-gradient{display:none}.nav-actions{gap:8px}.brand{gap:8px}.brand-mark{width:34px;height:34px}.brand-name{font-size:1.22rem}.brand-tagline{font-size:.61rem}.nav-actions .mobile-toggle{margin-left:0}}
+
+/* Mobile-first compact homepage: remove repeated explanations and compress long feature blocks. */
+@media (max-width: 640px) {
+  #why-oralyn,
+  #architecture,
+  #apps { display: none !important; }
+  #approach, #features, #pricing, #demo-enquiry { padding-top: 38px; padding-bottom: 38px; }
+  #approach .section-header, #features .section-header, #pricing .section-header { margin-bottom: 22px; }
+  #approach .section-title, #features .section-title, #pricing .section-title { font-size: clamp(1.55rem, 7vw, 2rem); line-height: 1.18; }
+  #approach .approach-grid, #features .features-grid { gap: 12px; }
+  #approach .approach-card, #features .feature-card { padding: 16px; border-radius: 14px; }
+  #approach .approach-card p, #features .feature-card p { font-size: .88rem; line-height: 1.5; }
+  #workspaces { padding-top: 42px; padding-bottom: 42px; }
+  #workspaces .section-header { margin-bottom: 22px; }
+  #workspaces .workspace-grid { gap: 14px; }
+  #pricing .pricing-grid { gap: 12px; }
+  #pricing .plan-card { padding: 18px; }
+  #demo-enquiry .form-panel { padding: 18px; }
+}
