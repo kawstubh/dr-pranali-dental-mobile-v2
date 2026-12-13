@@ -1430,6 +1430,49 @@ h3, h4, h3.serif, .ws-title, .plan-name, .info-card h3,
 .arch-arrow { display:flex; align-items:center; justify-content:center; }
 </style>
 
+
+<style id="oralyn-final-typography">
+
+
+/* Oralyn typography lock — serif display is reserved for h1/h2 only. */
+:root {
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans", Arial, sans-serif;
+}
+html, body, button, input, select, textarea {
+  font-family: var(--font-sans);
+}
+h1, h2 {
+  font-family: var(--font-display);
+}
+h3, h4, h5, h6,
+h3.serif,
+.ws-title, .plan-name, .feature-card h3, .info-card h3,
+.app-card h3, .contact-panel h3, .modal-card h3,
+.cap-card h3, .safety-card h3, .founder-card h3 {
+  font-family: var(--font-sans) !important;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+.feature-card h3 {
+  font-size: 1.08rem;
+  line-height: 1.35;
+}
+.currency-symbol {
+  font-family: "Noto Sans", var(--font-sans);
+  font-weight: 600;
+  font-variant-numeric: lining-nums;
+  line-height: 1;
+  vertical-align: 0.015em;
+}
+.inline-icon, .inline-icon-arrow, .inline-icon-bidirectional {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  vertical-align: -0.18em;
+}
+
+</style>
 </head>
 <body>
 
