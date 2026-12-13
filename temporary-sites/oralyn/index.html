@@ -1869,6 +1869,54 @@ h3, h4, h3.serif, .ws-title, .plan-name, .info-card h3,
  #architecture .arch-panel{transition:none}
 }
 </style>
+<style id="oralyn-architecture-focus-mode">
+#architecture.arch-focus-system{--arch-navy:#102C50;--arch-teal:#00BFC2;--arch-blue:#0A84E8;position:relative;margin:42px auto 0;padding:clamp(22px,3vw,38px);border:1px solid #d9e9ee;border-radius:28px;background:radial-gradient(ellipse at 50% 0%,rgba(0,191,194,.09),transparent 42%),linear-gradient(145deg,#fff 0%,#f4fbff 100%);box-shadow:0 24px 70px rgba(16,44,80,.09);overflow:visible}
+#architecture .arch-focus-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:26px}
+#architecture .arch-kicker{display:block;margin-bottom:9px;color:#008f9b;font-size:.68rem;font-weight:800;letter-spacing:.17em}
+#architecture .arch-focus-heading h3{margin:0;color:var(--arch-navy);font:700 clamp(1.55rem,2.8vw,2.35rem)/1.15 "Playfair Display",Georgia,serif;letter-spacing:-.035em}
+#architecture .arch-focus-heading h3 span{color:#009da7}
+#architecture .arch-focus-heading p{margin:10px 0 0;color:#627588;font-size:.92rem;line-height:1.6}
+#architecture .arch-focus-hint{display:inline-flex;align-items:center;gap:9px;white-space:nowrap;padding:10px 14px;border:1px solid #dcecef;border-radius:999px;background:#fff;color:#466274;font-size:.73rem;font-weight:700}
+#architecture .arch-live-dot,#architecture .arch-footer-pulse{width:8px;height:8px;flex:none;border-radius:50%;background:#00bfc2;box-shadow:0 0 0 4px rgba(0,191,194,.12)}
+#architecture .arch-focus-rail{display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(0,1.08fr) 24px minmax(0,1fr) 24px minmax(0,1fr);align-items:center;gap:0;isolation:isolate}
+#architecture .arch-focus-card{position:relative;z-index:1;display:flex;min-width:0;flex-direction:column;align-self:stretch;padding:12px;border:1px solid #e1edf1;border-radius:20px;background:rgba(255,255,255,.94);box-shadow:0 8px 24px rgba(16,44,80,.055);text-align:left;color:inherit;cursor:pointer;overflow:visible;transition:transform .42s cubic-bezier(.2,.8,.2,1),opacity .35s ease,filter .35s ease,border-color .35s ease,box-shadow .35s ease}
+#architecture .arch-card-topline{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:1px 1px 11px}
+#architecture .arch-index{display:grid;place-items:center;width:27px;height:27px;border-radius:9px;background:#eef8fa;color:#087f8c;font-size:.68rem;font-weight:800}
+#architecture .arch-card-type{color:#78909e;font-size:.56rem;font-weight:800;letter-spacing:.11em;text-align:right}
+#architecture .arch-photo-frame{position:relative;display:block;width:100%;aspect-ratio:4/3;overflow:hidden;border-radius:13px;background:#e9f4f7}
+#architecture .arch-photo-frame::after{content:"";position:absolute;inset:0;border:1px solid rgba(255,255,255,.6);border-radius:inherit;pointer-events:none}
+#architecture .arch-photo-frame img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1),filter .5s ease}
+#architecture .arch-card-copy{display:flex;flex:1;flex-direction:column;padding:14px 4px 5px}
+#architecture .arch-card-copy strong{color:#183d5d;font-size:1rem;font-weight:800;letter-spacing:-.025em;transition:color .3s ease}
+#architecture .arch-card-copy>span{display:block;margin-top:7px;color:#687d8d;font-size:.75rem;line-height:1.55;transition:color .3s ease}
+#architecture .arch-card-copy em{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:14px;padding-top:10px;border-top:1px solid #edf2f4;color:#008e9a;font-size:.65rem;font-style:normal;font-weight:800}
+#architecture .arch-core-visual{position:relative;display:flex;min-height:clamp(155px,18vw,218px);flex-direction:column;align-items:center;justify-content:center;gap:8px;overflow:hidden;border-radius:14px;background:radial-gradient(circle at 50% 38%,rgba(0,191,194,.26),transparent 43%),linear-gradient(145deg,#123d68,#102c50);color:white}
+#architecture .arch-core-visual img{position:relative;z-index:2;width:clamp(50px,5vw,68px);height:clamp(50px,5vw,68px);object-fit:contain;border-radius:17px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+#architecture .arch-core-visual b{position:relative;z-index:2;font-size:.85rem;letter-spacing:.22em}
+#architecture .arch-core-visual small{position:relative;z-index:2;color:#a8e9e9;font-size:.52rem;font-weight:800;letter-spacing:.13em}
+#architecture .arch-core-orbit{position:absolute;width:145px;height:145px;border:1px solid rgba(0,191,194,.36);border-radius:50%;animation:archOrbit 18s linear infinite}
+#architecture .arch-orbit-two{width:190px;height:190px;border-color:rgba(140,208,234,.2);animation-direction:reverse}
+@keyframes archOrbit{to{transform:rotate(360deg)}}
+#architecture .arch-flow-link{position:relative;display:block;height:2px;background:linear-gradient(90deg,rgba(0,191,194,.18),rgba(10,132,232,.62),rgba(0,191,194,.18))}
+#architecture .arch-flow-link i{position:absolute;top:50%;left:0;width:6px;height:6px;border-radius:50%;background:#00bfc2;box-shadow:0 0 12px rgba(0,191,194,.8);transform:translateY(-50%);animation:archFlow 2.8s ease-in-out infinite}
+#architecture .arch-flow-b i{animation-delay:.5s}#architecture .arch-flow-c i{animation-delay:1s}
+@keyframes archFlow{0%{left:0;opacity:.25}50%{opacity:1}100%{left:calc(100% - 6px);opacity:.25}}
+#architecture .arch-focus-rail:has(.arch-focus-card:hover) .arch-focus-card:not(:hover),#architecture .arch-focus-rail:has(.arch-focus-card:focus-visible) .arch-focus-card:not(:focus-visible),#architecture .arch-focus-rail:has(.arch-focus-card.is-active) .arch-focus-card:not(.is-active){opacity:.58;filter:saturate(.68);transform:scale(.965)}
+#architecture .arch-focus-card:hover,#architecture .arch-focus-card:focus-visible,#architecture .arch-focus-card.is-active{z-index:5;transform:translateY(-10px) scale(1.045);border-color:rgba(0,191,194,.8);box-shadow:0 22px 48px rgba(10,132,232,.16),0 0 0 3px rgba(0,191,194,.12),0 0 30px rgba(0,191,194,.12);outline:none}
+#architecture .arch-focus-card:hover .arch-photo-frame img,#architecture .arch-focus-card:focus-visible .arch-photo-frame img,#architecture .arch-focus-card.is-active .arch-photo-frame img{transform:scale(1.12);filter:saturate(1.16) contrast(1.025)}
+#architecture .arch-focus-card:hover .arch-card-copy strong,#architecture .arch-focus-card:focus-visible .arch-card-copy strong,#architecture .arch-focus-card.is-active .arch-card-copy strong{color:#008e9a}
+#architecture .arch-focus-card:hover .arch-card-copy>span,#architecture .arch-focus-card:focus-visible .arch-card-copy>span,#architecture .arch-focus-card.is-active .arch-card-copy>span{color:#38596d}
+#architecture .arch-focus-card:hover .arch-index,#architecture .arch-focus-card:focus-visible .arch-index,#architecture .arch-focus-card.is-active .arch-index{background:#dff8f7;color:#007f89}
+#architecture .arch-focus-footer{display:flex;align-items:center;gap:11px;margin-top:24px;padding:14px 16px;border:1px solid #deedf0;border-radius:14px;background:rgba(255,255,255,.78);color:#607687;font-size:.75rem}
+#architecture .arch-focus-footer strong{color:#1a4c68;font-size:.76rem}
+#architecture .arch-focus-footer>span:last-child{margin-left:auto;text-align:right}
+@media(max-width:900px){#architecture .arch-focus-rail{grid-template-columns:minmax(0,1fr) 18px minmax(0,1fr);row-gap:16px}#architecture .arch-focus-doctor{grid-column:1}#architecture .arch-flow-c{display:none}#architecture .arch-focus-assistant{grid-column:3}#architecture .arch-flow-b{grid-column:2;grid-row:2}#architecture .arch-focus-core{grid-column:3;grid-row:1}#architecture .arch-flow-a{display:none}#architecture .arch-focus-patient{grid-column:1;grid-row:1}}
+@media(max-width:600px){#architecture.arch-focus-system{padding:18px 13px;border-radius:20px}#architecture .arch-focus-heading{align-items:flex-start;flex-direction:column;gap:12px;margin-bottom:18px}#architecture .arch-focus-hint{font-size:.68rem}#architecture .arch-focus-rail{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}#architecture .arch-focus-patient{grid-column:1;grid-row:1}#architecture .arch-focus-core{grid-column:2;grid-row:1}#architecture .arch-focus-doctor{grid-column:1;grid-row:2}#architecture .arch-focus-assistant{grid-column:2;grid-row:2}#architecture .arch-flow-link{display:none}#architecture .arch-focus-card{padding:8px;border-radius:15px}#architecture .arch-card-type{font-size:.47rem}#architecture .arch-card-copy{padding:10px 2px 4px}#architecture .arch-card-copy strong{font-size:.88rem}#architecture .arch-card-copy>span{font-size:.68rem}#architecture .arch-card-copy em{font-size:.58rem}#architecture .arch-core-visual{min-height:clamp(112px,36vw,170px)}#architecture .arch-focus-card:hover,#architecture .arch-focus-card:focus-visible,#architecture .arch-focus-card.is-active{transform:translateY(-5px) scale(1.025)}#architecture .arch-focus-footer{flex-wrap:wrap;gap:8px;font-size:.68rem}#architecture .arch-focus-footer>span:last-child{width:100%;margin-left:19px;text-align:left}}
+#architecture .arch-focus-rail:has(.arch-focus-card:hover) .arch-flow-link,#architecture .arch-focus-rail:has(.arch-focus-card:focus-visible) .arch-flow-link,#architecture .arch-focus-rail:has(.arch-focus-card.is-active) .arch-flow-link{background:linear-gradient(90deg,#00bfc2,#0a84e8,#00bfc2);box-shadow:0 0 12px rgba(0,191,194,.42)}
+#architecture .arch-focus-rail:has(.arch-focus-patient:hover) .arch-flow-a,#architecture .arch-focus-rail:has(.arch-focus-patient.is-active) .arch-flow-a{opacity:1}
+#architecture .arch-focus-rail:has(.arch-focus-core:hover) .arch-flow-link,#architecture .arch-focus-rail:has(.arch-focus-core.is-active) .arch-flow-link{filter:brightness(1.35)}
+@media(prefers-reduced-motion:reduce){#architecture .arch-focus-card,#architecture .arch-photo-frame img,#architecture .arch-flow-link i,#architecture .arch-core-orbit{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
 
@@ -2202,16 +2250,46 @@ h3, h4, h3.serif, .ws-title, .plan-name, .info-card h3,
         </div>
       </div>
 
-      <!-- Connected Platform Architecture -->
-      <div class="arch-box" id="architecture" aria-label="Oralyn connected platform architecture">
-        <div class="arch-image-stage">
-          <img class="arch-architecture-image" src="/assets/oralyn-connected-care-architecture.png" alt="Oralyn connected care architecture showing the Patient portal, synchronized clinical core, and Doctor and Assistant workspaces." loading="lazy" decoding="async">
-          <button class="arch-hotspot arch-hotspot-patient" type="button" aria-label="Highlight Oralyn Patient portal" aria-pressed="false" data-arch-focus="patient"></button>
-          <button class="arch-hotspot arch-hotspot-core" type="button" aria-label="Highlight Oralyn shared clinical workflows" aria-pressed="false" data-arch-focus="core"></button>
-          <button class="arch-hotspot arch-hotspot-team" type="button" aria-label="Highlight Oralyn Doctor and Assistant workspaces" aria-pressed="false" data-arch-focus="team"></button>
-          <span class="arch-flow-glow arch-flow-left" aria-hidden="true"></span>
-          <span class="arch-flow-glow arch-flow-right" aria-hidden="true"></span>
+      <!-- Oralyn interactive connected-care architecture -->
+      <div class="arch-box arch-focus-system" id="architecture" aria-label="Explore the Oralyn connected-care platform">
+        <div class="arch-focus-heading">
+          <div>
+            <span class="arch-kicker">ONE CONNECTED CLINICAL WORKSPACE</span>
+            <h3>Every role. <span>One connected practice.</span></h3>
+            <p>Select a workspace to bring it into focus and follow how information moves through Oralyn.</p>
+          </div>
+          <span class="arch-focus-hint"><span class="arch-live-dot"></span> Interactive system view</span>
         </div>
+        <div class="arch-focus-rail" aria-label="Connected Oralyn workspaces">
+          <button class="arch-focus-card arch-focus-patient" type="button" data-focus="patient" aria-pressed="false">
+            <span class="arch-card-topline"><span class="arch-index">01</span><span class="arch-card-type">PATIENT EXPERIENCE</span></span>
+            <span class="arch-photo-frame"><img src="/assets/oralyn-role-patient.jpg" alt="Patient receiving dental care" loading="lazy" decoding="async"></span>
+            <span class="arch-card-copy"><strong>Patient Portal</strong><span>Appointments, records and care journeys — simple, clear and welcoming.</span><em>Patient-first experience <span>↗</span></em></span>
+          </button>
+          <span class="arch-flow-link arch-flow-a" aria-hidden="true"><i></i></span>
+          <button class="arch-focus-card arch-focus-core" type="button" data-focus="core" aria-pressed="false">
+            <span class="arch-card-topline"><span class="arch-index">02</span><span class="arch-card-type">SHARED INTELLIGENCE</span></span>
+            <span class="arch-core-visual">
+              <span class="arch-core-orbit arch-orbit-one"></span><span class="arch-core-orbit arch-orbit-two"></span>
+              <img src="/assets/oralyn-app-icon.png" alt="Oralyn mark" loading="lazy">
+              <b>ORALYN</b><small>CONNECTED CLINICAL CORE</small>
+            </span>
+            <span class="arch-card-copy"><strong>One Clinical Core</strong><span>Shared records, workflows, scheduling and operational coordination.</span><em>Connected data layer <span>↗</span></em></span>
+          </button>
+          <span class="arch-flow-link arch-flow-b" aria-hidden="true"><i></i></span>
+          <button class="arch-focus-card arch-focus-doctor" type="button" data-focus="doctor" aria-pressed="false">
+            <span class="arch-card-topline"><span class="arch-index">03</span><span class="arch-card-type">CLINICAL WORKSPACE</span></span>
+            <span class="arch-photo-frame"><img src="/assets/oralyn-role-doctor.jpg" alt="Dentist reviewing a dental X-ray with a patient" loading="lazy" decoding="async"></span>
+            <span class="arch-card-copy"><strong>Doctor Portal</strong><span>Clinical records, imaging, treatment planning and doctor-only AI tools.</span><em>Clinical control <span>↗</span></em></span>
+          </button>
+          <span class="arch-flow-link arch-flow-c" aria-hidden="true"><i></i></span>
+          <button class="arch-focus-card arch-focus-assistant" type="button" data-focus="assistant" aria-pressed="false">
+            <span class="arch-card-topline"><span class="arch-index">04</span><span class="arch-card-type">PRACTICE OPERATIONS</span></span>
+            <span class="arch-photo-frame"><img src="/assets/oralyn-role-assistant.jpg" alt="Dental assistant supporting a patient during treatment" loading="lazy" decoding="async"></span>
+            <span class="arch-card-copy"><strong>Assistant Portal</strong><span>Front desk, patient coordination, appointments and daily operations.</span><em>Practice coordination <span>↗</span></em></span>
+          </button>
+        </div>
+        <div class="arch-focus-footer"><span class="arch-footer-pulse"></span><strong id="arch-focus-status" aria-live="polite">All workspaces connected</strong><span>Patient care stays connected from first contact to follow-up.</span></div>
       </div>
     </div>
   </section>
@@ -2538,184 +2616,35 @@ h3, h4, h3.serif, .ws-title, .plan-name, .info-card h3,
   });
 })();
 </script>
+<script id="oralyn-architecture-focus-interaction">
+(() => {
+  const system = document.getElementById('architecture');
+  if (!system) return;
+  const cards = [...system.querySelectorAll('.arch-focus-card')];
+  const status = document.getElementById('arch-focus-status');
+  const labels = {
+    patient: 'Patient Portal in focus — patient journey connected to the practice core.',
+    core: 'Oralyn Clinical Core in focus — shared workflows connect every workspace.',
+    doctor: 'Doctor Portal in focus — clinical records and practitioner tools.',
+    assistant: 'Assistant Portal in focus — front-desk coordination and daily operations.'
+  };
+  cards.forEach((card) => {
+    card.addEventListener('click', () => {
+      const wasActive = card.classList.contains('is-active');
+      cards.forEach((item) => {
+        item.classList.remove('is-active');
+        item.setAttribute('aria-pressed', 'false');
+      });
+      if (wasActive) {
+        if (status) status.textContent = 'All workspaces connected';
+        return;
+      }
+      card.classList.add('is-active');
+      card.setAttribute('aria-pressed', 'true');
+      if (status) status.textContent = labels[card.dataset.focus] || 'Workspace selected';
+    });
+  });
+})();
+</script>
 </body>
 </html>
-<style id="oralyn-architecture-section-refinement">
-/* Connected Platform Architecture: clearer patient-to-clinic workflow map. */
-#architecture {
-  position:relative;
-  overflow:hidden;
-  padding:clamp(24px,3.2vw,38px);
-  border:1px solid #D9EAEE;
-  border-radius:24px;
-  background:linear-gradient(145deg,#FFFFFF 0%,#F3FAFC 100%);
-  box-shadow:0 18px 48px rgba(12,59,130,.075);
-}
-#architecture > div:first-child { gap:12px 24px !important; }
-#architecture > div:first-child strong {
-  font-family:"Playfair Display",Georgia,serif !important;
-  font-size:clamp(1.35rem,2.2vw,1.8rem) !important;
-  letter-spacing:-.025em;
-}
-#architecture > div:first-child span {
-  max-width:360px;
-  color:#526779 !important;
-  font-size:.88rem !important;
-  line-height:1.55;
-}
-#architecture .arch-flow {
-  grid-template-columns:minmax(0,1fr) 42px minmax(0,1.18fr) 42px minmax(0,1fr);
-  gap:clamp(8px,1.4vw,18px);
-  margin-top:26px;
-}
-#architecture .arch-node {
-  position:relative;
-  min-height:156px;
-  padding:24px 18px;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  gap:10px;
-  border:1px solid #D8E8EC;
-  border-radius:19px;
-  background:#FFFFFF;
-  box-shadow:0 8px 22px rgba(15,55,80,.055);
-  text-align:center;
-  transition:transform .2s ease,box-shadow .2s ease;
-}
-#architecture .arch-node:hover { transform:translateY(-3px); box-shadow:0 14px 28px rgba(15,55,80,.10); }
-#architecture .arch-node::before {
-  content:"";
-  width:42px;
-  height:4px;
-  border-radius:10px;
-  background:linear-gradient(90deg,#00C6C8,#0A84E8);
-}
-#architecture .arch-node strong {
-  font-family:"Plus Jakarta Sans",Arial,sans-serif;
-  font-size:1rem;
-  line-height:1.3;
-  letter-spacing:-.02em;
-}
-#architecture .arch-node span { max-width:240px; color:#5B6F80; font-size:.82rem; line-height:1.55; }
-#architecture .arch-hub {
-  border:1px solid #0C3B82;
-  background:linear-gradient(145deg,#0C3B82 0%,#092D5F 100%);
-  box-shadow:0 14px 30px rgba(12,59,130,.19);
-}
-#architecture .arch-hub::before { background:linear-gradient(90deg,#00C6C8,#75DCE5); }
-#architecture .arch-hub strong { color:#FFFFFF; font-size:1.08rem; }
-#architecture .arch-hub span { color:#DCEBFA; }
-#architecture .arch-arrow { color:#0A84E8; font-size:1.35rem; }
-#architecture .arch-arrow svg { width:24px; height:24px; }
-@media(max-width:1120px) {
-  #architecture .arch-flow { grid-template-columns:1fr; gap:10px; }
-  #architecture .arch-node { min-height:125px; }
-  #architecture .arch-arrow { min-height:24px; transform:rotate(90deg); }
-}
-@media(max-width:640px) {
-  #architecture { padding:22px 16px; border-radius:18px; }
-  #architecture > div:first-child { align-items:flex-start !important; }
-  #architecture > div:first-child span { max-width:none; }
-  #architecture .arch-flow { margin-top:18px; }
-  #architecture .arch-node { min-height:112px; padding:19px 15px; }
-}
-</style>
-
-<style id="oralyn-connected-architecture-live">
-#architecture{margin-top:clamp(26px,4vw,52px);padding:clamp(18px,2.4vw,32px);border:1px solid #d9edf2;border-radius:26px;background:linear-gradient(145deg,#fff 0%,#eff9fc 100%);box-shadow:0 20px 54px rgba(12,59,130,.10);overflow:hidden}
-#architecture .arch-heading{text-align:center;margin:0 auto 26px}
-#architecture .arch-brand-lockup{display:flex;justify-content:center;align-items:center;margin-bottom:10px}
-#architecture .arch-brand-lockup img{width:clamp(116px,15vw,170px);height:auto;max-height:64px;object-fit:contain}
-#architecture .arch-heading h3{margin:0;color:#0c2c50;font-family:"Playfair Display",Georgia,serif;font-size:clamp(1.55rem,3vw,2.45rem);line-height:1.12;letter-spacing:-.035em}
-#architecture .arch-heading h3 span{color:#00aeb5}
-#architecture .arch-heading p{margin:9px 0 0;color:#405a73;font-size:clamp(.84rem,1.3vw,1rem);font-weight:600}
-#architecture .arch-ecosystem{display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(1.12fr,1.16fr) 34px minmax(0,1fr);gap:10px;align-items:stretch}
-#architecture .arch-panel{min-width:0;overflow:hidden;border:1px solid #d9edf2;border-radius:22px;background:rgba(255,255,255,.94);box-shadow:0 12px 30px rgba(12,59,130,.09)}
-#architecture .arch-photo-wrap{height:clamp(155px,17vw,220px);position:relative;overflow:hidden;background:#eaf6fa}
-#architecture .arch-photo-wrap>img{width:100%;height:100%;object-fit:cover;display:block}
-#architecture .arch-phone-chip{position:absolute;right:12px;bottom:12px;display:grid;grid-template-columns:30px auto;column-gap:8px;align-items:center;padding:9px 12px;border:1px solid rgba(255,255,255,.9);border-radius:12px;background:rgba(255,255,255,.94);box-shadow:0 5px 18px rgba(8,42,72,.14);color:#0c2c50}
-#architecture .arch-phone-chip strong{font-size:.76rem;line-height:1.2}
-#architecture .arch-phone-chip small{grid-column:2;color:#63798b;font-size:.65rem}
-#architecture .arch-mini-mark{grid-row:span 2;display:grid;place-items:center;width:29px;height:29px;border-radius:9px;background:#e2f8f8;color:#009fa8;font-weight:900}
-#architecture .arch-panel-copy{padding:18px 18px 20px}
-#architecture .arch-panel-copy h4{display:flex;align-items:center;gap:8px;margin:0 0 10px;color:#0c2c50;font-family:"Plus Jakarta Sans",Arial,sans-serif;font-size:clamp(.94rem,1.35vw,1.15rem);line-height:1.3;letter-spacing:-.025em}
-#architecture .arch-panel-copy h4 em{color:#00aeb5;font-style:normal}
-#architecture .arch-panel-copy p{margin:0;color:#344f68;font-size:.88rem;line-height:1.55}
-#architecture .arch-role-symbol{color:#00aeb5;font-size:1.3rem}
-#architecture .arch-link{display:grid;place-items:center;color:#00b8c1}
-#architecture .arch-link span{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#00c6c8,#0a84e8);color:white;font-size:1.35rem;box-shadow:0 5px 15px rgba(0,174,181,.24)}
-#architecture .arch-core-panel{border-color:#0c3b82;background:#fff;box-shadow:0 16px 34px rgba(12,59,130,.16)}
-#architecture .arch-core-visual{position:relative;min-height:clamp(210px,21vw,270px);padding:18px 16px 16px;overflow:hidden;background:radial-gradient(ellipse at 50% 44%,#147e9c 0%,#07506f 46%,#0b315f 100%);color:#fff}
-#architecture .arch-core-visual:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,rgba(0,226,231,.20),transparent 46%);pointer-events:none}
-#architecture .arch-core-orbit{position:absolute;width:154px;height:154px;left:50%;top:48%;transform:translate(-50%,-50%);border:1px solid rgba(89,235,244,.7);border-radius:50%;box-shadow:0 0 0 13px rgba(0,198,200,.08),0 0 0 27px rgba(0,198,200,.06),0 0 32px rgba(0,220,232,.25)}
-#architecture .arch-core-tooth{position:absolute;left:50%;top:16px;transform:translateX(-50%);z-index:1;color:#b9ffff;font-size:2.1rem;text-shadow:0 0 18px #00dbe6}
-#architecture .arch-core-caption{position:absolute;left:50%;top:68px;transform:translateX(-50%);z-index:1;text-align:center;color:#d8ffff;font-size:.56rem;font-weight:800;letter-spacing:.13em;line-height:1.35;white-space:nowrap}
-#architecture .arch-module-grid{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:100px}
-#architecture .arch-module{display:flex;align-items:center;gap:9px;min-height:58px;padding:9px 10px;border:1px solid rgba(90,232,242,.45);border-radius:12px;background:rgba(6,38,75,.58);backdrop-filter:blur(5px)}
-#architecture .arch-module>b{display:grid;place-items:center;flex:0 0 30px;height:30px;border-radius:9px;background:rgba(0,198,200,.17);color:#8ffaff;font-size:1.2rem}
-#architecture .arch-module>span{color:#fff;font-size:.7rem;font-weight:700;line-height:1.25}
-#architecture .arch-module small{color:#a8f8fa;font-size:.62rem}
-#architecture .arch-module-doctor{border-color:#f0d58a}
-#architecture .arch-module-doctor>b{background:rgba(240,213,138,.15);color:#ffe7a8}
-#architecture .arch-core-copy{text-align:center}
-#architecture .arch-core-copy h4{justify-content:center}
-#architecture .arch-core-copy p{max-width:430px;margin:0 auto}
-#architecture .arch-sync-pill{display:inline-flex;align-items:center;justify-content:center;margin-top:13px;padding:8px 15px;border-radius:99px;background:#def6fb;color:#0b4773;font-size:.76rem;font-weight:800}
-#architecture .arch-team-photos{display:grid;grid-template-columns:1fr 1fr;height:clamp(155px,17vw,220px);overflow:hidden;background:#eaf6fa}
-#architecture .arch-team-photos img{width:100%;height:100%;object-fit:cover;min-width:0}
-#architecture .arch-team-photos img+img{border-left:2px solid white}
-#architecture .arch-role-line{display:grid;grid-template-columns:78px 1fr;gap:10px;padding:10px 0;border-top:1px solid #e4eef2;color:#3b5369;font-size:.76rem;line-height:1.4}
-#architecture .arch-role-line b{color:#0c3b82;font-size:.8rem}
-#architecture .arch-benefits{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin-top:22px;padding:14px 8px;border:1px solid #d9edf2;border-radius:18px;background:rgba(255,255,255,.82)}
-#architecture .arch-benefits>div{display:flex;align-items:center;justify-content:center;gap:9px;padding:4px 9px;border-right:1px solid #d7eaf0}
-#architecture .arch-benefits>div:last-child{border-right:0}
-#architecture .arch-benefits>div>b{color:#00aeb5;font-size:1.55rem}
-#architecture .arch-benefits span{display:flex;flex-direction:column;gap:2px}
-#architecture .arch-benefits strong{color:#123653;font-size:.7rem;line-height:1.2}
-#architecture .arch-benefits small{color:#60798b;font-size:.66rem}
-@media(max-width:1050px){#architecture .arch-ecosystem{grid-template-columns:1fr 28px 1.12fr;gap:8px}#architecture .arch-team-panel{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}#architecture .arch-team-photos{height:100%;min-height:155px}#architecture .arch-ecosystem>.arch-link:last-of-type{display:none}#architecture .arch-benefits{grid-template-columns:repeat(3,1fr);row-gap:8px}#architecture .arch-benefits>div:nth-child(3){border-right:0}}
-@media(max-width:680px){#architecture{padding:17px 12px;border-radius:19px}#architecture .arch-heading{margin-bottom:18px}#architecture .arch-brand-lockup img{width:120px}#architecture .arch-ecosystem{grid-template-columns:1fr;gap:9px}#architecture .arch-link{height:25px}#architecture .arch-link span{transform:rotate(90deg);width:29px;height:29px}#architecture .arch-panel{border-radius:17px}#architecture .arch-photo-wrap{height:190px}#architecture .arch-core-visual{min-height:240px}#architecture .arch-module-grid{margin-top:108px}#architecture .arch-team-panel{display:block;grid-column:auto}#architecture .arch-team-photos{height:170px}#architecture .arch-panel-copy{padding:15px}#architecture .arch-benefits{grid-template-columns:1fr 1fr;padding:10px 4px}#architecture .arch-benefits>div{justify-content:flex-start;border-right:0;padding:7px 10px}#architecture .arch-benefits>div:last-child{grid-column:1/-1}#architecture .arch-role-line{grid-template-columns:72px 1fr}}
-/* Existing three photos only: hover lift, gentle zoom and Oralyn teal focus. */
-#architecture .arch-photo-wrap,
-#architecture .arch-team-photos{position:relative;isolation:isolate}
-#architecture .arch-photo-wrap>img,
-#architecture .arch-team-photos>img{
- transform:scale(1);
- transition:transform .38s cubic-bezier(.2,.75,.25,1),filter .38s ease;
- will-change:transform
-}
-#architecture .arch-photo-wrap:hover>img,
-#architecture .arch-photo-wrap:focus-within>img,
-#architecture .arch-team-photos img:hover,
-#architecture .arch-team-photos img:focus{
- transform:scale(1.055);filter:saturate(1.12) brightness(1.035)
-}
-#architecture .arch-photo-wrap::after,
-#architecture .arch-team-photos::after{
- content:"";position:absolute;inset:0;pointer-events:none;
- border:2px solid transparent;
- transition:border-color .28s ease,box-shadow .28s ease
-}
-#architecture .arch-photo-wrap:hover::after,
-#architecture .arch-photo-wrap:focus-within::after,
-#architecture .arch-team-photos:has(img:hover)::after,
-#architecture .arch-team-photos:has(img:focus)::after{
- border-color:rgba(0,198,200,.82);
- box-shadow:inset 0 0 0 1px rgba(255,255,255,.45),0 0 22px rgba(0,198,200,.22)
-}
-#architecture .arch-panel:has(.arch-photo-wrap:hover),
-#architecture .arch-panel:has(.arch-team-photos img:hover){
- box-shadow:0 18px 38px rgba(10,132,232,.16),0 0 0 1px rgba(0,198,200,.28);
- transition:box-shadow .3s ease
-}
-@media(hover:none){
- #architecture .arch-photo-wrap:active>img,
- #architecture .arch-team-photos img:active{transform:scale(1.035)}
-}
-@media(prefers-reduced-motion:reduce){
- #architecture .arch-photo-wrap>img,
- #architecture .arch-team-photos>img{transition:none}
-}
-</style>
