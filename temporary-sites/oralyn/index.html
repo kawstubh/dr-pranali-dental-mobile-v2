@@ -264,6 +264,45 @@ header{background:#07182b!important;border-bottom:1px solid #ffffff1c!important}
 @media(max-width:760px){.nav{min-height:74px!important}.logo-brand{min-width:158px!important;padding:5px 9px!important}.logo-brand img{width:140px!important;height:38px!important}.logo-brand span{font-size:8px!important}.hero-scene{min-height:auto!important}.hero-mockup-inner{grid-template-columns:1fr!important;gap:0!important;padding:30px 0 80px!important}.hero-copy{max-width:620px!important;padding:12px 0 22px!important}.hero-copy h1{font-size:clamp(39px,8vw,52px)!important}.hero-copy h1 span{white-space:normal!important}.hero-copy .lead{font-size:13px!important}.hero-scene-photo{left:0!important;top:43%!important;bottom:12%!important;background-position:center 38%!important}.hero-scene-wash{background:linear-gradient(180deg,#fbfaf6 0%,#fbfaf6 40%,#fbfaf6d9 55%,#fbfaf61a 100%)!important}.hero-mockup-devices{min-height:370px!important;width:100%!important;max-width:650px!important;margin:0 auto!important}.hero-device-doctor{width:65%!important;height:245px!important}.hero-device-patient{left:45%!important;width:27%!important;height:270px!important}.hero-device-assistant{width:38%!important;height:190px!important}.hero-benefits{grid-template-columns:1fr!important;margin-top:-55px!important;padding-bottom:50px!important}.hero-benefits>div{justify-content:flex-start!important;border-right:0!important;border-bottom:1px solid #d8c39a!important}.hero-benefits>div:last-child{border:0!important}}
 @media(prefers-reduced-motion:reduce){.hero-scene-photo,.hero-scene-wash,.hero-device{transition:none!important}}
 
+
+/* Precision hero layout: clear copy, real Oralyn marks, balanced portal devices */
+.hero-scene{min-height:650px!important;background:#fbfaf6!important}
+.hero-scene-photo{left:42%!important;right:0!important;inset-block:0!important;background-image:url("https://www.clinicdentaland.com/assets/dentaland-hero-clinic.jpg")!important;background-size:cover!important;background-position:center 40%!important;transform:none!important;filter:none!important;transition:none!important}
+.hero-scene-wash{background:linear-gradient(90deg,#fbfaf6 0%,#fbfaf6 36%,#fbfaf6ed 46%,#fbfaf69c 58%,#fbfaf61c 76%,transparent 100%)!important;transition:none!important}
+.hero-mockup-inner{min-height:590px!important;grid-template-columns:minmax(0, .92fr) minmax(0,1.08fr)!important;gap:24px!important;padding-top:40px!important;padding-bottom:88px!important}
+.hero-copy{position:relative;z-index:5;max-width:100%!important;width:100%!important;padding:25px 0!important}
+.hero-copy h1{width:100%!important;max-width:100%!important;font-size:clamp(36px,3.5vw,49px)!important;line-height:1.12!important;letter-spacing:-.04em!important;margin:17px 0 19px!important;overflow-wrap:normal!important}
+.hero-copy h1 span{display:block!important;white-space:normal!important}
+.hero-copy .lead{max-width:440px!important;font-size:13px!important;line-height:1.72!important;margin:0 0 22px!important}
+.hero-mockup-devices{position:relative!important;z-index:3!important;min-height:420px!important;width:100%!important;max-width:100%!important;align-self:center!important;overflow:visible!important}
+.hero-device{box-shadow:0 18px 45px #07182b35!important}
+.hero-device-doctor{left:0!important;bottom:12px!important;width:61%!important;height:280px!important;transform:none!important}
+.hero-device-patient{left:43%!important;bottom:0!important;width:23%!important;height:300px!important;transform:none!important}
+.hero-device-assistant{right:0!important;bottom:15px!important;width:35%!important;height:220px!important;transform:none!important}
+.portal-brand-logo{display:block!important;width:72px!important;height:25px!important;object-fit:contain!important;object-position:left center!important;flex:0 0 auto!important}
+.mock-device-head{gap:12px!important;padding:0 11px!important}
+.mock-device-head span{font-size:8px!important}
+.mock-phone-head{align-items:flex-start!important;gap:2px!important;margin:13px 0 12px!important}
+.phone-brand-logo{width:78px!important;height:27px!important}
+.mock-phone-head small{font-size:6px!important}
+.mock-device-body{padding:13px!important}
+.mock-stats{gap:7px!important;margin:10px 0!important}
+.mock-stats span{padding:8px!important}
+.mock-stats strong{font-size:20px!important}
+.mock-agenda{padding:9px!important}
+.mock-agenda i{margin-top:8px!important}
+.mock-assistant-grid{gap:6px!important;padding:10px!important}
+.mock-assistant-grid span{min-height:55px!important}
+.hero-device-patient>strong{font-size:19px!important}
+.mock-phone-grid{gap:5px!important;margin-top:12px!important}
+.mock-phone-grid span{min-height:48px!important}
+.hero-scene[data-slide] .hero-scene-photo{transform:none!important;filter:none!important}
+.hero-scene[data-slide] .hero-scene-wash{background:linear-gradient(90deg,#fbfaf6 0%,#fbfaf6 36%,#fbfaf6ed 46%,#fbfaf69c 58%,#fbfaf61c 76%,transparent 100%)!important}
+.hero-scene[data-slide] .hero-device{transform:none!important;opacity:1!important}
+@media(min-width:1200px){.hero-mockup-inner{grid-template-columns:minmax(0, .95fr) minmax(0,1.05fr)!important}.hero-copy h1{font-size:48px!important}}
+@media(max-width:900px){.hero-mockup-inner{grid-template-columns:1fr!important;gap:0!important;padding-top:30px!important}.hero-copy{max-width:660px!important}.hero-copy h1{font-size:clamp(38px,6vw,50px)!important}.hero-mockup-devices{max-width:700px!important;min-height:390px!important;margin:0 auto!important}.hero-scene-photo{left:0!important;top:38%!important;bottom:10%!important}.hero-scene-wash{background:linear-gradient(180deg,#fbfaf6 0%,#fbfaf6 38%,#fbfaf6d9 56%,#fbfaf622 100%)!important}}
+@media(max-width:650px){.hero-scene{min-height:auto!important}.hero-mockup-inner{padding-bottom:75px!important}.hero-copy h1{font-size:39px!important}.hero-copy .lead{font-size:12px!important}.hero-mockup-devices{min-height:300px!important}.hero-device-doctor{width:62%!important;height:210px!important}.hero-device-patient{left:43%!important;width:25%!important;height:235px!important}.hero-device-assistant{width:35%!important;height:165px!important}.portal-brand-logo{width:52px!important;height:19px!important}.phone-brand-logo{width:60px!important;height:22px!important}.mock-device-head{height:29px!important;padding:0 7px!important;gap:6px!important}.mock-device-head span{font-size:5px!important}.mock-device-body{padding:8px!important}.mock-device-body>b{font-size:7px!important}.mock-stats span{padding:5px!important}.mock-stats small{font-size:4px!important}.mock-stats strong{font-size:14px!important}.mock-agenda{padding:6px!important}.mock-agenda>b{font-size:5px!important}.mock-agenda i{margin-top:5px!important}.mock-agenda i span{font-size:4px!important;width:30px!important}.mock-agenda em{height:4px!important}.hero-device-patient{padding:7px 5px!important}.mock-phone-head{margin:8px 0!important}.mock-phone-head small{font-size:4px!important}.hero-device-patient>strong{font-size:13px!important}.hero-device-patient>small{font-size:4px!important}.mock-phone-grid{gap:3px!important;margin-top:8px!important}.mock-phone-grid span{min-height:37px!important;font-size:10px!important}.mock-phone-grid small{font-size:3.5px!important}.mock-assistant-grid{padding:7px!important;gap:4px!important}.mock-assistant-grid span{min-height:38px!important;font-size:10px!important}.mock-assistant-grid small{font-size:4px!important}}
+
 </style>
 </head>
 <body>
@@ -288,9 +327,9 @@ header{background:#07182b!important;border-bottom:1px solid #ffffff1c!important}
       <div class="hero-buttons"><a class="btn primary" href="#platform">Explore Oralyn &rarr;</a><a class="btn outline" href="#uie">Discover UIE Dentistry</a></div>
     </div>
     <div class="hero-mockup-devices" aria-label="Oralyn doctor, patient and assistant portal previews">
-      <div class="hero-device hero-device-doctor"><div class="mock-device-head"><b>Oralyn</b><span>▣ Doctor Portal</span></div><div class="mock-device-body"><b>Good Morning, Doctor</b><div class="mock-stats"><span><small>Today's Appointments</small><strong>12</strong></span><span><small>Ongoing Treatments</small><strong>24</strong></span></div><div class="mock-agenda"><b>Today's Schedule</b><i><span>10:00 AM</span><em style="width:72%"></em></i><i><span>11:00 AM</span><em style="width:48%"></em></i><i><span>12:30 PM</span><em style="width:63%"></em></i></div></div></div>
-      <div class="hero-device hero-device-patient"><div class="phone-notch"></div><div class="mock-phone-head"><b>Oralyn</b><small>Patient Portal</small></div><strong>Hello!</strong><small>How can we help you today?</small><div class="mock-phone-grid"><span>▦<small>Book appointment</small></span><span>♧<small>My treatments</small></span><span>▤<small>Reports</small></span><span>▣<small>Invoices</small></span></div><div class="mock-phone-nav">⌂　▣　♡　♙</div></div>
-      <div class="hero-device hero-device-assistant"><div class="mock-device-head teal-head"><b>Oralyn</b><span>▣ Assistant Portal</span></div><div class="mock-assistant-grid"><span>▦<small>Today's Schedule</small></span><span>♙<small>Patient Check-in</small></span><span>♧<small>Treatment Prep</small></span><span>⌕<small>Follow-ups</small></span></div></div>
+      <div class="hero-device hero-device-doctor"><div class="mock-device-head"><img class="portal-brand-logo" src="https://raw.githubusercontent.com/kawstubh/dr-pranali-dental-mobile-v2/preview/oralyn-nov23-original/temporary-sites/oralyn/assets/oralyn-official-logo.png" alt="Oralyn official logo"><span>Doctor Portal</span></div><div class="mock-device-body"><b>Good Morning, Doctor</b><div class="mock-stats"><span><small>Today's Appointments</small><strong>12</strong></span><span><small>Ongoing Treatments</small><strong>24</strong></span></div><div class="mock-agenda"><b>Today's Schedule</b><i><span>10:00 AM</span><em style="width:72%"></em></i><i><span>11:00 AM</span><em style="width:48%"></em></i><i><span>12:30 PM</span><em style="width:63%"></em></i></div></div></div>
+      <div class="hero-device hero-device-patient"><div class="phone-notch"></div><div class="mock-phone-head"><img class="portal-brand-logo phone-brand-logo" src="https://raw.githubusercontent.com/kawstubh/dr-pranali-dental-mobile-v2/preview/oralyn-nov23-original/temporary-sites/oralyn/assets/oralyn-official-logo.png" alt="Oralyn official logo"><small>Patient Portal</small></div><strong>Hello!</strong><small>How can we help you today?</small><div class="mock-phone-grid"><span>▦<small>Book appointment</small></span><span>♧<small>My treatments</small></span><span>▤<small>Reports</small></span><span>▣<small>Invoices</small></span></div><div class="mock-phone-nav">⌂　▣　♡　♙</div></div>
+      <div class="hero-device hero-device-assistant"><div class="mock-device-head teal-head"><img class="portal-brand-logo" src="https://raw.githubusercontent.com/kawstubh/dr-pranali-dental-mobile-v2/preview/oralyn-nov23-original/temporary-sites/oralyn/assets/oralyn-official-logo.png" alt="Oralyn official logo"><span>Assistant Portal</span></div><div class="mock-assistant-grid"><span>▦<small>Today's Schedule</small></span><span>♙<small>Patient Check-in</small></span><span>♧<small>Treatment Prep</small></span><span>⌕<small>Follow-ups</small></span></div></div>
     </div>
   </div>
   <div class="hero-bottom-wave"></div>
