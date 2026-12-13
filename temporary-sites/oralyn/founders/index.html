@@ -121,7 +121,32 @@ img,svg,video,canvas{max-width:100%}
  .site-footer .footer-grid{grid-template-columns:1fr!important}
  .site-footer .footer-grid>div:first-child{grid-column:auto}
 }
-</style><style id="oralyn-founders-mobile-overflow-fix">@media(max-width:640px){.founders-hero h1,.founders-heading h2{overflow-wrap:anywhere;max-width:100%}.founder-switcher{display:grid!important;grid-template-columns:minmax(0,1fr)!important}.founder-panel{min-width:0;max-width:100%}.founder-detail{min-width:0}.founders-wrap{width:calc(100% - 32px)!important;max-width:600px}}</style></head>
+</style><style id="oralyn-founders-mobile-overflow-fix">@media(max-width:640px){.founders-hero h1,.founders-heading h2{overflow-wrap:anywhere;max-width:100%}.founder-switcher{display:grid!important;grid-template-columns:minmax(0,1fr)!important}.founder-panel{min-width:0;max-width:100%}.founder-detail{min-width:0}.founders-wrap{width:calc(100% - 32px)!important;max-width:600px}}</style><style id="oralyn-narrow-screen-overflow-final">
+@media(max-width:640px){
+ .subhero-grid{display:block!important;width:100%!important}
+ .subhero-grid>div{display:block;width:100%!important;max-width:100%!important;min-width:0!important}
+ .subhero h1,.founders-hero h1{display:block;width:100%!important;max-width:100%!important;font-size:clamp(1.9rem,7.4vw,2.25rem)!important;line-height:1.12!important;white-space:normal!important;overflow-wrap:anywhere!important}
+ .subhero h1 em,.founders-hero h1 em{white-space:normal!important}
+ .subhero p,.founders-hero p{width:100%!important;max-width:100%!important;white-space:normal!important;overflow-wrap:anywhere!important}
+ .subhero-visual{display:block;width:100%!important;max-width:100%!important;min-width:0!important;overflow:hidden!important;margin-top:22px}
+ .doctor-dashboard-visual,.assistant-dashboard-visual{width:100%!important;max-width:100%!important;min-width:0!important;padding:8px 0 18px!important;overflow:hidden!important}
+ .doctor-dashboard-window,.assistant-dashboard-window{width:100%!important;max-width:100%!important;min-width:0!important;aspect-ratio:auto!important;display:block!important;transform:none!important;overflow:hidden!important}
+ .doctor-dashboard-body,.assistant-dashboard-body{width:100%!important;min-width:0!important;grid-template-columns:62px minmax(0,1fr)!important;min-height:0!important}
+ .doctor-dashboard-side,.assistant-dashboard-side{min-width:0!important;padding:10px 4px!important}
+ .doctor-side-item,.assistant-side-item{white-space:normal!important;overflow-wrap:anywhere;font-size:6px!important;padding:7px 3px!important}
+ .doctor-dashboard-main,.assistant-dashboard-main{min-width:0!important;width:100%!important;padding:10px 7px!important;overflow:hidden!important}
+ .doctor-dash-stats,.assistant-dash-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .doctor-dash-quick,.assistant-dash-quick{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .doctor-dash-lower,.assistant-dash-lower{grid-template-columns:minmax(0,1fr)!important}
+ .doctor-dash-stat,.assistant-dash-stat,.doctor-dash-quick-card,.assistant-dash-quick-card,.doctor-dash-panel,.assistant-dash-panel{min-width:0!important}
+ .doctor-dash-stat span,.assistant-dash-stat span,.doctor-dash-quick-card b,.assistant-dash-quick-card b,.doctor-dash-quick-card small,.assistant-dash-quick-card small{white-space:normal!important;overflow-wrap:anywhere}
+ .doctor-dash-footer,.assistant-dash-footer{position:static!important;text-align:right;padding:3px 4px;font-size:6px!important}
+ .founders-wrap{width:calc(100% - 32px)!important;max-width:100%!important}
+ .founders-heading h2{font-size:1.7rem!important;white-space:normal!important;overflow-wrap:anywhere}
+ .founder-switcher{display:grid!important;grid-template-columns:minmax(0,1fr)!important;width:100%!important}
+ .founder-panel{width:100%!important;min-width:0!important}
+}
+</style></head>
 <body>
 <header class="site-header"><div class="nav-wrap">
 <a class="brand" href="/" aria-label="Oralyn Home"><img class="brand-logo" src="/assets/oralyn-approved-master.png" alt="Oralyn logo"></a>
