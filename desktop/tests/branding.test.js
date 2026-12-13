@@ -42,7 +42,7 @@ test("the exact approved Oralyn logo is used across Doctor, Assistant and public
     assert.ok(statSync(new URL(path, import.meta.url)).size > 1000);
   }
   assert.ok(patientHome.includes('href="/oralyn-app-icon.png"'));
-  assert.match(main, /src="\/oralyn-official-logo\.png"/);
+  assert.match(main, /src="\\/oralyn-brand-master\\.svg"/);
   assert.match(assistant, /src="\/oralyn-official-logo\.png"/);
   assert.match(patientHome, /src="\/oralyn-official-logo\.png"/);
   assert.match(patientBooking, /src="\/oralyn-official-logo\.png"/);
