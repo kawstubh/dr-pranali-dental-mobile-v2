@@ -2449,3 +2449,85 @@ h3, h4, h3.serif, .ws-title, .plan-name, .info-card h3,
   </script>
 </body>
 </html>
+<style id="oralyn-architecture-section-refinement">
+/* Connected Platform Architecture: clearer patient-to-clinic workflow map. */
+#architecture {
+  position:relative;
+  overflow:hidden;
+  padding:clamp(24px,3.2vw,38px);
+  border:1px solid #D9EAEE;
+  border-radius:24px;
+  background:linear-gradient(145deg,#FFFFFF 0%,#F3FAFC 100%);
+  box-shadow:0 18px 48px rgba(12,59,130,.075);
+}
+#architecture > div:first-child { gap:12px 24px !important; }
+#architecture > div:first-child strong {
+  font-family:"Playfair Display",Georgia,serif !important;
+  font-size:clamp(1.35rem,2.2vw,1.8rem) !important;
+  letter-spacing:-.025em;
+}
+#architecture > div:first-child span {
+  max-width:360px;
+  color:#526779 !important;
+  font-size:.88rem !important;
+  line-height:1.55;
+}
+#architecture .arch-flow {
+  grid-template-columns:minmax(0,1fr) 42px minmax(0,1.18fr) 42px minmax(0,1fr);
+  gap:clamp(8px,1.4vw,18px);
+  margin-top:26px;
+}
+#architecture .arch-node {
+  position:relative;
+  min-height:156px;
+  padding:24px 18px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  border:1px solid #D8E8EC;
+  border-radius:19px;
+  background:#FFFFFF;
+  box-shadow:0 8px 22px rgba(15,55,80,.055);
+  text-align:center;
+  transition:transform .2s ease,box-shadow .2s ease;
+}
+#architecture .arch-node:hover { transform:translateY(-3px); box-shadow:0 14px 28px rgba(15,55,80,.10); }
+#architecture .arch-node::before {
+  content:"";
+  width:42px;
+  height:4px;
+  border-radius:10px;
+  background:linear-gradient(90deg,#00C6C8,#0A84E8);
+}
+#architecture .arch-node strong {
+  font-family:"Plus Jakarta Sans",Arial,sans-serif;
+  font-size:1rem;
+  line-height:1.3;
+  letter-spacing:-.02em;
+}
+#architecture .arch-node span { max-width:240px; color:#5B6F80; font-size:.82rem; line-height:1.55; }
+#architecture .arch-hub {
+  border:1px solid #0C3B82;
+  background:linear-gradient(145deg,#0C3B82 0%,#092D5F 100%);
+  box-shadow:0 14px 30px rgba(12,59,130,.19);
+}
+#architecture .arch-hub::before { background:linear-gradient(90deg,#00C6C8,#75DCE5); }
+#architecture .arch-hub strong { color:#FFFFFF; font-size:1.08rem; }
+#architecture .arch-hub span { color:#DCEBFA; }
+#architecture .arch-arrow { color:#0A84E8; font-size:1.35rem; }
+#architecture .arch-arrow svg { width:24px; height:24px; }
+@media(max-width:1120px) {
+  #architecture .arch-flow { grid-template-columns:1fr; gap:10px; }
+  #architecture .arch-node { min-height:125px; }
+  #architecture .arch-arrow { min-height:24px; transform:rotate(90deg); }
+}
+@media(max-width:640px) {
+  #architecture { padding:22px 16px; border-radius:18px; }
+  #architecture > div:first-child { align-items:flex-start !important; }
+  #architecture > div:first-child span { max-width:none; }
+  #architecture .arch-flow { margin-top:18px; }
+  #architecture .arch-node { min-height:112px; padding:19px 15px; }
+}
+</style>
