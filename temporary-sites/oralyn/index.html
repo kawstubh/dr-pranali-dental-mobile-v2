@@ -2355,6 +2355,40 @@ h3, h4, h3.serif, .ws-title, .plan-name, .info-card h3,
  #features .feature-card h3{font-size:10px!important}
 }
 @media(prefers-reduced-motion:reduce){.hero-ref-button{transition:none}}
+</style><style id="oralyn-tablet-desktop-polish">
+/* Tablet: retain a compact, balanced multi-column composition. */
+@media (min-width:701px) and (max-width:1120px){
+  .container{width:min(100% - 48px, 1040px)}
+  .navbar-inner{gap:12px}
+  .navbar-inner>.brand{flex:0 0 166px;width:166px}
+  .navbar-inner>.brand img.brand-logo{width:166px;max-height:56px}
+  .nav-actions{gap:8px}
+  .nav-actions>.btn{padding:10px 13px;font-size:12px}
+  .hero-ref{min-height:590px;height:auto;padding-bottom:52px}
+  .hero-ref-copy{width:58%;max-width:600px;margin-top:34px}
+  .hero-ref-title{font-size:clamp(2.45rem,4.5vw,3.4rem);line-height:1.07}
+  .hero-ref-subtitle{font-size:15px;max-width:510px}
+  .hero-ref-capabilities{grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+  .hero-ref-capability{min-height:104px;padding:12px 9px;font-size:11px}
+  .hero-ref-capability svg{width:34px;height:34px}
+  .workspace-grid,.pricing-grid,.features-grid,.apps-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .workspace-card{min-height:210px}
+  .features-grid{gap:14px}
+  #features .feature-card{min-width:0}
+  .approach-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .enquiry-grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:20px}
+  .footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+  #pricing .price-card:last-child{grid-column:1/-1;width:calc(50% - 8px);justify-self:center}
+  section[id]{scroll-margin-top:82px}
+}
+/* Desktop: unify image treatment and keep cards visually aligned. */
+@media (min-width:1121px){
+  .workspace-card,.feature-card,.price-card,.approach-card{overflow:hidden}
+  .workspace-card .ws-photo,.feature-card .feature-image{backface-visibility:hidden}
+  .feature-card .feature-image{object-fit:cover}
+  .enquiry-grid{align-items:stretch}
+  .contact-visual-wrap{max-width:100%}
+}
 </style></head>
 <body>
 
