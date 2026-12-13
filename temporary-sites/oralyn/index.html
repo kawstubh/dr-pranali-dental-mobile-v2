@@ -1442,19 +1442,41 @@ h3, h4, h3.serif, .ws-title, .plan-name, .info-card h3,
   .brand img.brand-logo { width:180px; height:auto; max-height:60px; }
 }
 </style>
+
+<style id="oralyn-header-finish">
+/* Header-only refinement: complete brand lockup, clean dropdown indicators and legible UI typography. */
+.navbar-inner { min-height:88px; height:88px; }
+.brand { display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:2px; flex-shrink:0; line-height:1; }
+.brand img.brand-logo { display:block; width:200px; height:auto; max-width:100%; max-height:66px; object-fit:contain; object-position:left center; }
+.brand .brand-tagline { display:block; margin:0 0 0 4px; color:#475569; font-family:"Plus Jakarta Sans",Arial,sans-serif; font-size:9px; font-weight:600; line-height:1.2; letter-spacing:.075em; text-transform:uppercase; white-space:nowrap; }
+.nav-links, .nav-link, .nav-phone, .nav-actions .btn, .dropdown a { font-family:"Plus Jakarta Sans",Arial,sans-serif !important; }
+.nav-link { font-size:14px; font-weight:600; letter-spacing:-.01em; }
+.nav-caret { display:inline-block; width:7px; height:7px; margin:0 0 3px 5px; border-right:1.5px solid currentColor; border-bottom:1.5px solid currentColor; transform:rotate(45deg); }
+@media(max-width:1120px) {
+  .navbar-inner { height:76px; min-height:76px; }
+  .brand img.brand-logo { width:184px; max-height:61px; }
+  .brand .brand-tagline { font-size:8px; }
+}
+@media(max-width:640px) {
+  .navbar-inner { height:72px; min-height:72px; }
+  .brand img.brand-logo { width:164px; max-height:55px; }
+  .brand .brand-tagline { font-size:7px; letter-spacing:.06em; }
+}
+</style>
+
 </head>
 <body>
 
   <!-- ================= 1. TOP NAVIGATION BAR ================= -->
   <header class="navbar">
     <div class="container navbar-inner">
-      <a href="/" class="brand" aria-label="Oralyn Home"><img class="brand-logo" src="/assets/oralyn-official-logo.png" alt="Oralyn — Complete Dental Care Platform"></a>
+      <a href="/" class="brand" aria-label="Oralyn Home"><img class="brand-logo" src="/assets/oralyn-official-logo.png" alt="Oralyn"><span class="brand-tagline">The Connected Dental Practice</span></a>
 
       <nav aria-label="Main Navigation">
         <ul class="nav-links" id="navLinks">
           <li class="nav-item"><a href="#" class="nav-link active">Home</a></li>
           <li class="nav-item">
-            <a href="#workspaces" class="nav-link">Platform â–¾</a>
+            <a href="#workspaces" class="nav-link">Platform <span class="nav-caret" aria-hidden="true"></span></a>
             <div class="dropdown">
               <a href="/patient/">Oralyn Patient Portal</a>
               <a href="/doctor/">Oralyn Doctor Portal</a>
@@ -1466,7 +1488,7 @@ h3, h4, h3.serif, .ws-title, .plan-name, .info-card h3,
           <li class="nav-item"><a href="#apps" class="nav-link">Apps</a></li>
           <li class="nav-item"><a href="#pricing" class="nav-link">Pricing</a></li>
           <li class="nav-item">
-            <a href="#approach" class="nav-link">About â–¾</a>
+            <a href="#approach" class="nav-link">About <span class="nav-caret" aria-hidden="true"></span></a>
             <div class="dropdown">
               <a href="#why-oralyn">Why Oralyn</a>
               <a href="#approach">Clinical Safety &amp; UIE Dentistry</a>
