@@ -1917,6 +1917,156 @@ h3, h4, h3.serif, .ws-title, .plan-name, .info-card h3,
 #architecture .arch-focus-rail:has(.arch-focus-core:hover) .arch-flow-link,#architecture .arch-focus-rail:has(.arch-focus-core.is-active) .arch-flow-link{filter:brightness(1.35)}
 @media(prefers-reduced-motion:reduce){#architecture .arch-focus-card,#architecture .arch-photo-frame img,#architecture .arch-flow-link i,#architecture .arch-core-orbit{animation:none!important;transition:none!important}}
 </style>
+  <style id="oralyn-pricing-signature-redesign">
+    /* Oralyn pricing — signature clinical SaaS treatment */
+    #pricing.section-ice {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(0,191,194,.10), transparent 43%),
+        linear-gradient(180deg, #f4fbff 0%, #fbfcfd 52%, #f7fafc 100%);
+    }
+    #pricing .section-header { max-width: 760px; margin-inline: auto; }
+    #pricing .eyebrow-lines {
+      color: #078f99;
+      letter-spacing: .16em;
+      font-size: .72rem;
+      font-weight: 800;
+    }
+    #pricing .section-title { letter-spacing: -.035em; }
+    #pricing .pricing-grid {
+      gap: clamp(14px, 2vw, 24px);
+      align-items: stretch;
+      margin-top: clamp(30px, 4vw, 48px);
+    }
+    #pricing .price-card {
+      isolation: isolate;
+      overflow: hidden;
+      min-width: 0;
+      padding: clamp(22px, 2.4vw, 32px);
+      border: 1px solid #dce8ef;
+      border-radius: 22px;
+      background: rgba(255,255,255,.96);
+      box-shadow: 0 12px 34px rgba(16,44,80,.065);
+      transition: transform .32s ease, box-shadow .32s ease, border-color .32s ease, opacity .32s ease;
+    }
+    #pricing .price-card::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 0 0 auto;
+      height: 4px;
+      background: linear-gradient(90deg, #00bfc2, #0a84e8);
+      opacity: .32;
+    }
+    #pricing .price-card:hover,
+    #pricing .price-card:focus-within {
+      transform: translateY(-7px);
+      border-color: rgba(0,191,194,.62);
+      box-shadow: 0 22px 48px rgba(16,44,80,.12), 0 0 0 3px rgba(0,191,194,.07);
+    }
+    #pricing .price-card.featured {
+      border: 1.5px solid #00bfc2;
+      background: linear-gradient(155deg, #fff 0%, #f2fcfc 100%);
+      box-shadow: 0 20px 48px rgba(0,145,164,.14);
+      transform: translateY(-8px);
+    }
+    #pricing .price-card.featured::before { opacity: 1; height: 5px; }
+    #pricing .price-card.featured:hover { transform: translateY(-13px); }
+    #pricing .popular-tag {
+      top: 17px;
+      right: 18px;
+      padding: 6px 11px;
+      color: #075b67;
+      background: #d8f7f4;
+      border: 1px solid #b8ece8;
+      font-size: .64rem;
+      letter-spacing: .09em;
+    }
+    #pricing .plan-meta {
+      color: #078f99;
+      font-size: .69rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      margin: 3px 0 9px;
+    }
+    #pricing .plan-name { font-size: clamp(1.35rem, 1.7vw, 1.65rem); margin-bottom: 16px; }
+    #pricing .plan-price {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 2px;
+      font-size: clamp(2rem, 2.7vw, 2.55rem);
+      letter-spacing: -.045em;
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 8px;
+    }
+    #pricing .plan-price .currency-symbol { font-size: .62em; margin-right: 1px; }
+    #pricing .plan-price span { letter-spacing: 0; }
+    #pricing .plan-annual {
+      display: inline-flex;
+      align-self: flex-start;
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: #eef8f8;
+      color: #087c82;
+      font-size: .76rem;
+      margin: 0 0 22px;
+    }
+    #pricing .plan-list { gap: 13px; font-size: .86rem; line-height: 1.5; }
+    #pricing .plan-list li { display: flex; align-items: flex-start; gap: 9px; }
+    #pricing .plan-list li svg { flex: 0 0 16px; margin-top: 2px; }
+    #pricing .price-card .btn {
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 11px;
+      font-weight: 700;
+      text-align: center;
+    }
+    #pricing .price-card.featured .btn {
+      box-shadow: 0 8px 20px rgba(0,145,164,.18);
+    }
+    #pricing .pricing-note {
+      max-width: 900px;
+      margin: 30px auto 0;
+      padding: 14px 18px;
+      border: 1px solid #dcebf0;
+      border-radius: 12px;
+      background: rgba(255,255,255,.72);
+      color: #526477;
+      font-size: .8rem;
+      line-height: 1.65;
+    }
+    @media (hover:hover) {
+      #pricing:has(.price-card:hover) .price-card:not(:hover) { opacity: .78; }
+    }
+    @media (max-width: 900px) {
+      #pricing .pricing-grid { grid-template-columns: 1fr 1fr; }
+      #pricing .price-card.featured { transform: none; }
+      #pricing .price-card.featured:hover { transform: translateY(-7px); }
+      #pricing .price-card:last-child { grid-column: 1 / -1; }
+    }
+    @media (max-width: 600px) {
+      #pricing .pricing-grid { grid-template-columns: 1fr; gap: 16px; }
+      #pricing .price-card,
+      #pricing .price-card.featured { grid-column: auto; padding: 23px 20px; border-radius: 18px; }
+      #pricing .price-card:hover,
+      #pricing .price-card:focus-within,
+      #pricing .price-card.featured:hover { transform: translateY(-3px); }
+      #pricing .popular-tag { position: static; display: inline-flex; align-self: flex-start; margin: 0 0 13px; }
+      #pricing .plan-price { font-size: 2.2rem; }
+      #pricing .plan-list { gap: 11px; }
+      #pricing .pricing-note { margin-top: 20px; padding: 12px 14px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #pricing .price-card { transition: none; }
+      #pricing .price-card:hover,
+      #pricing .price-card:focus-within,
+      #pricing .price-card.featured { transform: none; }
+    }
+  </style>
 </head>
 <body>
 
