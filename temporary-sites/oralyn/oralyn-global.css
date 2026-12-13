@@ -1504,3 +1504,68 @@ a {
   #pricing .plan-card { padding: 18px; }
   #demo-enquiry .form-panel { padding: 18px; }
 }
+
+
+/* Oralyn site-wide typography and spacing refinement — Dec 13, 2026 */
+:root {
+  --oralyn-section-space: clamp(3rem, 5vw, 4.5rem);
+  --oralyn-card-gap: clamp(1rem, 2vw, 1.375rem);
+}
+html { scroll-padding-top: 88px; }
+body {
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  text-rendering: optimizeLegibility;
+}
+h1, h2, h3, h4,
+.subhero h1, .section-head h2 {
+  font-family: "Playfair Display", Georgia, serif;
+}
+p { line-height: 1.65; }
+.subhero { padding-block: var(--oralyn-section-space); }
+.subhero h1 {
+  font-size: clamp(2.15rem, 4vw, 3.35rem);
+  line-height: 1.12;
+  letter-spacing: -.025em;
+  margin-block: .65rem 1rem;
+}
+.subhero p { font-size: 1rem; line-height: 1.7; }
+.section { padding-block: var(--oralyn-section-space); }
+.section-head { margin-bottom: clamp(1.5rem, 3vw, 2rem); }
+.section-head h2 {
+  font-size: clamp(1.8rem, 3.1vw, 2.55rem);
+  line-height: 1.18;
+  letter-spacing: -.02em;
+  margin-block: .55rem .7rem;
+}
+.section-head p { font-size: 1rem; line-height: 1.65; }
+.sub-content-grid, .founder-grid { gap: var(--oralyn-card-gap); }
+.cap-card, .safety-card, .founder-card {
+  padding: clamp(1.1rem, 2vw, 1.5rem);
+}
+.cap-card h3, .safety-card h3, .founder-card h3 {
+  font-size: 1.08rem;
+  line-height: 1.35;
+}
+.cap-card p, .safety-card p, .founder-card p {
+  font-size: .96rem;
+  line-height: 1.65;
+}
+.founder-card img { height: clamp(190px, 22vw, 240px); }
+.site-footer { padding: 3.25rem 0 1.75rem; }
+.site-footer .footer-grid { gap: 1.75rem; }
+.footer-disclaimer { font-size: .84rem; line-height: 1.65; }
+@media (max-width: 640px) {
+  body { font-size: 15.5px; }
+  .subhero { padding-block: 2.5rem; }
+  .subhero h1 { font-size: clamp(2rem, 8vw, 2.55rem); line-height: 1.14; }
+  .subhero p, .section-head p { font-size: .96rem; }
+  .section { padding-block: 2.5rem; }
+  .section-head { margin-bottom: 1.35rem; }
+  .section-head h2 { font-size: clamp(1.7rem, 7vw, 2.05rem); }
+  .sub-content-grid, .founder-grid { gap: .85rem; }
+  .cap-card, .safety-card, .founder-card { padding: 1rem; }
+  .cap-card p, .safety-card p, .founder-card p { font-size: .93rem; }
+  .site-footer { padding: 2.5rem 0 1.5rem; }
+}

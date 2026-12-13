@@ -1367,6 +1367,35 @@
     }
   </style>
   <link rel="stylesheet" href="/oralyn-global.css" />
+
+<style id="oralyn-spacing-refinement">
+  .hero-title { font-size: clamp(2.35rem, 4.15vw, 3.45rem); line-height:1.1; }
+  .hero-subtitle { font-size:1.02rem; line-height:1.68; }
+  .workspaces-section { padding: clamp(3rem, 5vw, 4.25rem) 0 clamp(3.25rem, 5vw, 4.5rem); }
+  .section-pad { padding: clamp(3rem, 5vw, 4.5rem) 0; }
+  .section-header { margin-bottom: clamp(1.5rem, 3vw, 2rem); }
+  .section-title { font-size: clamp(1.9rem, 3.2vw, 2.55rem); line-height:1.18; }
+  .section-subtitle { font-size:1rem; line-height:1.65; }
+  .workspace-grid, .approach-grid, .features-grid, .pricing-grid { gap: clamp(1rem, 2vw, 1.375rem); }
+  .workspace-card { padding: 1.4rem; }
+  .ws-title { font-size:1.25rem; }
+  .ws-desc, .feature-card p, .info-card p { font-size:.94rem; line-height:1.62; }
+  .info-card, .feature-card, .price-card, .arch-box { padding: clamp(1.1rem, 2vw, 1.5rem); }
+  .why-banner { padding: 1.75rem 0; }
+  @media (max-width:640px) {
+    .hero { padding: 2.5rem 0 4.5rem; }
+    .hero-title { font-size: clamp(2.1rem, 8vw, 2.6rem); }
+    .hero-subtitle { font-size:.96rem; }
+    .workspaces-section, .section-pad { padding:2.5rem 0; }
+    .section-header { margin-bottom:1.35rem; }
+    .section-title { font-size:clamp(1.7rem,7vw,2.05rem); }
+    .workspace-grid, .approach-grid, .features-grid, .pricing-grid { gap:.85rem; }
+    .workspace-card { padding:1rem; min-height:230px; }
+    .ws-desc, .feature-card p, .info-card p { font-size:.92rem; }
+    .info-card, .feature-card, .price-card, .arch-box { padding:1rem; }
+  }
+</style>
+
 </head>
 <body>
 
