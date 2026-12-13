@@ -1715,6 +1715,40 @@ h3, h4, h3.serif, .ws-title, .plan-name, .info-card h3,
 }
 </style>
 
+
+<style id="oralyn-home-brand-type-standard">
+/* Match homepage header and hero-card tagline to the shared portal brand standard. */
+.navbar-inner > .brand .brand-tagline,
+.hero-ref-tagline {
+  font-family:"Plus Jakarta Sans",Arial,sans-serif !important;
+  font-size:10px !important;
+  font-weight:600 !important;
+  line-height:1.25 !important;
+  letter-spacing:0 !important;
+  color:#334155 !important;
+  text-transform:none !important;
+  white-space:nowrap;
+}
+.navbar-inner > .brand img.brand-logo,
+.hero-ref-logo {
+  height:auto;
+  object-fit:contain;
+  image-rendering:auto;
+}
+.navbar-inner > .brand img.brand-logo { width:184px; max-height:61px; }
+.hero-ref-logo { width:184px; max-height:61px; }
+@media(max-width:1120px) {
+  .navbar-inner > .brand .brand-tagline,
+  .hero-ref-tagline { font-size:9px !important; }
+}
+@media(max-width:640px) {
+  .navbar-inner > .brand img.brand-logo { width:164px; max-height:55px; }
+  .navbar-inner > .brand .brand-tagline,
+  .hero-ref-tagline { font-size:8px !important; }
+  .hero-ref-logo { width:150px; max-height:42px; }
+}
+</style>
+
 </head>
 <body>
 
