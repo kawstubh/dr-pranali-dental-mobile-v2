@@ -45,7 +45,33 @@
 @media(max-width:700px){.assistant-dashboard-visual{padding:8px 0 22px;max-width:520px}.assistant-dashboard-window{transform:none;border-radius:14px}.assistant-dashboard-top{height:40px;padding:0 10px}.assistant-dashboard-brand img{width:88px}.assistant-dashboard-clinic{font-size:7px;padding-left:7px}.assistant-dashboard-user{font-size:7px}.assistant-dashboard-body{grid-template-columns:78px minmax(0,1fr);min-height:280px}.assistant-dashboard-side{padding:13px 6px}.assistant-side-label{font-size:6px;margin-left:4px}.assistant-side-item{font-size:7px;gap:5px;padding:8px 5px}.assistant-dashboard-main{padding:13px 10px}.assistant-dash-heading{font-size:17px}.assistant-dash-sub{font-size:7px;margin-bottom:10px}.assistant-dash-stats{gap:5px;margin-bottom:11px}.assistant-dash-stat{padding:7px 6px}.assistant-dash-stat strong{font-size:15px}.assistant-dash-stat span{font-size:6px;white-space:normal}.assistant-dash-quick{gap:5px;margin-bottom:9px}.assistant-dash-quick-card{padding:7px 5px}.assistant-dash-quick-card b{font-size:6px}.assistant-dash-quick-card small{font-size:6px;white-space:normal}.assistant-dash-quick-icon{width:18px;height:18px;font-size:10px}.assistant-dash-lower{grid-template-columns:1fr .8fr;gap:5px}.assistant-dash-panel{padding:7px}.assistant-dash-panel-head{font-size:7px}.assistant-dash-row{gap:4px;padding:5px 0}.assistant-dash-avatar{width:18px;height:18px;font-size:6px}.assistant-dash-row-text b,.assistant-dash-time{font-size:6px}.assistant-dash-row-text small{font-size:6px}.assistant-dash-note{font-size:7px}.assistant-dash-copy{font-size:6px}.assistant-dash-footer{font-size:7px;right:8px}}
 @media(max-width:390px){.assistant-dashboard-body{grid-template-columns:68px minmax(0,1fr)}.assistant-dashboard-side{padding-left:4px;padding-right:4px}.assistant-side-item{font-size:6px}.assistant-dash-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.assistant-dash-quick{grid-template-columns:repeat(2,minmax(0,1fr))}.assistant-dash-lower{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.assistant-dashboard-window{transform:none}}
-</style></head><body>
+/* Desktop dashboard proportion correction: landscape workspace, not portrait/mobile. */
+.subhero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(28px,4vw,58px)}
+.assistant-dashboard-visual{max-width:760px;padding:12px 4px 24px}
+.assistant-dashboard-window{width:100%;aspect-ratio:1.38/1;display:flex;flex-direction:column;transform:perspective(1600px) rotateY(-2deg)}
+.assistant-dashboard-body{flex:1;min-height:0;grid-template-columns:clamp(104px,18%,138px) minmax(0,1fr)}
+.assistant-dashboard-main{padding:clamp(12px,1.5vw,20px) clamp(12px,1.8vw,22px);overflow:hidden}
+.assistant-dashboard-side{padding:clamp(12px,1.6vw,20px) 10px}
+.assistant-dash-heading{font-size:clamp(18px,2vw,25px)}
+.assistant-dash-stats{gap:clamp(5px,.8vw,10px)}
+.assistant-dash-stat{padding:clamp(7px,.9vw,12px)}
+.assistant-dash-stat strong{font-size:clamp(16px,1.6vw,22px)}
+.assistant-dash-quick{gap:clamp(5px,.7vw,9px)}
+.assistant-dash-quick-card{padding:clamp(6px,.8vw,10px)}
+.assistant-dash-lower{gap:clamp(5px,.8vw,10px)}
+.assistant-dash-panel{padding:clamp(7px,.9vw,11px)}
+@media(max-width:1120px){
+ .subhero-grid{grid-template-columns:1fr 1fr;gap:24px}
+ .assistant-dashboard-visual{max-width:100%}
+ .assistant-dashboard-window{aspect-ratio:1.22/1}
+ .assistant-dashboard-body{grid-template-columns:90px minmax(0,1fr)}
+}
+@media(max-width:700px){
+ .subhero-grid{grid-template-columns:1fr}
+ .assistant-dashboard-visual{max-width:520px}
+ .assistant-dashboard-window{aspect-ratio:auto;display:block;transform:none}
+ .assistant-dashboard-body{min-height:280px;grid-template-columns:78px minmax(0,1fr)}
+}</style></head><body>
 <header class="site-header"><div class="nav-wrap">
 <a class="brand" href="/"><img class="brand-logo" src="/assets/oralyn-approved-master.png" alt="Oralyn — Complete Dental Care Platform"></a>
 <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
@@ -89,3 +115,4 @@ const form=document.querySelector('#demo-form');form?.addEventListener('submit',
 })();
 </script>
 </body></html>
+
