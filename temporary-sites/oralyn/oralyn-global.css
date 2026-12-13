@@ -1687,3 +1687,29 @@ h3.serif,
   flex: 0 0 18px;
   vertical-align: -0.18em;
 }
+
+
+/* Final shared header lock: use the supplied horizontal master logo at readable size. */
+.brand img.brand-logo {
+  display:block;
+  width:216px;
+  height:auto;
+  max-width:100%;
+  max-height:72px;
+  object-fit:contain;
+  object-position:left center;
+}
+@media (max-width:640px) {
+  .brand img.brand-logo {
+    width:180px;
+    height:auto;
+    max-height:60px;
+  }
+}
+
+/* Shared typography across homepage and all role pages, including navigation. */
+body, button, input, select, textarea,
+.navbar, .site-header, .nav-links, .nav-wrap, .nav-actions,
+.nav-links a, .nav-drop summary, .phone-link {
+  font-family:var(--font-sans);
+}
