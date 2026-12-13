@@ -2627,4 +2627,45 @@ h3, h4, h3.serif, .ws-title, .plan-name, .info-card h3,
 #architecture .arch-benefits small{color:#60798b;font-size:.66rem}
 @media(max-width:1050px){#architecture .arch-ecosystem{grid-template-columns:1fr 28px 1.12fr;gap:8px}#architecture .arch-team-panel{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}#architecture .arch-team-photos{height:100%;min-height:155px}#architecture .arch-ecosystem>.arch-link:last-of-type{display:none}#architecture .arch-benefits{grid-template-columns:repeat(3,1fr);row-gap:8px}#architecture .arch-benefits>div:nth-child(3){border-right:0}}
 @media(max-width:680px){#architecture{padding:17px 12px;border-radius:19px}#architecture .arch-heading{margin-bottom:18px}#architecture .arch-brand-lockup img{width:120px}#architecture .arch-ecosystem{grid-template-columns:1fr;gap:9px}#architecture .arch-link{height:25px}#architecture .arch-link span{transform:rotate(90deg);width:29px;height:29px}#architecture .arch-panel{border-radius:17px}#architecture .arch-photo-wrap{height:190px}#architecture .arch-core-visual{min-height:240px}#architecture .arch-module-grid{margin-top:108px}#architecture .arch-team-panel{display:block;grid-column:auto}#architecture .arch-team-photos{height:170px}#architecture .arch-panel-copy{padding:15px}#architecture .arch-benefits{grid-template-columns:1fr 1fr;padding:10px 4px}#architecture .arch-benefits>div{justify-content:flex-start;border-right:0;padding:7px 10px}#architecture .arch-benefits>div:last-child{grid-column:1/-1}#architecture .arch-role-line{grid-template-columns:72px 1fr}}
+/* Existing three photos only: hover lift, gentle zoom and Oralyn teal focus. */
+#architecture .arch-photo-wrap,
+#architecture .arch-team-photos{position:relative;isolation:isolate}
+#architecture .arch-photo-wrap>img,
+#architecture .arch-team-photos>img{
+ transform:scale(1);
+ transition:transform .38s cubic-bezier(.2,.75,.25,1),filter .38s ease;
+ will-change:transform
+}
+#architecture .arch-photo-wrap:hover>img,
+#architecture .arch-photo-wrap:focus-within>img,
+#architecture .arch-team-photos img:hover,
+#architecture .arch-team-photos img:focus{
+ transform:scale(1.055);filter:saturate(1.12) brightness(1.035)
+}
+#architecture .arch-photo-wrap::after,
+#architecture .arch-team-photos::after{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ border:2px solid transparent;
+ transition:border-color .28s ease,box-shadow .28s ease
+}
+#architecture .arch-photo-wrap:hover::after,
+#architecture .arch-photo-wrap:focus-within::after,
+#architecture .arch-team-photos:has(img:hover)::after,
+#architecture .arch-team-photos:has(img:focus)::after{
+ border-color:rgba(0,198,200,.82);
+ box-shadow:inset 0 0 0 1px rgba(255,255,255,.45),0 0 22px rgba(0,198,200,.22)
+}
+#architecture .arch-panel:has(.arch-photo-wrap:hover),
+#architecture .arch-panel:has(.arch-team-photos img:hover){
+ box-shadow:0 18px 38px rgba(10,132,232,.16),0 0 0 1px rgba(0,198,200,.28);
+ transition:box-shadow .3s ease
+}
+@media(hover:none){
+ #architecture .arch-photo-wrap:active>img,
+ #architecture .arch-team-photos img:active{transform:scale(1.035)}
+}
+@media(prefers-reduced-motion:reduce){
+ #architecture .arch-photo-wrap>img,
+ #architecture .arch-team-photos>img{transition:none}
+}
 </style>
