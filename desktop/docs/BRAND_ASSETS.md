@@ -1,17 +1,15 @@
-﻿# Oralyn brand asset provenance
+# Oralyn brand asset standard
 
-## Official full logo master
+## Current full brand master
 
-The current approved Oralyn logo is the exact transparent master supplied by the user on 17 November 2026 (`oralyn-official-logo-transparent-clean.png`). It is the full composition: blue/cyan tooth mark, Oralyn wordmark, and the tagline “Smart Dental Care For Healthier Smiles”. Do not redraw it, crop it into a different logo, or substitute the tooth-only app icon or earlier presentation crop where the full brand logo is required.
+The current full Oralyn brand master is `public/oralyn-brand-master.svg` for the desktop portal and `temporary-sites/oralyn/assets/oralyn-brand-master.svg` for the public website and role portals.
 
-- Installed full master: `public/oralyn-official-logo.png`
-- Original dimensions: 1231 × 1207 RGBA
-- SHA-256: `F0BFD671CA7CA8A0122F027A6E9B7F02B676CB7D98003B9ADF32227788CA6803`
+It contains the teal dental mark and orbit, navy Oralyn® wordmark, and the tagline “Complete Dental Care Platform” aligned to the wordmark. Use this SVG wherever the complete logo and tagline are required. It scales without pixelation.
 
-## App icon
+## Compact app and favicon marks
 
-`public/oralyn-app-icon-approved.webp` remains the compact app/favicon icon only. It is not a replacement for the full wordmark on websites, Doctor sign-in, Patient headers, or Assistant branding.
+The compact square app/favicon marks remain separate assets because they must fit square icon masks. They are not full wordmark replacements. Native Android/iOS apps still require regenerated PNG icon/splash exports and a new signed app build before the new full brand identity can be considered live in installed apps.
 
-## Retired assets
+## Legacy assets and rollback
 
-`public/oralyn-logo-approved.webp` is an earlier cropped presentation-derived asset and must not be used as the full master logo. Do not reintroduce it into user-facing full-logo placements. The approved Dr Pranali Dental Clinic logo is separate and must never be substituted for Oralyn branding.
+Previous PNG logos and app artwork are retained temporarily as rollback sources. Do not delete them until every live website, portal, PWA cache, and installed app has been migrated and verified. The approved Dr Pranali Dental Clinic logo is a separate brand and must not be replaced by Oralyn assets.
