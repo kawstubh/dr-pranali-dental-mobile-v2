@@ -830,4 +830,16 @@ play.addEventListener('click',function(){if(timer){stop();return}if(current===3)
 
 <style id="specialist-hub-clearance-v1">#specialists .specialist-node-top{transform:translateY(-10px)!important}#specialists .specialist-doctor-hub{transform:translateY(12px)!important}@media(max-width:600px){#specialists .specialist-node-top{transform:translateY(-5px)!important}#specialists .specialist-doctor-hub{transform:translateY(7px)!important}}</style>
 <style id="specialist-hub-compact-fix-v2">#specialists .specialist-node-top{transform:none!important}#specialists .specialist-doctor-hub{width:144px!important;height:144px!important;transform:none!important}#specialists .specialist-doctor-icon{width:48px!important;height:48px!important}#specialists .specialist-doctor-hub b{font-size:14px!important}@media(max-width:600px){#specialists .specialist-node-top{transform:none!important}#specialists .specialist-doctor-hub{width:96px!important;height:96px!important;transform:none!important}#specialists .specialist-doctor-icon{width:32px!important;height:32px!important}#specialists .specialist-doctor-hub b{font-size:10px!important}}</style>
+<style id="specialist-center-only-adjustment-v3">
+/* Preserve the approved chart scale and card positions; only centre the hub in its space */
+#specialists .specialist-doctor-hub{width:166px!important;height:166px!important;transform:translateY(14px)!important;margin:0!important}
+#specialists .specialist-doctor-icon{width:54px!important;height:54px!important}
+#specialists .specialist-doctor-hub b{font-size:15px!important}
+#specialists .specialist-node-top{transform:none!important}
+@media(max-width:600px){
+ #specialists .specialist-doctor-hub{width:100px!important;height:100px!important;transform:translateY(8px)!important}
+ #specialists .specialist-doctor-icon{width:34px!important;height:34px!important}
+ #specialists .specialist-doctor-hub b{font-size:10px!important}
+}
+</style>
 </body></html>
