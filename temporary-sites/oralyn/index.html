@@ -2438,6 +2438,88 @@ header.navbar .nav-link,header.navbar .nav-phone{color:#edf8fb!important}header.
 @media(max-width:850px){.ol-hero-inner{grid-template-columns:1fr;padding-top:43px}.ol-hero-copy{max-width:690px}.ol-hero-visual{width:min(680px,100%);margin:0 auto;min-height:455px}.ol-question-bar{width:100%;grid-template-columns:1fr 52px;gap:8px;padding:12px}.ol-question-bar label{grid-column:1/-1}.ol-question-bar input{min-height:48px}.ol-question-bar button{width:52px;height:48px}.ol-stats-grid{grid-template-columns:repeat(2,1fr);padding-top:17px;padding-bottom:17px;row-gap:17px}.ol-stats-grid>div{padding:0 14px}.ol-stats-grid>div:nth-child(2){border:0}.ol-stats-grid>div:nth-child(3){padding-left:0}}
 @media(max-width:560px){.ol-hero-inner{padding-top:34px}.ol-hero-eyebrow{font-size:9px;gap:8px}.ol-hero-eyebrow:after{width:30px}.ol-hero-copy h1{font-size:clamp(39px,10.5vw,54px)!important}.ol-hero-subtitle{font-size:13px}.ol-hero-actions{gap:8px}.ol-btn-primary,.ol-btn-outline{min-height:48px;padding:0 13px;font-size:10px}.ol-hero-trust{gap:9px 12px;font-size:9px}.ol-hero-visual{min-height:380px;margin-top:4px}.ol-orb{width:62%}.ol-ui-core{width:150px;height:195px}.ol-spark{font-size:20px;margin-top:23px}.ol-ui-core strong{font-size:29px}.ol-ui-core small{font-size:10px}.ol-float-card{width:44%;min-height:76px;padding:8px;grid-template-columns:22px 1fr 13px;gap:5px;border-radius:11px}.ol-float-card>b{font-size:19px}.ol-float-card strong{font-size:9px}.ol-float-card small{font-size:6.5px}.ol-float-card i{font-size:10px}.ol-doctor,.ol-patient{top:3%}.ol-assistant,.ol-practice{bottom:8%}.ol-platform-base{bottom:1%;width:58%;height:29px}.ol-question-bar{margin-top:0}.ol-question-bar label{font-size:11px}.ol-question-bar input{font-size:10px;padding:0 11px}.ol-stats-grid{gap:13px 0}.ol-stats-grid>div{padding:0 9px}.ol-stats-grid b{font-size:16px}.ol-stats-grid span{font-size:8px}}
 @media(prefers-reduced-motion:reduce){.ol-orb,.ol-orb:before,.ol-orbit{animation:none!important}.ol-btn-primary,.ol-btn-outline,.ol-float-card{transition:none!important}}
+
+/* Compact first-fold refinement: keep the full hero experience in one desktop frame. */
+header.navbar .navbar-inner{min-height:68px!important;padding-top:5px!important;padding-bottom:5px!important}
+header.navbar .brand-logo{max-height:48px!important;width:auto!important}
+header.navbar .nav-links{gap:clamp(12px,1.45vw,24px)!important}
+header.navbar .nav-link{font-size:12px!important}
+header.navbar .nav-actions{gap:9px!important}
+header.navbar .nav-actions .btn{padding:10px 13px!important;font-size:11px!important;white-space:nowrap}
+.oralyn-live-hero{min-height:0!important}
+.ol-hero-inner{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:8px!important;padding-top:19px!important;padding-bottom:8px!important}
+.ol-hero-copy{padding-right:8px}
+.ol-hero-eyebrow{margin-bottom:11px!important;font-size:10px!important;gap:11px!important}
+.ol-hero-eyebrow:after{width:48px!important}
+.ol-hero-copy h1{max-width:570px!important;margin:0 0 12px!important;font-size:clamp(42px,4.15vw,59px)!important;line-height:.99!important;letter-spacing:-.052em!important}
+.ol-hero-subtitle{max-width:535px!important;margin-bottom:17px!important;font-size:clamp(12px,1vw,14px)!important;line-height:1.55!important}
+.ol-hero-actions{gap:9px!important;margin-bottom:17px!important}
+.ol-btn-primary,.ol-btn-outline{min-height:43px!important;padding:0 16px!important;font-size:11px!important;border-radius:11px!important}
+.ol-hero-trust{gap:8px 13px!important;font-size:9px!important}
+.ol-hero-visual{min-height:365px!important;max-height:390px}
+.ol-orb{width:min(340px,65%)!important}
+.ol-orbit{width:78%!important;height:30%!important;border-width:2px!important}
+.ol-orbit-b{width:86%!important;height:23%!important}
+.ol-ui-core{width:180px!important;height:230px!important}
+.ol-ui-core svg{top:0!important;left:50%!important;right:auto!important;width:145px!important;height:170px!important;transform:translateX(-50%)!important}
+.ol-spark{position:absolute!important;top:158px!important;left:0!important;right:0!important;margin:0!important;font-size:18px!important;line-height:20px!important}
+.ol-ui-core strong{position:absolute!important;top:181px!important;left:0!important;right:0!important;margin:0!important;font-size:28px!important}
+.ol-ui-core small{position:absolute!important;top:210px!important;left:0!important;right:0!important;margin:0!important;font-size:9px!important}
+.ol-float-card{width:195px!important;min-height:76px!important;padding:9px 10px!important;grid-template-columns:27px 1fr 16px!important;column-gap:6px!important;border-radius:13px!important}
+.ol-float-card>b{font-size:22px!important}
+.ol-float-card strong{font-size:11px!important}
+.ol-float-card small{font-size:8px!important}
+.ol-float-card i{font-size:12px!important}
+.ol-doctor{top:5%!important;left:0!important}.ol-patient{top:5%!important;right:0!important}
+.ol-assistant{bottom:8%!important;left:0!important}.ol-practice{bottom:8%!important;right:0!important}
+.ol-platform-base{bottom:1%!important;width:56%!important;height:29px!important}
+.ol-question-bar{width:min(900px,94%)!important;min-height:61px!important;margin:0 auto 5px!important;padding:8px 10px 8px 17px!important;grid-template-columns:auto 1fr 45px!important;gap:10px!important;border-radius:14px!important}
+.ol-question-bar label{font-size:11px!important;gap:7px!important}
+.ol-question-bar label span{font-size:19px!important}
+.ol-question-bar input{min-height:42px!important;padding:0 13px!important;font-size:11px!important}
+.ol-question-bar button{width:45px!important;height:42px!important;font-size:19px!important}
+.ol-question-bar p{font-size:9px!important}
+.ol-stats-grid{min-height:67px!important}
+.ol-stats-grid>div{gap:1px!important;padding:0 15px!important}
+.ol-stats-grid b{font-size:16px!important}
+.ol-stats-grid span{font-size:8px!important}
+@media(min-width:851px) and (max-height:760px){
+  header.navbar .navbar-inner{min-height:62px!important}
+  .ol-hero-inner{padding-top:10px!important;padding-bottom:4px!important}
+  .ol-hero-copy h1{font-size:clamp(39px,3.7vw,52px)!important}
+  .ol-hero-subtitle{font-size:12px!important;line-height:1.42!important;margin-bottom:12px!important}
+  .ol-hero-actions{margin-bottom:12px!important}
+  .ol-hero-visual{min-height:320px!important;max-height:330px!important}
+  .ol-question-bar{min-height:54px!important}
+  .ol-question-bar input,.ol-question-bar button{min-height:38px!important;height:38px!important}
+  .ol-stats-grid{min-height:58px!important}
+}
+@media(max-width:850px){
+  header.navbar .navbar-inner{min-height:68px!important}
+  .ol-hero-inner{grid-template-columns:1fr!important;gap:0!important;padding-top:27px!important;padding-bottom:8px!important}
+  .ol-hero-copy h1{font-size:clamp(40px,7.4vw,58px)!important;line-height:1.02!important}
+  .ol-hero-subtitle{font-size:13px!important;max-width:620px!important}
+  .ol-hero-visual{min-height:340px!important;max-height:none!important;width:min(600px,100%)!important}
+  .ol-float-card{width:205px!important;min-height:75px!important}
+  .ol-question-bar{width:100%!important;min-height:64px!important}
+  .ol-stats-grid{min-height:90px!important}
+}
+@media(max-width:560px){
+  .ol-hero-inner{padding-top:24px!important}
+  .ol-hero-copy h1{font-size:clamp(38px,10vw,49px)!important}
+  .ol-hero-visual{min-height:315px!important}
+  .ol-ui-core{transform:scale(.86)!important}
+  .ol-float-card{width:43%!important;min-height:67px!important;padding:7px!important;grid-template-columns:19px 1fr 11px!important;gap:4px!important}
+  .ol-float-card>b{font-size:17px!important}
+  .ol-float-card strong{font-size:9px!important}
+  .ol-float-card small{font-size:6.5px!important}
+  .ol-question-bar{grid-template-columns:1fr 44px!important;gap:7px!important}
+  .ol-question-bar label{grid-column:1/-1!important}
+  .ol-question-bar input{min-height:41px!important}
+  .ol-question-bar button{width:44px!important;height:41px!important}
+  .ol-stats-grid{min-height:82px!important}
+}
+@media(prefers-reduced-motion:reduce){.ol-orb,.ol-orb:before,.ol-orbit{animation:none!important}}
 </style>
 </head>
 <body>
