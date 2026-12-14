@@ -1116,29 +1116,36 @@ play.addEventListener('click',function(){if(timer){stop();return}if(current===3)
  #procurement .procedure-feature-image{flex-basis:104px!important;width:104px!important;height:72px!important}
 }
 </style>
-<style id="procedure-horizontal-row-v4">
-#procurement .feature-list:has(.procedure-feature){
- display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;
- gap:12px!important;align-items:stretch!important;
+<style id="procedure-horizontal-row-v5">
+/* Five compact procedure cards in one desktop row */
+.feature-list:has(> .procedure-feature){
+ display:grid!important;
+ grid-template-columns:repeat(5,minmax(0,1fr))!important;
+ gap:12px!important;
+ align-items:stretch!important;
+ width:100%!important;
 }
-#procurement .procedure-feature{
- display:flex!important;flex-direction:column!important;justify-content:space-between!important;
- align-items:stretch!important;gap:12px!important;min-width:0!important;
- padding:14px!important;min-height:190px!important;
+.feature-list:has(> .procedure-feature) > .procedure-feature{
+ display:flex!important;
+ flex-direction:column!important;
+ justify-content:space-between!important;
+ align-items:stretch!important;
+ min-width:0!important;
+ width:auto!important;
+ margin:0!important;
+ padding:14px!important;
+ min-height:184px!important;
 }
-#procurement .procedure-feature-copy{min-width:0!important}
-#procurement .procedure-feature-copy b{display:block!important;font-size:14px!important;line-height:1.35!important}
-#procurement .procedure-feature-copy p{font-size:12px!important;line-height:1.5!important;margin:6px 0 0!important}
-#procurement .procedure-feature-image{
- width:100%!important;flex:0 0 92px!important;height:92px!important;
- margin-top:auto!important;background-size:cover!important;background-position:center!important;
-}
+.procedure-feature-copy{min-width:0!important}
+.procedure-feature-copy b{display:block!important;font-size:14px!important;line-height:1.35!important;font-weight:750!important}
+.procedure-feature-copy p{font-size:12px!important;line-height:1.45!important;margin:6px 0 0!important}
+.procedure-feature-image{display:block!important;width:100%!important;flex:0 0 82px!important;height:82px!important;margin-top:10px!important;background-size:cover!important;background-position:center!important}
 @media(max-width:900px){
- #procurement .feature-list:has(.procedure-feature){grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .feature-list:has(> .procedure-feature){grid-template-columns:repeat(2,minmax(0,1fr))!important}
 }
 @media(max-width:560px){
- #procurement .feature-list:has(.procedure-feature){display:flex!important;overflow-x:auto!important;scroll-snap-type:x mandatory!important;padding-bottom:8px!important}
- #procurement .procedure-feature{flex:0 0 78vw!important;scroll-snap-align:start!important;min-height:190px!important}
+ .feature-list:has(> .procedure-feature){display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;scroll-snap-type:x mandatory!important;padding-bottom:8px!important}
+ .feature-list:has(> .procedure-feature) > .procedure-feature{flex:0 0 78vw!important;scroll-snap-align:start!important}
 }
 </style>
 </body></html>
