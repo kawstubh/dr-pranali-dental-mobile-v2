@@ -114,6 +114,30 @@ footer{background:#071b2c;color:#d0dce4;padding:45px 0 22px}.footer-grid{display
 @media(prefers-reduced-motion:reduce){.uie-stage-core{animation:none!important}.uie-hero-actions .btn-primary,.uie-node{transition:none!important}}
 </style>
 
+
+<style id="uie-cinematic-experience">
+.uie-film{padding:68px 0;background:radial-gradient(ellipse at 50% 0%,#123d58 0%,#071d32 58%,#041321 100%);color:#fff;overflow:hidden}
+.uie-film-head{max-width:760px;margin:0 auto 28px;text-align:center}.uie-film-head .kicker{color:#8ce7e8}.uie-film-head h2{color:#fff;margin:10px 0;font:600 clamp(30px,4vw,45px)/1.12 'Playfair Display',serif}.uie-film-head p{color:#c6d8e1;font-size:13px}
+.uie-film-frame{position:relative;min-height:440px;aspect-ratio:16/8.5;max-height:570px;border:1px solid #4e9eaa88;border-radius:22px;overflow:hidden;background:radial-gradient(ellipse at 65% 50%,#14536b 0%,#0b2c49 42%,#061a2b 100%);box-shadow:0 25px 80px #0007,inset 0 0 70px #00bfc215}
+.uie-film-frame:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#9de8e60c 1px,transparent 1px),linear-gradient(90deg,#9de8e60c 1px,transparent 1px);background-size:42px 42px;mask-image:radial-gradient(ellipse,#000,transparent 80%)}
+.uie-film-orb{position:absolute;width:min(32vw,290px);aspect-ratio:1;border-radius:50%;left:64%;top:48%;transform:translate(-50%,-50%);display:grid;place-items:center;text-align:center;border:1px solid #8ce7e8aa;background:radial-gradient(circle at 35% 28%,#237e8d,#0b3854 55%,#061a2c);box-shadow:0 0 0 15px #00bfc218,0 0 0 36px #00bfc20c,0 0 85px #00bfc255,inset 0 0 50px #c0ffff22;animation:filmPulse 5s ease-in-out infinite}
+.uie-film-orb strong{display:block;font-size:clamp(35px,5vw,62px);letter-spacing:.12em;color:#b9fbf6}.uie-film-orb span{display:block;color:#e7f5f5;font-size:9px;letter-spacing:.16em}
+.uie-film-orbit{position:absolute;left:64%;top:48%;width:min(48vw,500px);height:min(18vw,180px);transform:translate(-50%,-50%) rotate(-13deg);border:1px solid #8ce7e866;border-radius:50%;box-shadow:0 0 30px #00bfc222;animation:filmOrbit 18s linear infinite}
+.uie-film-orbit.two{width:min(43vw,440px);height:min(23vw,220px);transform:translate(-50%,-50%) rotate(55deg);border-color:#d8c39a77;animation-direction:reverse}
+.uie-film-copy{position:absolute;z-index:3;left:6%;top:50%;transform:translateY(-50%);width:37%;max-width:430px}
+.uie-film-index{color:#d8c39a;font-size:10px;font-weight:800;letter-spacing:.2em}.uie-film-copy h3{font:600 clamp(27px,3.5vw,45px)/1.1 'Playfair Display',serif;margin:12px 0;color:#fff}.uie-film-copy p{font-size:13px;line-height:1.75;color:#cbdde5;max-width:390px}
+.uie-film-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}.uie-film-chips span{border:1px solid #8ce7e855;background:#0a344caa;border-radius:99px;padding:7px 10px;color:#bfe9e7;font-size:9px;font-weight:700}
+.uie-film-panel{position:absolute;z-index:2;right:5%;bottom:9%;width:25%;padding:15px;border:1px solid #8ce7e877;border-radius:14px;background:#09253be8;box-shadow:0 12px 35px #0005;backdrop-filter:blur(12px)}
+.uie-film-panel b{display:block;color:#f1dfbd;font-size:11px;margin-bottom:8px}.uie-film-panel span{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid #ffffff16;color:#d3e4eb;font-size:9px}.uie-film-panel i{width:6px;height:6px;border-radius:50%;background:#00c9c5;box-shadow:0 0 8px #00c9c5}
+.uie-film-controls{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:17px 20px;border:1px solid #397487;border-top:0;border-radius:0 0 18px 18px;background:#061a2b}
+.uie-film-controls .film-nav{display:flex;gap:8px;flex-wrap:wrap}.uie-film-controls button{border:1px solid #527b8b;background:#0b2c45;color:#d7e8ed;border-radius:99px;padding:9px 13px;font:700 10px 'Plus Jakarta Sans',sans-serif;cursor:pointer}.uie-film-controls button[aria-pressed=true]{border-color:#00c5c3;background:#0d5966;color:#fff;box-shadow:0 0 18px #00bfc233}.uie-film-controls .film-play{background:#00bfc2;border-color:#8ce7e8;color:#06273a;padding-inline:18px}.uie-film-note{color:#91aebb;font-size:9px;text-align:right}
+.uie-film-scene{opacity:1;transition:opacity .35s,transform .5s}.uie-film-scene.is-changing{opacity:0;transform:translateY(8px)}
+@keyframes filmPulse{50%{box-shadow:0 0 0 20px #00bfc21c,0 0 0 44px #00bfc20d,0 0 105px #00bfc266,inset 0 0 60px #c0ffff2b}}
+@keyframes filmOrbit{to{transform:translate(-50%,-50%) rotate(347deg)}}
+@media(max-width:700px){.uie-film{padding:48px 0}.uie-film-frame{min-height:580px;aspect-ratio:auto}.uie-film-copy{top:8%;left:7%;width:86%;transform:none}.uie-film-copy h3{font-size:32px}.uie-film-copy p{font-size:12px}.uie-film-orb{width:190px;left:50%;top:66%}.uie-film-orbit{width:300px;height:120px;left:50%;top:66%}.uie-film-orbit.two{width:270px;height:155px;left:50%;top:66%}.uie-film-panel{right:5%;bottom:4%;width:43%;padding:10px}.uie-film-panel b{font-size:9px}.uie-film-panel span{font-size:8px}.uie-film-controls{align-items:flex-start;flex-direction:column}.uie-film-controls .film-nav{display:grid;grid-template-columns:1fr 1fr;width:100%}.uie-film-controls button{font-size:9px}.uie-film-note{text-align:left}}
+@media(prefers-reduced-motion:reduce){.uie-film-orb,.uie-film-orbit{animation:none!important}.uie-film-scene{transition:none}}
+</style>
+
 </head>
 <body>
 <header class="navbar"><div class="container nav-inner">
@@ -146,6 +170,20 @@ footer{background:#071b2c;color:#d0dce4;padding:45px 0 22px}.footer-grid{display
 </div>
 <div class="uie-hero-bottom"><div class="container"><span>CLINICAL INTELLIGENCE</span><i></i><span>TREATMENT PLANNING</span><i></i><span>SPECIALIST COORDINATION</span><i></i><span>OPERATIONAL READINESS</span></div></div>
 </section>
+
+<section class="uie-film" id="uie-film" aria-labelledby="uie-film-title">
+<div class="container">
+<div class="uie-film-head"><div class="kicker">THE UIE EXPERIENCE · 4 CONNECTED SCENES</div><h2 id="uie-film-title">From one patient story to a connected care journey.</h2><p>An original, interactive cinematic walkthrough of how the UIE vision connects clinical understanding with the work that follows.</p></div>
+<div class="uie-film-frame" id="uieFilmFrame">
+<div class="uie-film-orbit"></div><div class="uie-film-orbit two"></div>
+<div class="uie-film-orb"><div><strong>UIE</strong><span>UNIVERSAL INTELLIGENCE<br>ENGINE</span></div></div>
+<div class="uie-film-copy uie-film-scene" id="uieFilmCopy"><div class="uie-film-index" id="uieFilmIndex">SCENE 01 · UNDERSTAND</div><h3 id="uieFilmHeading">Start with the complete patient story.</h3><p id="uieFilmText">Bring together the complaint, dental history, prior treatment, supported images and reports. UIE organises context and highlights information the doctor may want to review.</p><div class="uie-film-chips" id="uieFilmChips"><span>Patient history</span><span>Images &amp; reports</span><span>Clinical context</span></div></div>
+<div class="uie-film-panel uie-film-scene" id="uieFilmPanel"><b id="uieFilmPanelTitle">PATIENT CONTEXT</b><span><i></i><span id="uieFilmRow1">History and complaint</span></span><span><i></i><span id="uieFilmRow2">Supported images</span></span><span><i></i><span id="uieFilmRow3">Doctor review required</span></span></div>
+</div>
+<div class="uie-film-controls"><div class="film-nav" role="group" aria-label="Choose UIE scene"><button type="button" data-scene="0" aria-pressed="true">01 Understand</button><button type="button" data-scene="1" aria-pressed="false">02 Plan</button><button type="button" data-scene="2" aria-pressed="false">03 Coordinate</button><button type="button" data-scene="3" aria-pressed="false">04 Prepare</button></div><button class="film-play" type="button" id="uieFilmPlay">▶ Play walkthrough</button><div class="uie-film-note" id="uieFilmStatus" aria-live="polite">Scene 1 of 4 · Select a scene or play the walkthrough</div></div>
+</div>
+</section>
+
 <section class="intro-band"><div class="container intro-grid"><div><b>One intelligence engine</b><span>Shared reasoning, knowledge and patient context</span></div><div><b>Connected dental workflows</b><span>From clinical review to practice operations</span></div><div><b>Doctor-supervised decisions</b><span>AI support with professional oversight</span></div></div></section>
 <section class="section"><div class="container"><div class="section-head"><div class="kicker">What Oralyn + UIE is made for</div><h2>Understand the patient. Plan the care. Prepare the practice.</h2><p>UIE is not a chatbot bolted onto a dental application. It is intended to connect clinical decision support with the people, products, materials, costs and workflows needed to deliver an approved treatment plan.</p></div>
 <div class="cap-grid">
@@ -228,4 +266,21 @@ footer{background:#071b2c;color:#d0dce4;padding:45px 0 22px}.footer-grid{display
 <script>
 (function(){var b=document.getElementById('menu'),n=document.getElementById('navLinks');if(b&&n){b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',String(o));b.textContent=o?'×':'☰';});n.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){n.classList.remove('open');b.setAttribute('aria-expanded','false');b.textContent='☰';});});}var nodes=document.querySelectorAll('.uie-node'),caption=document.getElementById('uieStageCaption');nodes.forEach(function(node){node.addEventListener('click',function(){nodes.forEach(function(item){item.setAttribute('aria-pressed',String(item===node));});if(caption){caption.innerHTML='<span>'+node.dataset.title+'</span><i></i><span>'+node.dataset.detail+'</span>';}});});})();
 </script>
+
+<script id="uie-cinematic-script">
+(function(){
+var data=[
+{index:'SCENE 01 · UNDERSTAND',title:'Start with the complete patient story.',text:'Bring together the complaint, dental history, prior treatment, supported images and reports. UIE organises context and highlights information the doctor may want to review.',chips:['Patient history','Images & reports','Clinical context'],panel:'PATIENT CONTEXT',rows:['History and complaint','Supported images','Doctor review required']},
+{index:'SCENE 02 · PLAN',title:'Turn clinical context into considered options.',text:'UIE can organise findings, possible treatment pathways, sequencing and clinic-configured estimates into an editable draft for the treating doctor to assess and approve.',chips:['Clinical findings','Treatment options','Draft estimate'],panel:'DOCTOR REVIEW',rows:['Compare care pathways','Check suitability factors','Approval stays with doctor']},
+{index:'SCENE 03 · COORDINATE',title:'Bring the right expertise and resources together.',text:'Where a case may need additional expertise, UIE can connect the doctor’s decision to configured specialist profiles, referral information, product catalogues and supplier records.',chips:['Specialist input','Product catalogue','Vendor information'],panel:'CONNECTED RESOURCES',rows:['Referral consideration','Materials and products','Configured suppliers']},
+{index:'SCENE 04 · PREPARE',title:'Make the approved plan ready for the practice.',text:'After approval, connected workflows can help staff prepare procedure checklists, confirm instruments and materials, check configured stock and track readiness before the visit.',chips:['Procedure checklist','Inventory check','Team readiness'],panel:'PRACTICE READINESS',rows:['Tray and material checklist','Stock availability','Staff task confirmation']}
+];
+var current=0,timer=null,copy=document.getElementById('uieFilmCopy'),panel=document.getElementById('uieFilmPanel'),buttons=document.querySelectorAll('[data-scene]'),play=document.getElementById('uieFilmPlay'),status=document.getElementById('uieFilmStatus');
+function render(i){current=(i+data.length)%data.length;var d=data[current];[copy,panel].forEach(function(el){el.classList.add('is-changing')});window.setTimeout(function(){document.getElementById('uieFilmIndex').textContent=d.index;document.getElementById('uieFilmHeading').textContent=d.title;document.getElementById('uieFilmText').textContent=d.text;document.getElementById('uieFilmChips').innerHTML=d.chips.map(function(x){return '<span>'+x+'</span>'}).join('');document.getElementById('uieFilmPanelTitle').textContent=d.panel;document.getElementById('uieFilmRow1').textContent=d.rows[0];document.getElementById('uieFilmRow2').textContent=d.rows[1];document.getElementById('uieFilmRow3').textContent=d.rows[2];[copy,panel].forEach(function(el){el.classList.remove('is-changing')});buttons.forEach(function(b){b.setAttribute('aria-pressed',String(Number(b.dataset.scene)===current))});status.textContent='Scene '+(current+1)+' of 4 · '+d.index.split('·')[1].trim();},220)}
+function stop(){if(timer){window.clearInterval(timer);timer=null}play.textContent='▶ Play walkthrough'}
+buttons.forEach(function(b){b.addEventListener('click',function(){stop();render(Number(b.dataset.scene))})});
+play.addEventListener('click',function(){if(timer){stop();return}if(current===3)render(0);play.textContent='Ⅱ Pause walkthrough';timer=window.setInterval(function(){if(current===3){stop();return}render(current+1)},4800)});
+})();
+</script>
+
 </body></html>
