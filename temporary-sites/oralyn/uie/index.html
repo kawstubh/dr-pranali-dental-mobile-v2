@@ -595,6 +595,21 @@ buttons.forEach(btn=>btn.addEventListener('click',()=>{const v=data[btn.dataset.
 .uie-domain-card b,.uie-domain-card small{
  text-shadow:0 1px 4px rgba(0,0,0,.72)!important;
 }
+</style><style id="uie-domain-card-natural-images-v7">
+/* Show original domain photography: no blur and no blue/colour tint */
+.uie-domain-card:before{
+ filter:none!important;
+ opacity:1!important;
+ transform:none!important;
+}
+.uie-domain-card:after{
+ background:linear-gradient(90deg,rgba(0,0,0,.42),rgba(0,0,0,.18))!important;
+}
+.uie-domain-card:hover:before{
+ filter:none!important;
+ opacity:1!important;
+ transform:scale(1.015)!important;
+}
 </style></head>
 <body>
 <header class="navbar"><div class="container nav-inner">
