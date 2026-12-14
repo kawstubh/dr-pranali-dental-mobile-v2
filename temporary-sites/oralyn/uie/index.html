@@ -420,7 +420,7 @@ footer{background:#071b2c;color:#d0dce4;padding:45px 0 22px}.footer-grid{display
  </div>
  <p class="readiness-demo-foot">Select a procedure and tick items to see the readiness status update. Staff confirmation remains required.</p>
 </div></div>
-<div><div class="kicker">04 · Vendor and product intelligence</div><h2>Connect a treatment plan to the products it needs.</h2><p>When the doctor approves a plan, Oralyn can connect the required materials to the clinic's product and supplier information.</p><div class="feature-list">
+<div><div class="kicker">04 · Vendor and product intelligence</div><h2>Connect a treatment plan to the products it needs.</h2><p>When the doctor approves a plan, Oralyn can connect the required materials to the clinic's product and supplier information.</p><div class="feature-list vendor-feature-list">
 <div class="feature"><b>Products and materials</b><p>Implant systems, denture materials, crowns and bridges, zirconia and ceramics, endodontic files, surgical kits and consumables.</p></div>
 <div class="feature"><b>Vendor comparison</b><p>Compare configured catalogues, product specifications, recorded prices, availability and delivery information.</p></div>
 <div class="feature"><b>Purchase workflow</b><p>Prepare purchase requests and replenishment suggestions for authorised staff to review.</p></div>
@@ -1107,5 +1107,24 @@ play.addEventListener('click',function(){if(timer){stop();return}if(current===3)
 #procurement .procedure-feature-image.panel-3{background-position:75% 50%!important}
 #procurement .procedure-feature-image.panel-4{background-position:100% 50%!important}
 @media(max-width:600px){#procurement .procedure-feature-image{flex-basis:94px!important;width:94px!important;height:68px!important}}
+</style>
+<style id="uie-vendor-side-by-side-and-washout-v2">
+/* Vendor capabilities are three peer panels, not a vertical list. */
+#procurement .vendor-feature-list{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px!important;margin:18px 0 22px!important}
+#procurement .vendor-feature-list>.feature{min-height:112px!important;padding:18px!important;background:linear-gradient(145deg,#fff,#f4fbfb)!important;border:1px solid #dce9ed!important;border-radius:14px!important}
+#procurement .vendor-feature-list>.feature b{font-size:14px!important;font-weight:800!important}
+#procurement .vendor-feature-list>.feature p{font-size:12px!important;font-weight:600!important;line-height:1.55!important;color:#52687a!important}
+#procurement .procedure-feature{position:relative!important;isolation:isolate!important;min-height:112px!important;padding:18px 22px!important;background:#f8fbfc!important;border:1px solid #dce8ec!important;overflow:hidden!important}
+#procurement .procedure-feature:before{content:"";position:absolute;inset:0;z-index:-1;background-image:var(--procedure-bg);background-size:cover;background-position:center 48%;opacity:.19;filter:saturate(.72);pointer-events:none}
+#procurement .procedure-feature-copy{position:relative;z-index:1;max-width:75%!important}
+#procurement .procedure-feature-copy b{font-size:14px!important;font-weight:800!important;color:#102c50!important}
+#procurement .procedure-feature-copy p{font-size:12px!important;font-weight:600!important;color:#405a70!important}
+#procurement .procedure-feature-image{display:none!important}
+#procurement .procedure-feature:nth-child(1){--procedure-bg:url("data:image/webp;base64,${B64_0}")}
+#procurement .procedure-feature:nth-child(2){--procedure-bg:url("data:image/webp;base64,${B64_1}")}
+#procurement .procedure-feature:nth-child(3){--procedure-bg:url("data:image/webp;base64,${B64_2}")}
+#procurement .procedure-feature:nth-child(4){--procedure-bg:url("data:image/webp;base64,${B64_3}")}
+#procurement .procedure-feature:nth-child(5){--procedure-bg:url("data:image/webp;base64,${B64_4}")}
+@media(max-width:760px){#procurement .vendor-feature-list{grid-template-columns:1fr!important;gap:9px!important}#procurement .vendor-feature-list>.feature{min-height:0!important;padding:14px!important}#procurement .procedure-feature{min-height:96px!important;padding:14px!important}#procurement .procedure-feature-copy{max-width:100%!important}}
 </style>
 </body></html>
