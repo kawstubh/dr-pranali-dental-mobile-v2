@@ -2693,6 +2693,14 @@ header.navbar .nav-actions .btn-gradient{background:#00bfc2!important;color:#082
   header.navbar .navbar-inner>.brand img.brand-logo{max-height:39px!important}
 }
 </style>
+
+<style id="oralyn-hero-declutter">
+/* One clear hero conversion: UIE demo. Keep platform exploration secondary. */
+.ol-hero-inner{padding-bottom:18px!important}
+.ol-hero-actions{margin-bottom:16px!important}
+.ol-hero-stats{margin-top:0!important}
+@media(max-width:850px){.ol-hero-inner{padding-bottom:10px!important}.ol-hero-actions{margin-bottom:8px!important}}
+</style>
 </head>
 <body>
 
@@ -2734,7 +2742,7 @@ header.navbar .nav-actions .btn-gradient{background:#00bfc2!important;color:#082
           </svg>
           +91 70213 79746
         </a>
-        <a href="/demo/" class="btn btn-outline">Try Interactive Demo</a><a href="#demo-enquiry" class="btn btn-outline">Book a Demo</a><a href="https://oralyn-web-portal-spa.onrender.com/" class="btn btn-outline" aria-label="Sign in to the Oralyn Doctor workspace">Doctor Sign In</a>
+        <a href="#demo-enquiry" class="btn btn-outline">Book a Demo</a><a href="https://oralyn-web-portal-spa.onrender.com/" class="btn btn-outline" aria-label="Sign in to the Oralyn Doctor workspace">Doctor Sign In</a>
         <a href="#workspaces" class="btn btn-gradient">Get Started <svg class="inline-icon inline-icon-arrow" viewBox="0 0 18 18" width="18" height="18" aria-hidden="true" focusable="false"><path d="M3 9h11M9 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <button class="mobile-toggle" id="mobileToggle" aria-label="Open menu">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
@@ -2767,12 +2775,6 @@ header.navbar .nav-actions .btn-gradient{background:#00bfc2!important;color:#082
         <a class="ol-float-card ol-practice" href="#features"><b>▥</b><strong>Practice Management</strong><small>Finance · Workflows · Growth</small><i>↗</i></a>
         <div class="ol-platform-base"><span></span></div>
       </div>
-      <form class="ol-question-bar" id="olHeroQuestion">
-        <label for="olHeroPrompt"><span>✧</span><strong>Try UIE — Ask a Practice Question</strong></label>
-        <input id="olHeroPrompt" type="text" placeholder="e.g. How can Oralyn streamline my clinic workflows?" autocomplete="off">
-        <button type="submit" aria-label="Open UIE demo">➤</button>
-        <p id="olHeroQuestionStatus" role="status" aria-live="polite"></p>
-      </form>
     </div>
     <div class="ol-hero-stats"><div class="container ol-stats-grid"><div><b>3 Portals</b><span>Doctor · Assistant · Patient</span></div><div><b>UIE</b><span>Shared intelligence layer</span></div><div><b>One Platform</b><span>Connected practice workflows</span></div><div><b>Doctor-led</b><span>Clinical oversight stays central</span></div></div></div>
   </section>
@@ -3460,8 +3462,6 @@ header.navbar .nav-actions .btn-gradient{background:#00bfc2!important;color:#082
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',initMobileFeatures); else initMobileFeatures();
 })();
-</script><script id="oralyn-live-hero-interactions">
-(function(){var form=document.getElementById("olHeroQuestion"),input=document.getElementById("olHeroPrompt"),status=document.getElementById("olHeroQuestionStatus");if(form&&input){form.addEventListener("submit",function(e){e.preventDefault();var q=input.value.trim();if(!q){input.focus();status.textContent="Please enter a question to open the UIE demo.";status.style.display="block";return;}window.location.href="/demo/?question="+encodeURIComponent(q);});}})();
 </script>
 </body>
 </html>
