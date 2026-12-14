@@ -1138,4 +1138,12 @@ play.addEventListener('click',function(){if(timer){stop();return}if(current===3)
 @media(max-width:850px){#procurement .two-col>div:not(.uie-editorial-visual)>.feature-list{grid-template-columns:1fr!important}}
 @media(max-width:560px){#procurement .procedure-feature{grid-template-columns:104px minmax(0,1fr)!important;min-height:104px!important;gap:11px!important;padding:8px!important}#procurement .procedure-feature-image{width:104px!important;height:104px!important;min-height:104px!important}#procurement .procedure-feature-copy b{font-size:13px!important}#procurement .procedure-feature-copy p{font-size:11px!important}}
 </style>
+<style id="vendor-three-across-final-v4">
+/* Section 04: keep all three information panels in one desktop row. */
+#procurement .vendor-feature-list{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;align-items:stretch!important;gap:12px!important;width:100%!important}
+#procurement .vendor-feature-list>.feature{display:block!important;min-width:0!important;width:auto!important;height:100%!important;min-height:112px!important;padding:16px!important}
+#procurement .vendor-feature-list>.feature b{display:block!important}
+#procurement .vendor-feature-list>.feature p{margin:6px 0 0!important}
+@media(max-width:700px){#procurement .vendor-feature-list{grid-template-columns:1fr!important}}
+</style>
 </body></html>
