@@ -934,4 +934,12 @@ play.addEventListener('click',function(){if(timer){stop();return}if(current===3)
 @media(max-width:800px){.vendor-visuals{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.vendor-visuals{grid-template-columns:1fr;gap:10px}.vendor-visual-card img{height:180px}}
 </style>
+<style id="procurement-visual-no-overlap-v1">
+/* Section 04/05 artwork must scroll with its own content, never overlay adjacent headings */
+#procurement .two-col>.uie-editorial-visual{
+ position:static!important;
+ top:auto!important;
+ align-self:start!important;
+}
+</style>
 </body></html>
