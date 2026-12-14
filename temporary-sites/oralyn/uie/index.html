@@ -432,6 +432,27 @@ footer{background:#071b2c;color:#d0dce4;padding:45px 0 22px}.footer-grid{display
  #procurement .procedure-feature-image{flex-basis:82px!important;width:82px!important;min-width:82px!important;height:68px!important}
 }
 </style>
+<style id="uie-connected-workflow">
+#how-it-works{padding:54px 0!important}
+#how-it-works .section-head{margin:0 auto 24px!important;max-width:790px}
+#how-it-works .section-head h2{font-size:clamp(29px,3.3vw,40px)!important;line-height:1.16!important}
+#how-it-works .section-head p{font-size:13px!important}
+.connected-flow{max-width:1060px;margin:0 auto}
+.connected-flow-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.connected-flow-card{position:relative;min-height:154px;padding:16px 17px;text-align:left;display:flex;flex-direction:column;align-items:flex-start;gap:7px;border:1px solid #31536b;border-radius:15px;background:#102f49;color:#fff;cursor:pointer;transition:border-color .2s,background .2s,transform .2s}
+.connected-flow-card:hover{transform:translateY(-2px);border-color:#69d7d4}
+.connected-flow-card.is-active{background:linear-gradient(145deg,#16465c,#0c354e);border:1.5px solid #00bfc2;box-shadow:0 0 0 3px #00bfc21c,0 12px 28px #0002}
+.connected-flow-number{position:absolute;right:14px;top:12px;color:#9ebbc6;font-size:10px;font-weight:800;letter-spacing:.12em}
+.connected-flow-icon{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:#00bfc222;color:#8ce7e8;font-size:22px;font-weight:700}
+.connected-flow-card b{font-size:15px;font-weight:800;color:#fff}
+.connected-flow-card small{font-size:11px;line-height:1.45;color:#c3d6e0;font-weight:600}
+.connected-flow-detail{margin-top:13px;padding:17px 20px;border:1px solid #31536b;border-radius:14px;background:#0b263d;display:grid;grid-template-columns:.8fr 1.2fr;gap:24px;align-items:center}
+.connected-flow-label{font-size:9px;letter-spacing:.14em;font-weight:800;color:#8ce7e8}
+.connected-flow-detail h3{font:600 21px/1.2 'Playfair Display',serif;color:#fff;margin:5px 0 0}
+.connected-flow-detail p{margin:0;color:#d0e0e7;font-size:12px;line-height:1.65;font-weight:600}
+@media(max-width:700px){#how-it-works{padding:40px 0!important}.connected-flow-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.connected-flow-card{min-height:135px;padding:13px}.connected-flow-card b{font-size:14px}.connected-flow-card small{font-size:10px}.connected-flow-detail{grid-template-columns:1fr;gap:8px;padding:15px}.connected-flow-detail h3{font-size:19px}}
+@media(max-width:380px){.connected-flow-grid{grid-template-columns:1fr}.connected-flow-card{min-height:0}}
+</style>
 </head>
 <body>
 <header class="navbar"><div class="container nav-inner">
@@ -592,12 +613,18 @@ footer{background:#071b2c;color:#d0dce4;padding:45px 0 22px}.footer-grid{display
 <div class="feature procedure-feature"><div class="procedure-feature-copy"><b>Usage reconciliation</b><p>Record actual consumption after the procedure and update inventory when staff confirm it.</p></div><div class="procedure-feature-image panel-4" role="img" aria-label="Dentist reviewing inventory records"></div></div>
 </div></div>
 </div></section>
-<section class="section dark" id="how-it-works"><div class="container"><div class="section-head center"><div class="kicker" style="color:#8ce7e8">One connected workflow</div><h2>From patient context to practice readiness.</h2><p>UIE connects clinical and operational steps so approved decisions can move into coordinated action.</p></div><div class="uie-editorial-visual uie-visual-dark" role="img" aria-label="Four stages linking patient context, treatment planning, specialist coordination and practice readiness"><svg viewBox="0 0 760 220" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="220" rx="20" fill="#0b263d"/><path d="M110 108H650" stroke="#4a9b9e" stroke-width="2" stroke-dasharray="7 8"/><g fill="#123e56" stroke="#6ad7d4"><circle cx="110" cy="108" r="48"/><circle cx="290" cy="108" r="48"/><circle cx="470" cy="108" r="48"/><circle cx="650" cy="108" r="48"/></g><g fill="#a8f0ed" font-size="22" font-weight="700" text-anchor="middle"><text x="110" y="116">01</text><text x="290" y="116">02</text><text x="470" y="116">03</text><text x="650" y="116">04</text></g><g fill="#fff" font-size="12" font-weight="700" text-anchor="middle"><text x="110" y="181">UNDERSTAND</text><text x="290" y="181">PLAN</text><text x="470" y="181">COORDINATE</text><text x="650" y="181">PREPARE</text></g></svg></div><div class="workflow">
-<div class="step"><h3>Understand</h3><p>Bring together records, supported images, reports and patient history.</p></div>
-<div class="step"><h3>Plan</h3><p>Organise findings, options, sequencing and a draft cost estimate for review.</p></div>
-<div class="step"><h3>Coordinate</h3><p>Identify potential specialist input, products, vendors and required materials.</p></div>
-<div class="step"><h3>Prepare and track</h3><p>Prepare trays, reserve stock, assign tasks and reconcile actual usage.</p></div>
-</div></div></section>
+<section class="section dark" id="how-it-works"><div class="container">
+<div class="section-head center"><div class="kicker" style="color:#8ce7e8">One connected workflow</div><h2>From patient context to practice readiness.</h2><p>UIE connects clinical and operational steps so approved decisions can move into coordinated action.</p></div>
+<div class="connected-flow" aria-label="Interactive four-stage Oralyn workflow">
+<div class="connected-flow-grid" role="tablist" aria-label="Workflow stages">
+<button class="connected-flow-card is-active" type="button" role="tab" aria-selected="true" data-flow="0"><span class="connected-flow-number">01</span><span class="connected-flow-icon" aria-hidden="true">◎</span><b>Understand</b><small>Build the patient context</small></button>
+<button class="connected-flow-card" type="button" role="tab" aria-selected="false" data-flow="1"><span class="connected-flow-number">02</span><span class="connected-flow-icon" aria-hidden="true">⌁</span><b>Plan</b><small>Shape an approved care plan</small></button>
+<button class="connected-flow-card" type="button" role="tab" aria-selected="false" data-flow="2"><span class="connected-flow-number">03</span><span class="connected-flow-icon" aria-hidden="true">⇄</span><b>Coordinate</b><small>Connect people and resources</small></button>
+<button class="connected-flow-card" type="button" role="tab" aria-selected="false" data-flow="3"><span class="connected-flow-number">04</span><span class="connected-flow-icon" aria-hidden="true">✓</span><b>Prepare &amp; track</b><small>Make the practice ready</small></button>
+</div>
+<div class="connected-flow-detail" aria-live="polite"><div><span class="connected-flow-label">STAGE 01 · PATIENT CONTEXT</span><h3 id="connected-flow-title">Understand the patient story.</h3></div><p id="connected-flow-copy">Bring together available records, supported images, reports and patient history in one organised clinical view for the treating doctor to review.</p></div>
+</div>
+</div></section>
 <section class="section soft" id="architecture"><div class="container"><div class="section-head center"><div class="kicker">Shared intelligence architecture</div><h2>One engine. Domain-specific clinical intelligence.</h2><p>UIE is conceived as a shared intelligence core with specialist adapters, rather than a separate chatbot built into every application.</p></div>
 <div class="uie-editorial-visual uie-visual-dark" role="img" aria-label="UIE shared core connected to dental and future specialty adapters"><svg viewBox="0 0 760 250" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="250" rx="20" fill="#0a2137"/><rect x="230" y="18" width="300" height="65" rx="14" fill="#16465d" stroke="#65d6d2"/><text x="380" y="46" text-anchor="middle" fill="#fff" font-size="17" font-weight="700">UNIVERSAL INTELLIGENCE ENGINE</text><text x="380" y="65" text-anchor="middle" fill="#a9dfe0" font-size="10">Reasoning · Knowledge · Context</text><path d="M380 83V120M100 120H660M100 120V148M287 120V148M473 120V148M660 120V148" stroke="#69d4d1" stroke-width="2" fill="none"/><g fill="#123d55" stroke="#4b8e9d"><rect x="35" y="148" width="130" height="65" rx="12"/><rect x="222" y="148" width="130" height="65" rx="12"/><rect x="408" y="148" width="130" height="65" rx="12"/><rect x="595" y="148" width="130" height="65" rx="12"/></g><g fill="#fff" font-size="12" font-weight="700" text-anchor="middle"><text x="100" y="177">DENTAL</text><text x="287" y="177">MEDICAL</text><text x="473" y="177">SPECIALTY</text><text x="660" y="177">FUTURE</text></g><g fill="#b8d7df" font-size="9" text-anchor="middle"><text x="100" y="194">Oralyn first</text><text x="287" y="194">Validated</text><text x="473" y="194">Adapters</text><text x="660" y="194">Domains</text></g></svg></div>
 <div class="architecture"><div class="arch-core"><b>Universal Intelligence Engine</b><span>Shared reasoning · Knowledge · Context · Orchestration</span></div><div class="arch-arrow">↓</div><div class="adapter-grid">
@@ -1348,4 +1375,21 @@ play.addEventListener('click',function(){if(timer){stop();return}if(current===3)
  #procurement .container.two-col>div:nth-child(3)>.procedure-feature-grid{grid-template-columns:1fr!important}
 }
 </style>
+<script id="uie-connected-workflow-interaction">
+(function(){
+ const root=document.querySelector('#how-it-works'); if(!root)return;
+ const stages=[
+  {label:'STAGE 01 · PATIENT CONTEXT',title:'Understand the patient story.',copy:'Bring together available records, supported images, reports and patient history in one organised clinical view for the treating doctor to review.'},
+  {label:'STAGE 02 · TREATMENT PLANNING',title:'Shape a considered care plan.',copy:'Organise clinical findings, possible options, sequencing and an indicative cost view. The treating doctor reviews and approves the plan.'},
+  {label:'STAGE 03 · COORDINATION',title:'Connect the people and resources.',copy:'Link approved next steps to specialist review, configured suppliers, required products and the staff responsible for coordination.'},
+  {label:'STAGE 04 · PRACTICE READINESS',title:'Prepare, confirm and track.',copy:'Turn the approved procedure into readiness tasks: tray checks, materials, stock reservation, team assignments and post-procedure usage confirmation.'}
+ ];
+ const buttons=[...root.querySelectorAll('[data-flow]')],label=root.querySelector('.connected-flow-label'),title=root.querySelector('#connected-flow-title'),copy=root.querySelector('#connected-flow-copy');
+ buttons.forEach((button)=>button.addEventListener('click',()=>{
+  const index=Number(button.dataset.flow),stage=stages[index]; if(!stage)return;
+  buttons.forEach((item,i)=>{const active=i===index;item.classList.toggle('is-active',active);item.setAttribute('aria-selected',String(active));});
+  label.textContent=stage.label;title.textContent=stage.title;copy.textContent=stage.copy;
+ }));
+})();
+</script>
 </body></html>
