@@ -588,7 +588,7 @@ async function captureAssistantAdminGate() {
     }
     fontResults.assistantLogin = await navigate(
       "/assistant/",
-      "Clinic Assistant",
+      "CLINIC ASSISTANT PORTAL",
       "assistant-login"
     );
     accessibilityResults.assistantKeyboardFocus = await verifyKeyboardFocus();
