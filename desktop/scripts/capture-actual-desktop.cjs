@@ -607,13 +607,13 @@ async function captureAssistantAdminGate() {
     );
     if (!switchedToPatient) throw new Error("Doctor-to-public-patient portal link was not found.");
     await waitFor(() => evaluate(
-      'location.pathname === "/patient/home/" && document.body.innerText.includes("Your smile, your care.")'
+      'location.pathname === "/patient/booking/" && document.body.innerText.includes("Request an appointment")'
     ));
 
-    // The public patient route must survive a hard reload without patient login.
+    // The public patient booking route must survive a hard reload without patient login.
     await send("Page.reload", { ignoreCache: true });
     await waitFor(() => evaluate(
-      'location.pathname === "/patient/home/" && document.body.innerText.includes("Your smile, your care.")'
+      'location.pathname === "/patient/booking/" && document.body.innerText.includes("Request an appointment")'
     ));
     await evaluate("history.back()");
     await waitFor(() => evaluate(
@@ -621,9 +621,9 @@ async function captureAssistantAdminGate() {
     ));
     await evaluate("history.forward()");
     await waitFor(() => evaluate(
-      'location.pathname === "/patient/home/" && document.body.innerText.includes("Your smile, your care.")'
+      'location.pathname === "/patient/booking/" && document.body.innerText.includes("Request an appointment")'
     ));
-    fontResults.patientHome = await captureCurrent("Your smile, your care.", "patient-home");
+    fontResults.patientHome = await captureCurrent("Request an appointment", "patient-booking");
 
     await send("Page.navigate", { url: baseUrl + "/patient/login" });
     await waitFor(() => evaluate(
