@@ -695,7 +695,29 @@ buttons.forEach(btn=>btn.addEventListener('click',()=>{const v=data[btn.dataset.
  font-weight:800!important;
 }
 .uie-shared-architecture .uie-engine-copy p{font-weight:700!important}
-</style></head>
+</style><style id="uie-roadmap-compact-v1">
+/* Transparent product journey — compact spacing pass; preserve existing visual design */
+#roadmap.section{padding:42px 0!important}
+#roadmap .section-head{max-width:860px;margin-bottom:16px!important}
+#roadmap .section-head h2{font-size:clamp(29px,3.4vw,40px)!important;line-height:1.15!important;margin:5px 0 7px!important}
+#roadmap .section-head p{font-size:14px!important;line-height:1.55!important}
+#roadmap .uie-editorial-visual{margin:16px 0 18px!important;border-radius:18px!important;box-shadow:0 14px 34px #102c5010!important}
+#roadmap .roadmap{gap:10px!important}
+#roadmap .road{padding:13px 15px!important;gap:11px!important;border-radius:12px!important}
+#roadmap .road strong{font-size:13px!important;font-weight:800!important}
+#roadmap .road b{font-size:13px!important;line-height:1.4!important}
+#roadmap .road p{font-size:12px!important;line-height:1.5!important;margin:3px 0 0!important}
+@media(max-width:700px){
+ #roadmap.section{padding:32px 0!important}
+ #roadmap .section-head{margin-bottom:13px!important}
+ #roadmap .section-head h2{font-size:clamp(26px,6vw,32px)!important}
+ #roadmap .uie-editorial-visual{margin:14px 0 16px!important;border-radius:14px!important}
+ #roadmap .roadmap{gap:9px!important}
+ #roadmap .road{padding:12px 13px!important}
+}
+</style>
+
+</head>
 <body>
 <header class="navbar"><div class="container nav-inner">
 <a class="brand" href="/" aria-label="Oralyn home"><img src="/assets/oralyn-approved-master.png" alt="Oralyn logo"></a>
