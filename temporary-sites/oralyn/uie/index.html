@@ -406,6 +406,11 @@ footer{background:#071b2c;color:#d0dce4;padding:45px 0 22px}.footer-grid{display
 <div class="feature"><b>Products and materials</b><p>Implant systems, denture materials, crowns and bridges, zirconia and ceramics, endodontic files, surgical kits and consumables.</p></div>
 <div class="feature"><b>Vendor comparison</b><p>Compare configured catalogues, product specifications, recorded prices, availability and delivery information.</p></div>
 <div class="feature"><b>Purchase workflow</b><p>Prepare purchase requests and replenishment suggestions for authorised staff to review.</p></div>
+</div>
+<div class="vendor-visuals" aria-label="Vendor and product intelligence examples">
+<article class="vendor-visual-card"><img src="https://smithsterling.com/wp-content/uploads/2018/12/Restorations-Over-Implants-600x600.jpg" alt="Dental implant abutments and ceramic crown restorations" loading="lazy"><div><b>Products &amp; materials</b><span>Implant components, crowns and restorative materials.</span></div></article>
+<article class="vendor-visual-card"><img src="https://www.dentag.com/images/nuovo-catalogo-dentag.jpg" alt="Dental instrument supplier catalogue showing product specifications" loading="lazy"><div><b>Supplier catalogues</b><span>Review product ranges, specifications and supplier information.</span></div></article>
+<article class="vendor-visual-card"><img src="https://clinicalsupplycompany.com/cdn/shop/articles/8a4afac53284cc65ebc8c601b90ebd1043449f13_1296x.jpg?v=1765911582" alt="Organised dental supplies and inventory shelves" loading="lazy"><div><b>Stock &amp; replenishment</b><span>Visualise organised supplies and replenishment needs.</span></div></article>
 </div></div>
 <div><div class="kicker">05 · Procedure and inventory intelligence</div><h2>Prepare the practice before the patient enters the chair.</h2><p>For an approved RCT, surgical or implant procedure, UIE is designed to generate a patient-linked readiness checklist.</p><div class="feature-list">
 <div class="feature"><b>Procedure tray</b><p>Instrument and tray checklist appropriate to the configured procedure protocol.</p></div>
@@ -918,5 +923,15 @@ play.addEventListener('click',function(){if(timer){stop();return}if(current===3)
 #specialists .specialist-directory-card p{font-size:11px!important;line-height:1.5!important}
 @media(max-width:900px){#specialists .specialist-directory-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(max-width:600px){#specialists .specialist-directory-grid{grid-template-columns:1fr!important;gap:9px!important}#specialists .specialist-directory-head{align-items:flex-start!important}}
+</style>
+<style id="vendor-product-visuals-v1">
+.vendor-visuals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.vendor-visual-card{min-width:0;overflow:hidden;border:1px solid #d8e8ef;border-radius:16px;background:#fff;box-shadow:0 8px 22px rgba(16,44,80,.07)}
+.vendor-visual-card img{display:block;width:100%;height:155px;object-fit:cover;background:#eef6f8}
+.vendor-visual-card>div{padding:13px 15px 15px}
+.vendor-visual-card b{display:block;color:#102c50;font-size:14px;font-weight:800;line-height:1.35}
+.vendor-visual-card span{display:block;margin-top:5px;color:#506a7e;font-size:11px;font-weight:600;line-height:1.5}
+@media(max-width:800px){.vendor-visuals{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.vendor-visuals{grid-template-columns:1fr;gap:10px}.vendor-visual-card img{height:180px}}
 </style>
 </body></html>
