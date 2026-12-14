@@ -278,6 +278,86 @@ footer{background:#071b2c;color:#d0dce4;padding:45px 0 22px}.footer-grid{display
 @media(max-width:900px){.uie-hero-premium{min-height:0!important}.uie-hero-layout{grid-template-columns:1fr!important;padding:56px 0 36px!important;gap:0!important}.uie-hero-stage{min-height:410px!important;max-width:650px!important;margin:0 auto;width:100%}.uie-hero-content h1{font-size:clamp(48px,7vw,66px)!important}}
 @media(max-width:600px){.uie-hero-layout{padding:38px 0 24px!important}.uie-hero-content h1{font-size:clamp(42px,10vw,50px)!important}.uie-hero-lead{font-size:13px!important}.uie-hero-stage{min-height:315px!important}.uie-stage-core{width:145px;height:145px}.uie-stage-core strong{font-size:34px}.uie-stage-ring{width:235px;height:235px}.ring-two{width:285px;height:285px}.ring-three{width:195px;height:195px}.uie-node{width:44%;min-height:48px;padding:7px 6px;gap:5px}.uie-node b{font-size:7px}.uie-node small{font-size:6px}.uie-node-icon{width:24px;height:24px;flex-basis:24px}.uie-stage-caption{font-size:6px;max-width:95%;bottom:0}.uie-hero-proof{margin-top:20px}}
 </style>
+<style id="uie-two-sections-horizontal-final">
+/* 04 Vendor intelligence: three feature panels across, with three supporting image cards across */
+#procurement .vendor-feature-list,
+.vendor-feature-list{
+ display:grid!important;
+ grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ gap:14px!important;
+ width:100%!important;
+ align-items:stretch!important;
+}
+#procurement .vendor-feature-list>.feature,
+.vendor-feature-list>.feature{
+ display:block!important;
+ width:auto!important;
+ min-width:0!important;
+ min-height:116px!important;
+ margin:0!important;
+ padding:16px!important;
+}
+.vendor-visuals{
+ display:grid!important;
+ grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ gap:14px!important;
+ width:100%!important;
+ margin-top:14px!important;
+}
+.vendor-visual-card{min-width:0!important;width:auto!important;margin:0!important}
+.vendor-visual-card img{width:100%!important;height:112px!important;object-fit:cover!important;display:block!important}
+.vendor-visual-card>div{padding:10px 12px!important}
+
+/* 05 Procedure intelligence: five cards in one desktop row; image sits to the right of copy */
+#procurement .procedure-feature-grid,
+.procedure-feature-grid{
+ display:grid!important;
+ grid-template-columns:repeat(5,minmax(0,1fr))!important;
+ gap:12px!important;
+ width:100%!important;
+ align-items:stretch!important;
+}
+#procurement .procedure-feature-grid>.procedure-feature,
+.procedure-feature-grid>.procedure-feature{
+ display:flex!important;
+ flex-direction:row!important;
+ align-items:center!important;
+ justify-content:space-between!important;
+ gap:8px!important;
+ width:auto!important;
+ min-width:0!important;
+ min-height:142px!important;
+ margin:0!important;
+ padding:12px!important;
+}
+.procedure-feature-grid .procedure-feature-copy{flex:1 1 auto!important;min-width:0!important}
+.procedure-feature-grid .procedure-feature-copy b{display:block!important;font-size:13px!important;line-height:1.3!important;font-weight:800!important}
+.procedure-feature-grid .procedure-feature-copy p{font-size:11px!important;line-height:1.4!important;margin:6px 0 0!important}
+#procurement .procedure-feature-grid .procedure-feature-image,
+.procedure-feature-grid .procedure-feature-image{
+ display:block!important;
+ flex:0 0 72px!important;
+ width:72px!important;
+ height:88px!important;
+ min-width:72px!important;
+ margin:0!important;
+ border-radius:9px!important;
+ background-size:cover!important;
+ background-position:center!important;
+}
+@media(max-width:900px){
+ #procurement .vendor-feature-list,.vendor-feature-list,
+ .vendor-visuals{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #procurement .procedure-feature-grid,.procedure-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:560px){
+ #procurement .vendor-feature-list,.vendor-feature-list,
+ .vendor-visuals{grid-template-columns:1fr!important}
+ #procurement .procedure-feature-grid,.procedure-feature-grid{grid-template-columns:1fr!important}
+ #procurement .procedure-feature-grid>.procedure-feature,
+ .procedure-feature-grid>.procedure-feature{min-height:120px!important}
+}
+</style>
 </head>
 <body>
 <header class="navbar"><div class="container nav-inner">
