@@ -521,7 +521,51 @@ const buttons=[...root.querySelectorAll('[data-domain]')],k=root.querySelector('
 buttons.forEach(btn=>btn.addEventListener('click',()=>{const v=data[btn.dataset.domain];if(!v)return;buttons.forEach(b=>{const active=b===btn;b.classList.toggle('selected',active);b.setAttribute('aria-selected',String(active))});k.textContent=v.k;t.textContent=v.t;c.textContent=v.c;p.replaceChildren(...v.p.map(label=>{const el=document.createElement('span');el.textContent=label;return el}))}));
 })();
 </script>
-</head>
+<style id="uie-shared-architecture-compact-v3">
+/* Compact architecture section: reduce whitespace and improve legibility */
+.uie-shared-architecture{padding:34px 0!important}
+.uie-shared-architecture .section-head{margin-bottom:16px!important}
+.uie-shared-architecture .section-head h2{margin:6px 0 8px!important;font-size:clamp(27px,3vw,36px)!important}
+.uie-shared-architecture .section-head p{font-size:14px!important;line-height:1.55!important}
+.uie-architecture-shell{padding:16px!important;border-radius:16px!important}
+.uie-engine-row{padding:13px 17px!important;gap:13px!important}
+.uie-engine-mark{width:48px!important;height:48px!important;flex-basis:48px!important;border-radius:12px!important}
+.uie-engine-mark span{font-size:17px!important}
+.uie-engine-copy h3{font-size:22px!important;margin:2px 0!important}
+.uie-engine-copy p{font-size:12px!important;line-height:1.4!important}
+.uie-engine-status{font-size:9px!important}
+.uie-architecture-connector{height:30px!important}
+.uie-domain-grid{gap:9px!important}
+.uie-domain-card{min-height:128px!important;padding:12px 13px!important;gap:5px!important}
+.uie-domain-index{display:none!important}
+.uie-domain-icon{width:27px!important;height:27px!important;font-size:17px!important}
+.uie-domain-card b{font-size:14px!important}
+.uie-domain-card small{font-size:11px!important;line-height:1.4!important;min-height:0!important}
+.uie-domain-card em{font-size:10px!important}
+.uie-domain-detail{margin-top:10px!important;padding:13px 16px!important;gap:15px!important}
+.uie-domain-detail h3{font-size:20px!important;margin:3px 0 5px!important}
+.uie-domain-detail p{font-size:12px!important;line-height:1.5!important}
+.uie-domain-capabilities{gap:6px!important}
+.uie-domain-capabilities span{font-size:10px!important;padding:6px 8px!important}
+.uie-shared-services{margin-top:10px!important;padding:11px 14px!important;gap:10px!important}
+.uie-shared-services>span{font-size:9px!important}
+.uie-shared-services b{font-size:10px!important;padding:5px 8px!important}
+.uie-architecture-footnote{font-size:10px!important;margin-top:9px!important}
+@media(max-width:760px){
+ .uie-shared-architecture{padding:28px 0!important}
+ .uie-architecture-shell{padding:11px!important}
+ .uie-engine-row{padding:12px!important}
+ .uie-engine-copy h3{font-size:20px!important}
+ .uie-engine-status{margin-left:60px!important}
+ .uie-domain-card{min-height:122px!important}
+ .uie-domain-detail{padding:12px!important}
+ .uie-shared-services>div{margin-top:7px!important}
+}
+@media(max-width:390px){
+ .uie-domain-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .uie-domain-card{min-height:130px!important}
+}
+</style></head>
 <body>
 <header class="navbar"><div class="container nav-inner">
 <a class="brand" href="/" aria-label="Oralyn home"><img src="/assets/oralyn-approved-master.png" alt="Oralyn logo"></a>
