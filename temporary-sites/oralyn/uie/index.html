@@ -1244,4 +1244,23 @@ play.addEventListener('click',function(){if(timer){stop();return}if(current===3)
  #procurement .two-col>div:not(.uie-editorial-visual)>.feature-list:not(.vendor-feature-list){grid-template-columns:1fr!important}
 }
 </style>
+<style id="procedure-card-readable-type-v8">
+/* Improve readability in Section 05 procedure cards. */
+#procurement .procedure-feature-copy b{
+ font-size:15px!important;
+ line-height:1.4!important;
+ font-weight:800!important;
+ letter-spacing:-.01em!important;
+}
+#procurement .procedure-feature-copy p{
+ font-size:13px!important;
+ line-height:1.55!important;
+ font-weight:650!important;
+ color:#344f67!important;
+}
+@media(max-width:700px){
+ #procurement .procedure-feature-copy b{font-size:14px!important}
+ #procurement .procedure-feature-copy p{font-size:12px!important;line-height:1.5!important}
+}
+</style>
 </body></html>
