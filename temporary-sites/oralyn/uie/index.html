@@ -29,6 +29,45 @@ footer{background:#071b2c;color:#d0dce4;padding:45px 0 22px}.footer-grid{display
 @media(max-width:900px){.nav-links{gap:12px}.nav-links a{font-size:11px}.nav-actions .btn-outline:first-child{display:none}.hero-grid{gap:25px}.cap-grid{grid-template-columns:repeat(2,1fr)}.workflow{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:700px){.container{width:min(100% - 32px,var(--max))}.nav-inner{height:65px}.brand img{width:143px;height:48px}.menu{display:block}.nav-links{display:none;position:absolute;top:65px;left:0;right:0;padding:12px 22px 18px;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 12px 20px #0001}.nav-links.open{display:grid;gap:0}.nav-links li{padding:10px 0;border-bottom:1px solid #edf1f4}.nav-actions .btn{display:none}.hero{padding:55px 0 42px}.hero-grid{grid-template-columns:1fr;gap:10px}.hero h1{font-size:43px}.hero p{font-size:13px}.hero-visual{min-height:285px}.core{width:175px;height:175px}.core b{font-size:36px}.orbit-label{font-size:9px;padding:8px}.orbit-label span{font-size:8px}.l1,.l3{left:0}.l2,.l4{right:0}.intro-grid{grid-template-columns:1fr}.intro-grid div{padding:15px 0;border-right:0;border-bottom:1px solid var(--line)}.section{padding:53px 0}.cap-grid,.two-col,.specialty-grid,.safety,.roadmap{grid-template-columns:1fr}.workflow{grid-template-columns:1fr 1fr}.adapter-grid{grid-template-columns:repeat(2,1fr)}.data-table th,.data-table td{padding:10px;font-size:10px}.cta{padding:25px;display:block}.cta .btn{margin-top:18px}.footer-grid{grid-template-columns:1fr 1fr}.footer-grid>div:first-child{grid-column:1/-1}.footer-bottom{display:grid}}
 @media(max-width:390px){.hero h1{font-size:37px}.workflow{grid-template-columns:1fr}.hero-visual{min-height:250px}.orbit-label{max-width:125px}}
+
+/* Section 1: compact, image-led interactive walkthrough */
+.uie-film{padding:38px 0!important}
+.uie-film-head{margin-bottom:18px!important;max-width:820px}
+.uie-film-head h2{font-size:clamp(25px,2.8vw,34px)!important;line-height:1.2!important;margin:7px 0!important}
+.uie-film-head p{font-size:12px!important;margin:6px auto!important;max-width:680px}
+.uie-film-frame{min-height:0!important;height:390px!important;aspect-ratio:auto!important;max-height:none!important;border-radius:16px!important}
+.uie-film-copy{left:4%!important;top:50%!important;transform:translateY(-50%)!important;width:37%!important;max-width:390px!important}
+.uie-film-copy h3{font-size:clamp(21px,2.2vw,29px)!important;line-height:1.18!important;margin:9px 0!important}
+.uie-film-copy p{font-size:11px!important;line-height:1.6!important}
+.uie-film-chips{gap:6px!important;margin-top:12px!important}
+.uie-film-chips span{font-size:9px!important;padding:6px 9px!important}
+.uie-film-art{position:absolute;z-index:2;right:2.5%;top:50%;transform:translateY(-50%);width:55%;max-width:650px;filter:drop-shadow(0 18px 28px #0005);transition:opacity .3s,transform .4s}
+.uie-film-art svg{display:block;width:100%;height:auto;max-height:350px}
+.uie-film-panel{right:4%!important;bottom:5%!important;width:27%!important;padding:10px 12px!important;opacity:.96}
+.uie-film-panel b{font-size:9px!important;margin-bottom:4px!important}
+.uie-film-panel span{font-size:8px!important;padding:4px 0!important}
+.uie-film-orb,.uie-film-orbit{display:none!important}
+.uie-film-controls{padding:11px 14px!important;gap:10px!important;flex-wrap:wrap}
+.uie-film-controls button{font-size:9px!important;padding:8px 11px!important}
+.uie-film-note{font-size:9px!important}
+@media(max-width:760px){
+ .uie-film{padding:30px 0!important}
+ .uie-film-frame{height:auto!important;min-height:0!important;padding:18px 14px 14px;display:flex;flex-direction:column;gap:12px}
+ .uie-film-copy{position:relative!important;inset:auto!important;transform:none!important;width:100%!important;max-width:none!important;order:0}
+ .uie-film-copy h3{font-size:23px!important}
+ .uie-film-art{position:relative!important;inset:auto!important;transform:none!important;width:100%!important;max-width:520px;margin:0 auto;order:1}
+ .uie-film-art svg{max-height:260px}
+ .uie-film-panel{position:relative!important;inset:auto!important;width:100%!important;order:2}
+ .uie-film-controls{align-items:stretch!important}
+ .uie-film-controls .film-nav{display:grid!important;grid-template-columns:1fr 1fr!important;width:100%!important}
+ .uie-film-controls .film-play{align-self:flex-start}
+}
+@media(min-width:761px) and (max-width:1000px){
+ .uie-film-frame{height:360px!important}
+ .uie-film-copy{width:39%!important}
+ .uie-film-art{width:53%!important}
+}
+
 </style>
 
 <style id="uie-premium-hero">
@@ -221,7 +260,20 @@ footer{background:#071b2c;color:#d0dce4;padding:45px 0 22px}.footer-grid{display
 <div class="container">
 <div class="uie-film-head"><div class="kicker">THE UIE EXPERIENCE · 4 CONNECTED SCENES</div><h2 id="uie-film-title">From one patient story to a connected care journey.</h2><p>An original, interactive cinematic walkthrough of how the UIE vision connects clinical understanding with the work that follows.</p></div>
 <div class="uie-film-frame" id="uieFilmFrame">
-<div class="uie-film-orbit"></div><div class="uie-film-orbit two"></div>
+<div class="uie-film-orbit"></div><div class="uie-film-orbit two"></div><div class="uie-film-art" id="uieFilmArt" aria-label="Illustration of the current UIE workflow">
+<svg viewBox="0 0 620 430" role="img" aria-label="Patient record with dental imaging and clinical context" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="artbg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#174d67"/><stop offset="1" stop-color="#071d32"/></linearGradient><linearGradient id="artteal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#65e1dc"/><stop offset="1" stop-color="#159ba5"/></linearGradient></defs>
+<rect x="28" y="22" width="564" height="386" rx="24" fill="url(#artbg)" stroke="#6bd8d5" stroke-opacity=".5"/>
+<rect x="52" y="46" width="516" height="38" rx="10" fill="#ffffff" fill-opacity=".08"/><circle cx="72" cy="65" r="5" fill="#00bfc2"/><text x="88" y="70" fill="#e9ffff" font-size="12" font-family="Arial" font-weight="700">PATIENT OVERVIEW</text><text x="534" y="70" fill="#b7d8df" font-size="10" text-anchor="end" font-family="Arial">UIE WORKSPACE</text>
+<rect x="52" y="104" width="205" height="278" rx="15" fill="#0b2942" stroke="#8ce7e8" stroke-opacity=".35"/>
+<circle cx="92" cy="146" r="22" fill="#1d6577"/><circle cx="92" cy="139" r="8" fill="#d8c39a"/><path d="M76 161q16-20 32 0" fill="#d8c39a"/>
+<text x="126" y="140" fill="#fff" font-size="13" font-family="Arial" font-weight="700">Patient record</text><text x="126" y="158" fill="#9ec5cf" font-size="10" font-family="Arial">Clinical context</text>
+<rect x="70" y="188" width="169" height="1" fill="#ffffff" fill-opacity=".16"/><text x="72" y="211" fill="#8ce7e8" font-size="9" font-family="Arial">REVIEW ITEMS</text>
+<g font-family="Arial" font-size="10" fill="#d8e9ed"><rect x="72" y="226" width="10" height="10" rx="3" fill="#00bfc2"/><text x="91" y="235">Chief complaint</text><rect x="72" y="256" width="10" height="10" rx="3" fill="#00bfc2"/><text x="91" y="265">Dental history</text><rect x="72" y="286" width="10" height="10" rx="3" fill="#00bfc2"/><text x="91" y="295">Images &amp; reports</text><rect x="72" y="316" width="10" height="10" rx="3" fill="#00bfc2"/><text x="91" y="325">Doctor review</text></g>
+<rect x="278" y="104" width="290" height="170" rx="15" fill="#071a2b" stroke="#8ce7e8" stroke-opacity=".35"/><text x="296" y="127" fill="#d8c39a" font-size="10" font-family="Arial" font-weight="700">ILLUSTRATIVE DENTAL IMAGE VIEW</text>
+<rect x="296" y="140" width="254" height="116" rx="9" fill="#17384d"/><path d="M355 160c-16 0-25 14-22 31 3 16 11 18 12 38 1 9 11 12 15 2l10-25 10 25c4 10 14 7 15-2 1-20 9-22 12-38 3-17-6-31-22-31-9 0-12 6-15 6s-6-6-15-6z" fill="#d4e4df" fill-opacity=".88" stroke="#f4ffff" stroke-width="2"/><path d="M445 160c-16 0-25 14-22 31 3 16 11 18 12 38 1 9 11 12 15 2l10-25 10 25c4 10 14 7 15-2 1-20 9-22 12-38 3-17-6-31-22-31-9 0-12 6-15 6s-6-6-15-6z" fill="#9bb8c4" fill-opacity=".65" stroke="#d9f5f3" stroke-width="2"/>
+<rect x="278" y="292" width="290" height="90" rx="15" fill="#0b2942" stroke="#8ce7e8" stroke-opacity=".35"/><text x="296" y="316" fill="#8ce7e8" font-size="10" font-family="Arial" font-weight="700">CONTEXT SUMMARY</text><rect x="296" y="330" width="220" height="7" rx="4" fill="#d9f4f1" fill-opacity=".65"/><rect x="296" y="346" width="185" height="7" rx="4" fill="#d9f4f1" fill-opacity=".35"/><rect x="296" y="362" width="130" height="7" rx="4" fill="#d8c39a" fill-opacity=".75"/>
+</svg></div>
 <div class="uie-film-orb"><div><strong>UIE</strong><span>UNIVERSAL INTELLIGENCE<br>ENGINE</span></div></div>
 <div class="uie-film-copy uie-film-scene" id="uieFilmCopy"><div class="uie-film-index" id="uieFilmIndex">SCENE 01 · UNDERSTAND</div><h3 id="uieFilmHeading">Start with the complete patient story.</h3><p id="uieFilmText">Bring together the complaint, dental history, prior treatment, supported images and reports. UIE organises context and highlights information the doctor may want to review.</p><div class="uie-film-chips" id="uieFilmChips"><span>Patient history</span><span>Images &amp; reports</span><span>Clinical context</span></div></div>
 <div class="uie-film-panel uie-film-scene" id="uieFilmPanel"><b id="uieFilmPanelTitle">PATIENT CONTEXT</b><span><i></i><span id="uieFilmRow1">History and complaint</span></span><span><i></i><span id="uieFilmRow2">Supported images</span></span><span><i></i><span id="uieFilmRow3">Doctor review required</span></span></div>
@@ -325,7 +377,7 @@ var data=[
 {index:'SCENE 04 · PREPARE',title:'Make the approved plan ready for the practice.',text:'After approval, connected workflows can help staff prepare procedure checklists, confirm instruments and materials, check configured stock and track readiness before the visit.',chips:['Procedure checklist','Inventory check','Team readiness'],panel:'PRACTICE READINESS',rows:['Tray and material checklist','Stock availability','Staff task confirmation']}
 ];
 var current=0,timer=null,copy=document.getElementById('uieFilmCopy'),panel=document.getElementById('uieFilmPanel'),buttons=document.querySelectorAll('[data-scene]'),play=document.getElementById('uieFilmPlay'),status=document.getElementById('uieFilmStatus');
-function render(i){current=(i+data.length)%data.length;var d=data[current];[copy,panel].forEach(function(el){el.classList.add('is-changing')});window.setTimeout(function(){document.getElementById('uieFilmIndex').textContent=d.index;document.getElementById('uieFilmHeading').textContent=d.title;document.getElementById('uieFilmText').textContent=d.text;document.getElementById('uieFilmChips').innerHTML=d.chips.map(function(x){return '<span>'+x+'</span>'}).join('');document.getElementById('uieFilmPanelTitle').textContent=d.panel;document.getElementById('uieFilmRow1').textContent=d.rows[0];document.getElementById('uieFilmRow2').textContent=d.rows[1];document.getElementById('uieFilmRow3').textContent=d.rows[2];[copy,panel].forEach(function(el){el.classList.remove('is-changing')});buttons.forEach(function(b){b.setAttribute('aria-pressed',String(Number(b.dataset.scene)===current))});status.textContent='Scene '+(current+1)+' of 4 · '+d.index.split('·')[1].trim();},220)}
+function render(i){current=(i+data.length)%data.length;var d=data[current];[copy,panel].forEach(function(el){el.classList.add('is-changing')});window.setTimeout(function(){document.getElementById('uieFilmIndex').textContent=d.index;document.getElementById('uieFilmHeading').textContent=d.title;document.getElementById('uieFilmText').textContent=d.text;document.getElementById('uieFilmChips').innerHTML=d.chips.map(function(x){return '<span>'+x+'</span>'}).join('');document.getElementById('uieFilmPanelTitle').textContent=d.panel;document.getElementById('uieFilmArt').style.opacity='.15';document.getElementById('uieFilmArt').style.transform='translateY(-50%) translateY(7px)';document.getElementById('uieFilmRow1').textContent=d.rows[0];document.getElementById('uieFilmRow2').textContent=d.rows[1];document.getElementById('uieFilmRow3').textContent=d.rows[2];document.getElementById('uieFilmArt').style.opacity='1';document.getElementById('uieFilmArt').style.transform='';[copy,panel].forEach(function(el){el.classList.remove('is-changing')});buttons.forEach(function(b){b.setAttribute('aria-pressed',String(Number(b.dataset.scene)===current))});status.textContent='Scene '+(current+1)+' of 4 · '+d.index.split('·')[1].trim();},220)}
 function stop(){if(timer){window.clearInterval(timer);timer=null}play.textContent='▶ Play walkthrough'}
 buttons.forEach(function(b){b.addEventListener('click',function(){stop();render(Number(b.dataset.scene))})});
 play.addEventListener('click',function(){if(timer){stop();return}if(current===3)render(0);play.textContent='Ⅱ Pause walkthrough';timer=window.setInterval(function(){if(current===3){stop();return}render(current+1)},4800)});
