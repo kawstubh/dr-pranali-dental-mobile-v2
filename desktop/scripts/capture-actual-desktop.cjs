@@ -47,7 +47,13 @@ async function waitFor(fn, timeoutMs = 30000) {
     } catch {}
     await sleep(250);
   }
-  throw new Error("Timed out waiting for " + baseUrl);
+  let lastState = "unavailable";
+  try {
+    lastState = await evaluate("JSON.stringify({href: location.href, path: location.pathname, title: document.title, text: (document.body?.innerText || '').slice(0, 500)})");
+  } catch (error) {
+    lastState = String(error?.message || error);
+  }
+  throw new Error("Timed out waiting for " + baseUrl + "; browser state: " + lastState);
 }
 
 function send(method, params = {}) {
@@ -588,7 +594,7 @@ async function captureAssistantAdminGate() {
     }
     fontResults.assistantLogin = await navigate(
       "/assistant/",
-      "Clinic Assistant",
+      "CLINIC ASSISTANT PORTAL",
       "assistant-login"
     );
     accessibilityResults.assistantKeyboardFocus = await verifyKeyboardFocus();
@@ -597,17 +603,17 @@ async function captureAssistantAdminGate() {
       'location.pathname === "/doctor/dashboard" && document.body.innerText.includes("Sign in with your clinic-issued email and password")'
     ));
     const switchedToPatient = await evaluate(
-      "(() => { const button = [...document.querySelectorAll('button')].find((item) => (item.innerText || '').trim().includes('Patient services & appointment requests')); if (!button) return false; button.click(); return true; })()"
+      "(() => { const button = document.querySelector('button.oralyn-patient-link'); if (!button || !(button.innerText || '').includes('Book an appointment')) return false; button.click(); return true; })()"
     );
     if (!switchedToPatient) throw new Error("Doctor-to-public-patient portal link was not found.");
     await waitFor(() => evaluate(
-      'location.pathname === "/patient/home/" && document.body.innerText.includes("Your smile, your care.")'
+      'location.pathname === "/patient/booking/" && document.body.innerText.includes("Request an appointment")'
     ));
 
-    // The public patient route must survive a hard reload without patient login.
+    // The public patient booking route must survive a hard reload without patient login.
     await send("Page.reload", { ignoreCache: true });
     await waitFor(() => evaluate(
-      'location.pathname === "/patient/home/" && document.body.innerText.includes("Your smile, your care.")'
+      'location.pathname === "/patient/booking/" && document.body.innerText.includes("Request an appointment")'
     ));
     await evaluate("history.back()");
     await waitFor(() => evaluate(
@@ -615,9 +621,9 @@ async function captureAssistantAdminGate() {
     ));
     await evaluate("history.forward()");
     await waitFor(() => evaluate(
-      'location.pathname === "/patient/home/" && document.body.innerText.includes("Your smile, your care.")'
+      'location.pathname === "/patient/booking/" && document.body.innerText.includes("Request an appointment")'
     ));
-    fontResults.patientHome = await captureCurrent("Your smile, your care.", "patient-home");
+    fontResults.patientHome = await captureCurrent("Request an appointment", "patient-booking");
 
     await send("Page.navigate", { url: baseUrl + "/patient/login" });
     await waitFor(() => evaluate(
