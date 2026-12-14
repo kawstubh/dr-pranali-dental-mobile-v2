@@ -81,7 +81,7 @@ jobs:
           }
           trap cleanup_preview EXIT
           READY=0
-          for attempt in $(seq 1 40); do
+          for attempt in $(seq 1 90); do
             if curl --fail --silent --max-time 2 http://127.0.0.1:4176/ >/dev/null; then
               READY=1
               break
