@@ -2015,4 +2015,8 @@ play.addEventListener('click',function(){if(timer){stop();return}if(current===3)
 }
 </style>
 
+
+<script id="uie-mobile-route">
+(function(){if(window.matchMedia('(max-width: 760px)').matches && !window.location.pathname.startsWith('/uie/mobile/')){window.location.replace('/uie/mobile/')}})();
+</script>
 </body></html>
