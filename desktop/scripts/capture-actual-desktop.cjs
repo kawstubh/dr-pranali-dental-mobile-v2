@@ -592,9 +592,9 @@ async function captureAssistantAdminGate() {
       "assistant-login"
     );
     accessibilityResults.assistantKeyboardFocus = await verifyKeyboardFocus();
-    await send("Page.navigate", { url: baseUrl + "/doctor/dashboard" });
+    await send("Page.navigate", { url: baseUrl + "/" });
     await waitFor(() => evaluate(
-      'location.pathname === "/doctor/dashboard" && document.body.innerText.includes("Sign in with your clinic-issued email and password")'
+      'location.pathname === "/" && document.body.innerText.includes("Sign in with your clinic-issued email and password")'
     ));
     const switchedToPatient = await evaluate(
       "(() => { const button = document.querySelector('button.oralyn-patient-link'); if (!button || !(button.innerText || '').includes('Book an appointment')) return false; button.click(); return true; })()"
@@ -611,7 +611,7 @@ async function captureAssistantAdminGate() {
     ));
     await evaluate("history.back()");
     await waitFor(() => evaluate(
-      'location.pathname === "/doctor/dashboard" && document.body.innerText.includes("Sign in with your clinic-issued email and password")'
+      'location.pathname === "/" && document.body.innerText.includes("Sign in with your clinic-issued email and password")'
     ));
     await evaluate("history.forward()");
     await waitFor(() => evaluate(
