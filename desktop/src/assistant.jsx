@@ -505,7 +505,7 @@ export default function AssistantApp() {
   return (
     <main className="assistant-shell">
       <header className="assistant-topbar">
-        <div className="assistant-brand"><img src="/oralyn-app-icon.png" alt="Oralyn app icon" /><span>ORALYN · RECEPTION WORKSPACE</span></div>
+        <div className="assistant-brand"><img className="portal-full-logo" src="/oralyn-approved-master.png" alt="Oralyn — Complete Dental Care Platform" /><span>RECEPTION WORKSPACE</span></div>
         <div className="assistant-user"><div><b>{user.email}</b><small>Clinic Assistant · {user.clinic_id}</small></div><button className="assistant-icon-button" onClick={signOut} aria-label="Sign out"><LogOut size={18} /></button></div>
       </header>
       <div className="assistant-content">
