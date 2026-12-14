@@ -577,10 +577,10 @@ async function captureAssistantAdminGate() {
     accessibilityResults.reducedMotion = await verifyReducedMotion();
     const approvedLogoAssets = await evaluate(`(() => {
       const wordmark = document.querySelector(".oralyn-vector-brand img");
-      const appIcon = document.querySelector(".oralyn-app-squircle img");
+      const appIcon = document.querySelector('link[rel="icon"][href="/oralyn-app-icon.png"]');
       return {
         wordmark: Boolean(wordmark && wordmark.complete && wordmark.naturalWidth > 0 && wordmark.getAttribute("src") === "/oralyn-approved-master.png"),
-        appIcon: Boolean(appIcon && appIcon.complete && appIcon.naturalWidth > 0 && appIcon.getAttribute("src") === "/oralyn-app-icon.png")
+        appIcon: Boolean(appIcon && appIcon.href === location.origin + "/oralyn-app-icon.png")
       };
     })()`);
     if (!approvedLogoAssets.wordmark || !approvedLogoAssets.appIcon) {
