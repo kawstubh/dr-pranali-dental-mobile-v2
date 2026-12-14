@@ -15,7 +15,10 @@ export default defineConfig({
   },
   preview: {
     host: "0.0.0.0",
-    allowedHosts: ["oralyn-web-portal-spa.onrender.com"],
+    allowedHosts: [
+      "oralyn-web-portal-spa.onrender.com",
+      "doctor.oralyn.co.in",
+    ],
     headers: {
       "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
       "X-Content-Type-Options": "nosniff",
