@@ -1869,4 +1869,99 @@ play.addEventListener('click',function(){if(timer){stop();return}if(current===3)
  }));
 })();
 </script>
+<style id="uie-mobile-first-layout-fix">
+/* Dedicated UIE mobile experience: readable, single-column clinical storytelling. */
+@media (max-width:700px) {
+  #uie-page, #uie-page * {min-width:0}
+  #uie-page {overflow-x:clip}
+  #uie-page .container {width:calc(100% - 32px)!important;max-width:560px!important}
+  #uie-page .nav-inner {height:64px!important;gap:10px!important}
+  #uie-page .nav-links.open {z-index:1205!important;background:#fff!important}
+  #uie-page .nav-links a {color:#102c50!important;font-size:14px!important;font-weight:750!important}
+  #uie-page .nav-actions {display:none!important}
+  #uie-page .hero {padding:38px 0 30px!important}
+  #uie-page .hero-grid {grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+  #uie-page .hero h1 {font-size:clamp(36px,10vw,46px)!important;line-height:1.08!important}
+  #uie-page .hero p {font-size:14px!important;line-height:1.65!important}
+  #uie-page .hero-visual {width:100%!important;min-height:300px!important;overflow:hidden}
+  #uie-page .core {width:150px!important;height:150px!important}
+  #uie-page .core b {font-size:34px!important}
+  #uie-page .orbit-label {max-width:44%!important;padding:8px!important;font-size:9px!important;overflow-wrap:anywhere}
+  #uie-page .orbit-label span {font-size:8px!important}
+  #uie-page .section {padding:38px 0!important}
+  #uie-page .section h2 {font-size:clamp(26px,7.5vw,32px)!important;line-height:1.18!important}
+  #uie-page .section-head {margin-bottom:20px!important}
+  #uie-page .section-head p,
+  #uie-page .section p {font-size:13px!important;line-height:1.65!important}
+  #uie-page .intro-grid {grid-template-columns:1fr!important}
+  #uie-page .intro-grid div {padding:13px 0!important;border-right:0!important}
+  #uie-page .cap-grid {grid-template-columns:1fr!important;gap:12px!important}
+  #uie-page .cap {padding:17px!important}
+  #uie-page .cap h3 {font-size:19px!important}
+  #uie-page .cap p {font-size:13px!important;line-height:1.55!important}
+  #uie-page .two-col,
+  #uie-page .safety,
+  #uie-page .roadmap {grid-template-columns:minmax(0,1fr)!important;gap:16px!important}
+  #uie-page .workflow {grid-template-columns:1fr!important;gap:10px!important}
+  #uie-page .step {padding:16px!important}
+  #uie-page .step h3 {font-size:15px!important}
+  #uie-page .step p {font-size:12px!important;line-height:1.55!important}
+  #uie-page .specialty-grid {grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  #uie-page .adapter-grid {grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  #uie-page .adapter {padding:13px 10px!important}
+  #uie-page .adapter b {font-size:12px!important}
+  #uie-page .adapter span {font-size:10px!important}
+  #uie-page .data-table {display:block!important;width:100%!important;max-width:100%!important;overflow-x:auto!important;-webkit-overflow-scrolling:touch!important}
+  #uie-page .data-table th,#uie-page .data-table td {min-width:135px!important;padding:10px!important;font-size:12px!important;line-height:1.5!important}
+  #uie-page .cta {padding:22px!important;display:block!important}
+  #uie-page .cta h2 {font-size:26px!important}
+  #uie-page .footer-grid {grid-template-columns:1fr!important;gap:18px!important}
+  #uie-page .footer-grid>div:first-child {grid-column:auto!important}
+  #uie-page .footer-bottom {display:grid!important;gap:8px!important}
+  #uie-page .uie-film-frame {min-height:540px!important;aspect-ratio:auto!important}
+  #uie-page .uie-film-copy {top:6%!important;left:6%!important;width:88%!important}
+  #uie-page .uie-film-copy h3 {font-size:26px!important;line-height:1.15!important}
+  #uie-page .uie-film-copy p {font-size:12px!important;line-height:1.55!important}
+  #uie-page .uie-film-panel {right:4%!important;bottom:4%!important;width:48%!important}
+  #uie-page .uie-film-controls {align-items:stretch!important;flex-direction:column!important}
+  #uie-page .uie-film-controls .film-nav {display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;width:100%!important}
+  #uie-page .uie-film-controls button {font-size:11px!important;padding:10px!important}
+  #uie-page .uie-domain-grid {grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+  #uie-page .uie-domain-card {padding:12px!important}
+  #uie-page .uie-domain-card b {font-size:12px!important}
+  #uie-page .uie-domain-card small {font-size:10px!important;line-height:1.45!important}
+  #uie-page .uie-domain-detail {grid-template-columns:1fr!important;gap:12px!important;padding:14px!important}
+  #uie-page .uie-visual-showcase {grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+  #uie-page .journey-track {grid-template-columns:repeat(5,128px)!important;overflow-x:auto!important}
+  #uie-page .journey-output {grid-template-columns:1fr!important}
+  #uie-page .vendor-visuals {grid-template-columns:1fr!important}
+  #uie-page .procedure-feature-grid {display:grid!important;grid-template-columns:1fr!important;grid-auto-flow:row!important;overflow:visible!important}
+  #uie-page .procedure-feature-grid>.procedure-feature {width:100%!important;min-height:0!important}
+  #uie-page #procurement .container.two-col>div:nth-child(2)>.vendor-feature-list,
+  #uie-page #procurement .container.two-col>div:nth-child(3)>.procedure-feature-grid {grid-template-columns:1fr!important;grid-auto-flow:row!important}
+  #uie-page .readiness-demo-body {grid-template-columns:1fr!important}
+  #uie-page .readiness-checklist label {font-size:12px!important;line-height:1.45!important}
+  #uie-page .uie-hero-layout {grid-template-columns:1fr!important;padding:32px 0 20px!important;gap:0!important}
+  #uie-page .uie-hero-content h1 {font-size:clamp(40px,10vw,48px)!important}
+  #uie-page .uie-hero-lead {font-size:13px!important}
+  #uie-page .uie-hero-stage {min-height:300px!important}
+  #uie-page .uie-node b {font-size:9px!important}
+  #uie-page .uie-node small {font-size:8px!important}
+  #uie-page .uie-stage-caption {font-size:7px!important}
+  #uie-page .uie-hero-proof span {font-size:9px!important}
+  #uie-page .uie-hero-bottom span {font-size:8px!important}
+  #uie-page .specialist-network-stage {grid-template-columns:1fr!important}
+  #uie-page .specialist-network-canvas {max-width:100%!important;grid-template-columns:minmax(0,1fr) 88px minmax(0,1fr)!important}
+  #uie-page .specialist-node b {font-size:9px!important}
+  #uie-page .specialist-node small {font-size:8px!important}
+}
+@media(max-width:380px) {
+  #uie-page .container {width:calc(100% - 24px)!important}
+  #uie-page .specialty-grid,#uie-page .adapter-grid,#uie-page .uie-domain-grid {grid-template-columns:1fr!important}
+  #uie-page .hero-visual {min-height:270px!important}
+  #uie-page .orbit-label {max-width:42%!important;font-size:8px!important}
+  #uie-page .uie-node b {font-size:8px!important}
+}
+</style>
+
 </body></html>
