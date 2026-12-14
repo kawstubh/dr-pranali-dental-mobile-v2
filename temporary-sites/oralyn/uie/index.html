@@ -468,6 +468,59 @@ footer{background:#071b2c;color:#d0dce4;padding:45px 0 22px}.footer-grid{display
 .journey-demo-note{font-size:10px;line-height:1.5;color:#90aab8;text-align:center;margin:12px 0 0}
 @media(max-width:700px){#how-it-works{padding:40px 0!important}.journey-track{grid-template-columns:repeat(5,128px);overflow-x:auto;padding:4px 2px 10px;scroll-snap-type:x mandatory}.journey-node{scroll-snap-align:center}.journey-track:before{left:60px;right:60px}.journey-output{grid-template-columns:1fr;gap:8px;padding:15px}.journey-case{padding:14px}.journey-case-main b{font-size:13px}}
 </style>
+<style id="uie-shared-architecture-v2">
+.uie-shared-architecture{padding:58px 0!important}
+.uie-shared-architecture .section-head{margin-bottom:25px!important;max-width:800px}
+.uie-shared-architecture .section-head h2{font-size:clamp(29px,3.4vw,42px)!important}
+.uie-shared-architecture .section-head p{font-size:13px!important;line-height:1.75}
+.uie-architecture-shell{max-width:1040px;margin:0 auto;background:#fff;border:1px solid #dfe9ed;border-radius:22px;padding:24px;box-shadow:0 18px 48px #102c500d}
+.uie-engine-row{display:flex;align-items:center;gap:18px;padding:19px 22px;border-radius:16px;background:linear-gradient(110deg,#081e34,#123d58 68%,#0b5360);color:#fff}
+.uie-engine-mark{width:62px;height:62px;flex:0 0 62px;display:grid;place-items:center;border:1px solid #70d9d5;border-radius:17px;background:#00bfc21a;box-shadow:inset 0 0 25px #00bfc21b}
+.uie-engine-mark span{font-size:19px;font-weight:800;letter-spacing:.06em;color:#a9f2ef}
+.uie-engine-copy{min-width:0;flex:1}
+.uie-architecture-label{font-size:9px;font-weight:800;letter-spacing:.16em;color:#a6e6e3}
+.uie-engine-copy h3{margin:4px 0!important;color:#fff!important;font:600 25px 'Playfair Display',serif!important}
+.uie-engine-copy p{margin:0!important;color:#d2e4e9;font-size:11px}
+.uie-engine-status{white-space:nowrap;color:#bde9e6;font-size:8px;font-weight:800;letter-spacing:.1em}
+.uie-engine-status i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#00d1c7;margin-right:7px;box-shadow:0 0 9px #00d1c7}
+.uie-architecture-connector{height:46px;display:flex;align-items:center;justify-content:center;gap:12px;color:#168f92}
+.uie-architecture-connector span{height:1px;width:90px;background:#b8d9dc}
+.uie-architecture-connector small{font-size:9px;letter-spacing:.16em;font-weight:800}
+.uie-domain-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
+.uie-domain-card{position:relative;min-width:0;text-align:left;display:flex;flex-direction:column;align-items:flex-start;gap:7px;padding:15px;border:1px solid #dfe8ed;border-radius:13px;background:#fff;color:#17334a;cursor:pointer;transition:border-color .2s,background .2s,transform .2s;min-height:160px;font-family:inherit}
+.uie-domain-card:hover{transform:translateY(-2px);border-color:#82c9c9}
+.uie-domain-card.selected{border-color:#00aeb2;background:linear-gradient(145deg,#f0fbfa,#fff);box-shadow:0 0 0 2px #00bfc21a}
+.uie-domain-index{font-size:8px;font-weight:800;letter-spacing:.12em;color:#78909d}
+.uie-domain-icon{width:30px;height:30px;display:grid;place-items:center;border-radius:9px;background:#e8f7f6;color:#078e91;font-size:19px;font-weight:700}
+.uie-domain-card b{font-size:13px;color:#102c50}
+.uie-domain-card small{font-size:10px;line-height:1.45;color:#627789;min-height:29px}
+.uie-domain-card em{margin-top:auto;font-style:normal;font-size:9px;font-weight:800;color:#078e91}
+.uie-domain-detail{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:center;margin-top:14px;padding:19px 21px;border:1px solid #dce8eb;border-radius:14px;background:#f7faf9}
+.uie-domain-detail>div:first-child>span{font-size:9px;font-weight:800;letter-spacing:.13em;color:#078e91}
+.uie-domain-detail h3{font:600 21px 'Playfair Display',serif;color:#102c50;margin:5px 0}
+.uie-domain-detail p{font-size:11px;line-height:1.65;color:#526a7c;margin:0}
+.uie-domain-capabilities{display:flex;flex-wrap:wrap;gap:7px;align-content:center}
+.uie-domain-capabilities span{padding:7px 9px;border-radius:7px;background:#e8f3f3;color:#28556a;font-size:9px;font-weight:700}
+.uie-shared-services{margin-top:14px;padding:14px 17px;border-radius:12px;background:#f0f5f7;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.uie-shared-services>span{font-size:8px;letter-spacing:.13em;font-weight:800;color:#6b8290}
+.uie-shared-services>div{display:flex;flex-wrap:wrap;gap:7px}
+.uie-shared-services b{font-size:9px;color:#163d56;padding:6px 9px;border:1px solid #d5e2e7;border-radius:6px;background:#fff}
+.uie-architecture-footnote{max-width:900px;margin:13px auto 0!important;text-align:center;font-size:9px!important;line-height:1.6;color:#718391}
+@media(max-width:760px){.uie-shared-architecture{padding:42px 0!important}.uie-architecture-shell{padding:14px;border-radius:17px}.uie-engine-row{padding:15px;gap:12px;flex-wrap:wrap}.uie-engine-mark{width:48px;height:48px;flex-basis:48px}.uie-engine-copy h3{font-size:21px!important}.uie-engine-copy p{font-size:10px}.uie-engine-status{margin-left:60px}.uie-domain-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.uie-domain-card{min-height:152px;padding:12px}.uie-domain-detail{grid-template-columns:1fr;gap:12px;padding:15px}.uie-shared-services{display:block}.uie-shared-services>div{margin-top:9px}}
+@media(max-width:390px){.uie-domain-grid{grid-template-columns:1fr}.uie-domain-card{min-height:130px}.uie-engine-copy h3{font-size:19px!important}}
+</style>
+<script id="uie-domain-adapter-interaction-v1">
+(()=>{const root=document.querySelector('#architecture');if(!root||root.dataset.adapterBound)return;root.dataset.adapterBound='1';
+const data={
+dental:{k:'DOMAIN ADAPTER · ORALYN',t:'Dental context, powered by one shared engine.',c:'The dental adapter shapes shared intelligence around dental terminology, patient context, treatment planning and clinic operations. The treating dentist remains responsible for clinical review and approval.',p:['Dental knowledge context','Treatment workflow mapping','Doctor-led review','Practice operations']},
+medical:{k:'DOMAIN ADAPTER · FUTURE MEDICAL PRODUCTS',t:'Medical workflows with their own validated context.',c:'A medical adapter would apply the relevant specialty knowledge, terminology, workflow rules and permissions while reusing common engine services. It requires separate clinical design and validation before use.',p:['Specialty knowledge','Medical terminology','Workflow configuration','Clinical validation required']},
+specialty:{k:'DOMAIN ADAPTER · SPECIALTY CARE',t:'Focused intelligence for defined clinical disciplines.',c:'Specialty adapters can encode the context and structured workflows of a particular discipline. Their scope, evidence sources and safety controls must be defined for that intended use.',p:['Defined scope','Specialty protocols','Evidence controls','Professional oversight']},
+future:{k:'DOMAIN ADAPTER · EXTENSIBLE PLATFORM',t:'A reusable foundation for new care domains.',c:'New domains can be added through explicit adapters rather than duplicating the shared core. Each expansion remains subject to data governance, integration readiness and domain-specific validation.',p:['Reusable core','Independent adapter','Access controls','Readiness review']}
+};
+const buttons=[...root.querySelectorAll('[data-domain]')],k=root.querySelector('#uie-domain-kicker'),t=root.querySelector('#uie-domain-title'),c=root.querySelector('#uie-domain-copy'),p=root.querySelector('#uie-domain-capabilities');
+buttons.forEach(btn=>btn.addEventListener('click',()=>{const v=data[btn.dataset.domain];if(!v)return;buttons.forEach(b=>{const active=b===btn;b.classList.toggle('selected',active);b.setAttribute('aria-selected',String(active))});k.textContent=v.k;t.textContent=v.t;c.textContent=v.c;p.replaceChildren(...v.p.map(label=>{const el=document.createElement('span');el.textContent=label;return el}))}));
+})();
+</script>
 </head>
 <body>
 <header class="navbar"><div class="container nav-inner">
@@ -652,11 +705,33 @@ footer{background:#071b2c;color:#d0dce4;padding:45px 0 22px}.footer-grid{display
 <p class="journey-demo-note">Illustrative workflow only. Actual task creation, inventory updates and integrations depend on configured Oralyn modules and clinic processes.</p>
 </div>
 </div></section>
-<section class="section soft" id="architecture"><div class="container"><div class="section-head center"><div class="kicker">Shared intelligence architecture</div><h2>One engine. Domain-specific clinical intelligence.</h2><p>UIE is conceived as a shared intelligence core with specialist adapters, rather than a separate chatbot built into every application.</p></div>
-<div class="uie-editorial-visual uie-visual-dark" role="img" aria-label="UIE shared core connected to dental and future specialty adapters"><svg viewBox="0 0 760 250" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="250" rx="20" fill="#0a2137"/><rect x="230" y="18" width="300" height="65" rx="14" fill="#16465d" stroke="#65d6d2"/><text x="380" y="46" text-anchor="middle" fill="#fff" font-size="17" font-weight="700">UNIVERSAL INTELLIGENCE ENGINE</text><text x="380" y="65" text-anchor="middle" fill="#a9dfe0" font-size="10">Reasoning · Knowledge · Context</text><path d="M380 83V120M100 120H660M100 120V148M287 120V148M473 120V148M660 120V148" stroke="#69d4d1" stroke-width="2" fill="none"/><g fill="#123d55" stroke="#4b8e9d"><rect x="35" y="148" width="130" height="65" rx="12"/><rect x="222" y="148" width="130" height="65" rx="12"/><rect x="408" y="148" width="130" height="65" rx="12"/><rect x="595" y="148" width="130" height="65" rx="12"/></g><g fill="#fff" font-size="12" font-weight="700" text-anchor="middle"><text x="100" y="177">DENTAL</text><text x="287" y="177">MEDICAL</text><text x="473" y="177">SPECIALTY</text><text x="660" y="177">FUTURE</text></g><g fill="#b8d7df" font-size="9" text-anchor="middle"><text x="100" y="194">Oralyn first</text><text x="287" y="194">Validated</text><text x="473" y="194">Adapters</text><text x="660" y="194">Domains</text></g></svg></div>
-<div class="architecture"><div class="arch-core"><b>Universal Intelligence Engine</b><span>Shared reasoning · Knowledge · Context · Orchestration</span></div><div class="arch-arrow">↓</div><div class="adapter-grid">
-<div class="adapter"><b>Dental adapter</b><span>Oralyn · First domain</span></div><div class="adapter"><b>Medical adapters</b><span>Future medical domains</span></div><div class="adapter"><b>Specialty adapters</b><span>Validated clinical workflows</span></div><div class="adapter"><b>Future adapters</b><span>Additional healthcare services</span></div>
-</div><div class="arch-arrow">↓</div><div class="arch-core"><b>Connected operational intelligence</b><span>Patient records · Imaging · Treatment · Referrals · Vendors · Inventory · Finance · Workflows</span></div></div>
+<section class="section soft uie-shared-architecture" id="architecture">
+<div class="container">
+ <div class="section-head center">
+  <div class="kicker">Shared intelligence architecture</div>
+  <h2>One engine. Domain-specific clinical intelligence.</h2>
+  <p>A common intelligence foundation can serve multiple healthcare products. Each domain adapter supplies its own clinical language, workflows, rules and safeguards—without rebuilding the engine.</p>
+ </div>
+ <div class="uie-architecture-shell">
+  <div class="uie-engine-row">
+   <div class="uie-engine-mark"><span>UIE</span></div>
+   <div class="uie-engine-copy"><span class="uie-architecture-label">SHARED INTELLIGENCE CORE</span><h3>Universal Intelligence Engine</h3><p>Reusable reasoning · Knowledge retrieval · Context management · Orchestration</p></div>
+   <div class="uie-engine-status"><i></i> ONE SHARED FOUNDATION</div>
+  </div>
+  <div class="uie-architecture-connector"><span></span><small>DOMAIN ADAPTERS</small><span></span></div>
+  <div class="uie-domain-grid" role="tablist" aria-label="Explore domain adapters">
+   <button class="uie-domain-card selected" type="button" role="tab" aria-selected="true" data-domain="dental"><span class="uie-domain-index">01 / FIRST DOMAIN</span><span class="uie-domain-icon">✳</span><b>Dental intelligence</b><small>Oralyn · Clinical and practice workflows</small><em>Explore adapter ↗</em></button>
+   <button class="uie-domain-card" type="button" role="tab" aria-selected="false" data-domain="medical"><span class="uie-domain-index">02 / FUTURE DOMAIN</span><span class="uie-domain-icon">＋</span><b>Medical intelligence</b><small>Domain-specific medical applications</small><em>Explore adapter ↗</em></button>
+   <button class="uie-domain-card" type="button" role="tab" aria-selected="false" data-domain="specialty"><span class="uie-domain-index">03 / SPECIALTY</span><span class="uie-domain-icon">⌘</span><b>Specialty intelligence</b><small>Focused, validated clinical workflows</small><em>Explore adapter ↗</em></button>
+   <button class="uie-domain-card" type="button" role="tab" aria-selected="false" data-domain="future"><span class="uie-domain-index">04 / EXTENSIBLE</span><span class="uie-domain-icon">＋</span><b>New care domains</b><small>Additional healthcare services</small><em>Explore adapter ↗</em></button>
+  </div>
+  <div class="uie-domain-detail" aria-live="polite">
+   <div><span id="uie-domain-kicker">DOMAIN ADAPTER · ORALYN</span><h3 id="uie-domain-title">Dental context, powered by one shared engine.</h3><p id="uie-domain-copy">The dental adapter shapes shared intelligence around dental terminology, patient context, treatment planning and clinic operations. The treating dentist remains responsible for clinical review and approval.</p></div>
+   <div class="uie-domain-capabilities" id="uie-domain-capabilities"><span>Dental knowledge context</span><span>Treatment workflow mapping</span><span>Doctor-led review</span><span>Practice operations</span></div>
+  </div>
+  <div class="uie-shared-services"><span>SHARED SERVICES ACROSS DOMAINS</span><div><b>Knowledge</b><b>Reasoning</b><b>Context</b><b>Governance</b><b>Auditability</b></div></div>
+ </div>
+ <p class="uie-architecture-footnote">Architecture concept, not a claim that every adapter or integration is currently deployed. Each domain requires its own clinical validation, permissions, data controls and workflow configuration.</p>
 </div></section>
 <section class="section" id="safety"><div class="container"><div class="section-head"><div class="kicker">Clinical responsibility</div><h2>Intelligence that supports the clinician—not replaces them.</h2><p>Healthcare decisions require professional judgement, validated evidence, appropriate governance and patient-specific assessment.</p></div><div class="uie-editorial-visual" role="img" aria-label="Clinical governance shield representing doctor oversight and safe AI use"><svg viewBox="0 0 760 220" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="220" rx="20" fill="#f5f8f5"/><path d="M380 28l92 34v52c0 42-38 69-92 88-54-19-92-46-92-88V62z" fill="#102c50"/><path d="M380 47l72 27v40c0 31-29 53-72 69-43-16-72-38-72-69V74z" fill="#164b60"/><path d="M347 111l23 23 45-51" fill="none" stroke="#9ce9e4" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><g fill="#102c50" font-size="14" font-weight="700"><text x="90" y="92">DOCTOR IN CONTROL</text><text x="520" y="92">VALIDATED WORKFLOWS</text></g><g fill="#687f8d" font-size="11"><text x="90" y="115">Review · verify · approve</text><text x="520" y="115">Evidence · governance · audit</text></g><path d="M220 105H275M485 105H540" stroke="#a4c7ca" stroke-width="2" stroke-dasharray="5 6"/></svg></div><div class="safety">
 <article><h3>What UIE is intended to do</h3><ul><li>Organise patient information and surface relevant observations.</li><li>Present possible considerations and treatment alternatives for review.</li><li>Connect approved plans to specialists, materials, costs and workflows.</li><li>Make uncertainty, missing information and source context visible.</li></ul></article>
