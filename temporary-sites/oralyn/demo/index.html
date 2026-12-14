@@ -55,11 +55,125 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
  .stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
  .main *{min-width:0}
 }
-</style><style id="oralyn-demo-mobile-tabs-final">@media(max-width:800px){.hero h1{font-size:30px!important;white-space:normal!important;overflow-wrap:anywhere!important}.hero h1 br{display:block}.tabs{display:flex!important;flex-wrap:wrap!important;width:100%!important;min-width:0!important;gap:6px!important}.tab{flex:1 1 calc(33.333% - 6px)!important;width:auto!important;max-width:calc(33.333% - 4px)!important;min-width:0!important;white-space:normal!important;overflow-wrap:anywhere!important;padding:8px 3px!important;font-size:8px!important}.frame,.wrap,.app,.main{width:100%!important;max-width:100%!important;min-width:0!important}}</style></head><body>
+</style><style id="oralyn-demo-mobile-tabs-final">@media(max-width:800px){.hero h1{font-size:30px!important;white-space:normal!important;overflow-wrap:anywhere!important}.hero h1 br{display:block}.tabs{display:flex!important;flex-wrap:wrap!important;width:100%!important;min-width:0!important;gap:6px!important}.tab{flex:1 1 calc(33.333% - 6px)!important;width:auto!important;max-width:calc(33.333% - 4px)!important;min-width:0!important;white-space:normal!important;overflow-wrap:anywhere!important;padding:8px 3px!important;font-size:8px!important}.frame,.wrap,.app,.main{width:100%!important;max-width:100%!important;min-width:0!important}}</style>
+<style id="oralyn-live-uie-styles">
+.uie-live{max-width:1160px;margin:0 auto;padding:0 18px 54px}
+.uie-card{background:#fff;border:1px solid #dce8ed;border-radius:18px;overflow:hidden;box-shadow:0 18px 50px #102c5014}
+.uie-head{padding:24px 26px;background:linear-gradient(115deg,#102c50,#174568);color:#fff}
+.uie-eyebrow{font-size:10px;letter-spacing:.16em;font-weight:800;color:#75e2dc}
+.uie-head h2{font:700 clamp(24px,3vw,34px)/1.15 "Playfair Display",serif;margin:8px 0}
+.uie-head p{max-width:760px;color:#e0edf3;font-size:12px;margin:0}
+.uie-body{display:grid;grid-template-columns:290px minmax(0,1fr);min-height:430px}
+.uie-context{padding:22px;background:#f6fafb;border-right:1px solid #e3ebef}
+.uie-context h3{font:700 17px "Playfair Display",serif;color:#102c50;margin:0 0 7px}
+.uie-context p{font-size:10px;color:#718094;margin:0 0 14px}
+.uie-context label,.uie-chat label{display:block;font-size:10px;font-weight:800;color:#40576a;margin:12px 0 5px}
+.uie-context select,.uie-chat select,.uie-chat textarea{width:100%;border:1px solid #d6e2e8;border-radius:9px;background:#fff;padding:10px;font:inherit;font-size:11px;color:#263b4f}
+.uie-case-note{margin-top:12px;background:#fff;border:1px solid #e0e9ed;border-radius:10px;padding:12px;font-size:10px;color:#526579;line-height:1.55}
+.uie-guard{margin-top:12px;padding:11px;border-radius:9px;background:#fff8e9;border:1px solid #f0e2c3;color:#725d36;font-size:9px;line-height:1.55}
+.uie-chat{padding:22px;min-width:0;display:flex;flex-direction:column}
+.uie-chat-top{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:12px}
+.uie-chat-top strong{font:700 17px "Playfair Display",serif;color:#102c50}
+.uie-live-badge{font-size:9px;font-weight:800;color:#087d68;background:#e8f8f2;border:1px solid #c6ecdf;border-radius:99px;padding:6px 9px}
+.uie-thread{min-height:190px;max-height:360px;overflow:auto;border:1px solid #e3ebef;border-radius:12px;background:#fbfdfe;padding:13px;display:flex;flex-direction:column;gap:10px}
+.uie-msg{max-width:92%;padding:11px 13px;border-radius:12px;font-size:11px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.uie-msg.system{align-self:flex-start;background:#edf5f8;color:#334b5f}
+.uie-msg.user{align-self:flex-end;background:#102c50;color:#fff}
+.uie-msg.answer{align-self:flex-start;background:#eef9f7;border:1px solid #d6efea;color:#284c4b}
+.uie-evidence{align-self:flex-start;max-width:92%;font-size:9px;color:#617487;padding:0 4px}
+.uie-evidence a{color:#087f80;font-weight:800;text-decoration:none}
+.uie-compose{margin-top:12px}
+.uie-compose textarea{min-height:84px;resize:vertical}
+.uie-controls{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:9px;flex-wrap:wrap}
+.uie-btn{border:0;border-radius:99px;background:linear-gradient(120deg,#0d9488,#0b3954);color:white;padding:11px 18px;font-size:10px;font-weight:800}
+.uie-btn:disabled{opacity:.45;cursor:not-allowed}
+.uie-hint{font-size:9px;color:#7b8a98}
+.uie-security{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.uie-status{font-size:10px;color:#647789;min-height:18px}
+.uie-status.error{color:#b42318}
+.uie-status.ok{color:#087d68}
+.uie-foot{border-top:1px solid #e6edf0;padding:12px 20px;color:#718094;font-size:9px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media(max-width:760px){.uie-live{padding:0 10px 35px}.uie-body{grid-template-columns:1fr}.uie-context{border-right:0;border-bottom:1px solid #e3ebef;padding:16px}.uie-chat{padding:15px}.uie-head{padding:19px}.uie-thread{min-height:170px}.uie-msg{max-width:100%}}
+</style>
+</head><body>
 <header class="top"><a href="/"><img src="/assets/oralyn-approved-master.png" alt="Oralyn"></a><nav><a href="/">Home</a>　<a href="/founders/">Founders</a>　<a class="cta" href="/#demo-enquiry">Request a live demo ↗</a></nav></header>
 <section class="hero"><div class="inner"><span class="eyebrow">ORALYN PRODUCT EXPERIENCE</span><h1>Don't just see Oralyn.<br>Try how it works.</h1><p>Explore guided sample workflows across Patient, Doctor and Assistant workspaces. Switch roles, try interactions and experience the connected practice concept.</p><div class="tags"><span>● No account required</span><span>● Fictional sample data</span><span>● Safe simulated workflows</span></div></div></section>
 <div class="wrap"><section class="frame"><div class="framehead"><div><span class="eyebrow" style="color:#078f91">INTERACTIVE PRODUCT WALKTHROUGH</span><h2>Explore the Oralyn workspace</h2></div><span class="safe">DEMO SANDBOX · NOT CONNECTED TO A CLINIC</span></div><div class="tabs" role="tablist"><button class="tab" data-role="patient" aria-selected="true">Patient workspace</button><button class="tab" data-role="doctor" aria-selected="false">Doctor workspace</button><button class="tab" data-role="assistant" aria-selected="false">Assistant workspace</button></div><div class="app"><aside class="side"><div class="sidebrand">oralyn<span>.</span></div><div class="sidelabel">WORKSPACE MENU</div><nav class="nav" id="nav"></nav></aside><main class="main" id="main" aria-live="polite"></main></div><div class="foot"><span>Fictional sample records · Changes stay in this demo</span><strong>Clinical decisions remain with qualified dental practitioners.</strong></div></section></div>
 <section class="below"><div class="cards"><article class="card"><h3>Patient-first access</h3><p>Explore appointment requests, care journey and sample documents. No patient-facing AI diagnosis.</p></article><article class="card"><h3>Doctor-led workspace</h3><p>Explore sample patient lists, treatment workflow and a non-diagnostic imaging viewer mock-up.</p></article><article class="card"><h3>Coordinated front desk</h3><p>Try sample registration, appointment coordination and billing previews.</p></article></div><div class="disclaimer"><b>Demo safety:</b> This is a front-end simulation. Do not enter real patient names, contact details, health information or payment details. No booking, payment, clinical record or message is sent to a live system.</div></section>
+
+<section class="uie-live" id="live-uie-demo">
+ <div class="uie-card">
+  <header class="uie-head"><span class="uie-eyebrow">MEET THE ORALYN INTELLIGENCE ENGINE</span><h2>Ask a question. Explore how UIE reasons.</h2><p>A live, interactive demonstration powered by Oralyn's shared Universal Intelligence Engine. Choose a fictional dental scenario, ask a general educational question and review the response with its available public sources.</p></header>
+  <div class="uie-body">
+   <aside class="uie-context">
+    <h3>Doctor demonstration</h3><p>Explore UIE with a synthetic case. No real patient record is accessed.</p>
+    <label for="uie-case">Choose a sample scenario</label><select id="uie-case"><option value="gum-health">Gum health and daily care</option><option value="tooth-sensitivity">Tooth sensitivity</option><option value="missing-tooth-options">Understanding replacement options</option></select>
+    <label for="uie-language">Response language</label><select id="uie-language"><option value="en">English</option><option value="hi">Hindi</option><option value="mr">Marathi</option></select>
+    <div class="uie-case-note" id="uie-case-note">Fictional adult case: occasional gum bleeding during brushing, visible plaque near the gumline, and no reported facial swelling or fever.</div>
+    <div class="uie-guard"><strong>Public demo safety:</strong> Fictional examples only. Do not enter patient names, phone numbers, email addresses, dates of birth, photographs or real clinical records. This demo does not diagnose or prescribe.</div>
+   </aside>
+   <section class="uie-chat" aria-label="Live UIE conversation">
+    <div class="uie-chat-top"><strong>UIE conversation</strong><span class="uie-live-badge">LIVE ENGINE · SYNTHETIC DATA</span></div>
+    <div class="uie-thread" id="uie-thread" aria-live="polite"><div class="uie-msg system">Hello, Doctor. I am the public Oralyn UIE demonstration. Select a fictional scenario and ask a general educational question to see how the engine responds.</div></div>
+    <form class="uie-compose" id="uie-form">
+     <label for="uie-question">Your question</label>
+     <textarea id="uie-question" minlength="3" maxlength="1200" required placeholder="Example: What information might a dentist assess when discussing gum health?"></textarea>
+     <div class="uie-security"><div id="uie-turnstile"></div><span class="uie-hint">Complete the security check before sending a question.</span></div>
+     <div class="uie-controls"><span class="uie-hint">Maximum 1,200 characters · Fictional context only</span><button class="uie-btn" id="uie-send" type="submit" disabled>Ask UIE <span aria-hidden="true">→</span></button></div>
+    </form>
+    <div class="uie-status" id="uie-status" role="status">Connecting to the UIE demo service…</div>
+   </section>
+  </div>
+  <footer class="uie-foot"><span>Shared UIE engine · Public synthetic demonstration</span><span>Clinical decisions remain with qualified dental practitioners.</span></footer>
+ </div>
+</section>
+
+<script id="oralyn-live-uie-client">
+(function(){
+ const API="https://universal-intelligence-engine-qi9v.onrender.com";
+ const $=id=>document.getElementById(id);
+ const cases={
+  "gum-health":"Fictional adult case: occasional gum bleeding during brushing, visible plaque near the gumline, and no reported facial swelling or fever.",
+  "tooth-sensitivity":"Fictional adult case: brief sensitivity to cold drinks in one back tooth. No real patient details are present.",
+  "missing-tooth-options":"Fictional adult case: one missing lower molar and a wish to understand broad options a dentist may discuss."
+ };
+ let token="",widgetId=null,history=[],busy=false,configReady=false;
+ const thread=$("uie-thread"),send=$("uie-send"),status=$("uie-status");
+ function setStatus(message,kind){status.textContent=message;status.className="uie-status"+(kind?" "+kind:"");}
+ function appendMessage(text,kind){const node=document.createElement("div");node.className="uie-msg "+kind;node.textContent=text;thread.appendChild(node);thread.scrollTop=thread.scrollHeight;return node;}
+ function resetChallenge(){token="";send.disabled=true;if(window.turnstile&&widgetId!==null){try{window.turnstile.reset(widgetId);}catch(e){}}}
+ function addEvidence(items){if(!Array.isArray(items)||!items.length)return;const box=document.createElement("div");box.className="uie-evidence";const title=document.createElement("strong");title.textContent="Available public references";box.appendChild(title);items.slice(0,4).forEach(item=>{const p=document.createElement("div");const a=document.createElement("a");a.textContent=item.title||item.source||"Reference";try{const u=new URL(item.url);if(u.protocol==="https:"||u.protocol==="http:"){a.href=u.href;a.target="_blank";a.rel="noopener noreferrer";}else{a.textContent+=" (link unavailable)";}}catch(e){a.textContent+=" (link unavailable)";}p.appendChild(a);box.appendChild(p);});thread.appendChild(box);thread.scrollTop=thread.scrollHeight;}
+ function loadTurnstile(siteKey){if(!siteKey){setStatus("The public demo security check is not configured yet.", "error");return;}
+  if(window.turnstile){renderTurnstile(siteKey);return;}
+  const s=document.createElement("script");s.src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";s.async=true;s.defer=true;s.onload=()=>renderTurnstile(siteKey);s.onerror=()=>setStatus("Security verification could not load. Please refresh and try again.","error");document.head.appendChild(s);
+ }
+ function renderTurnstile(siteKey){if(!window.turnstile||widgetId!==null)return;widgetId=window.turnstile.render("#uie-turnstile",{sitekey:siteKey,theme:"light",callback:value=>{token=value;send.disabled=busy||!configReady;setStatus("Security check complete. You can ask UIE.","ok");}, "expired-callback":()=>{token="";send.disabled=true;setStatus("Security check expired. Please verify again.");},"error-callback":()=>{token="";send.disabled=true;setStatus("Security verification failed. Please retry.","error");}});}
+ async function init(){try{
+  const [cfg,catalog]=await Promise.all([fetch(API+"/v1/public/demo/config"),fetch(API+"/v1/public/demo/cases")]);
+  if(!cfg.ok||!catalog.ok)throw new Error("The public UIE demo is not enabled on the service yet.");
+  const conf=await cfg.json(),data=await catalog.json();
+  if(!conf.enabled||!conf.turnstile_site_key||data.mode!=="synthetic_demo")throw new Error("The public UIE demo security configuration is incomplete.");
+  const select=$("uie-case");select.innerHTML="";data.cases.forEach(item=>{const option=document.createElement("option");option.value=item.id;option.textContent=item.title;select.appendChild(option);});
+  select.onchange=()=>{$("uie-case-note").textContent=cases[select.value]||"Fictional scenario.";history=[];thread.innerHTML="";appendMessage("Scenario changed. Ask a new question about this fictional case.","system");};
+  configReady=true;loadTurnstile(conf.turnstile_site_key);setStatus("UIE demo service is ready. Complete the security check to begin.","ok");
+ }catch(error){setStatus(error.message||"UIE demo is temporarily unavailable.","error");}}
+ $("uie-form").addEventListener("submit",async event=>{
+  event.preventDefault();if(busy||!token||!configReady)return;
+  const message=$("uie-question").value.trim();if(message.length<3)return;
+  busy=true;send.disabled=true;appendMessage(message,"user");$("uie-question").value="";setStatus("UIE is processing your question…");
+  try{
+   const response=await fetch(API+"/v1/public/demo/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({case_id:$("uie-case").value,message,language:$("uie-language").value,history:history.slice(-6),turnstile_token:token})});
+   const data=await response.json();if(!response.ok)throw new Error(data?.detail?.message||data?.detail?.code||"UIE could not complete this request.");
+   const answer=typeof data.answer==="string"?data.answer:JSON.stringify(data.answer,null,2);
+   appendMessage(answer,"answer");addEvidence(data.evidence);history.push({role:"user",content:message},{role:"assistant",content:answer});history=history.slice(-6);
+   setStatus("Response generated by the shared UIE engine. "+(data.metadata?.service_degraded?"A fallback provider was used.":""),"ok");
+  }catch(error){appendMessage(error.message||"The demo is temporarily unavailable.","system");setStatus(error.message||"UIE is temporarily unavailable.","error");}
+  finally{busy=false;resetChallenge();}
+ });
+ init();
+})();
+</script>
+
 <script>
 (function(){
 var roles={
