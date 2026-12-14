@@ -56,6 +56,24 @@ footer{background:#071b2c;color:#d0dce4;padding:45px 0 22px}.footer-grid{display
 @media(max-width:900px){.uie-hero-layout{grid-template-columns:1fr;gap:5px;padding-top:52px;padding-bottom:26px}.uie-hero-content{max-width:720px}.uie-hero-stage{min-height:420px}.uie-hero-content h1{font-size:clamp(46px,8vw,64px)!important}.uie-hero-bottom .container{flex-wrap:wrap;justify-content:center;padding-top:13px;padding-bottom:13px}}
 @media(max-width:600px){.uie-hero-premium{min-height:0}.uie-hero-layout{padding-top:35px;padding-bottom:17px;gap:0}.uie-hero-kicker{font-size:8px}.uie-hero-overline{margin-top:19px;font-size:8px}.uie-hero-content h1{font-size:43px!important;line-height:1.04!important;margin:10px 0 13px!important}.uie-hero-lead{font-size:12px!important;line-height:1.65!important}.uie-hero-actions{gap:14px;margin-top:19px}.uie-hero-actions .btn-primary{padding:12px 14px!important;font-size:10px}.uie-text-link{font-size:10px}.uie-hero-proof{gap:9px 15px;margin-top:22px;padding-top:14px}.uie-hero-proof span{font-size:8px}.uie-hero-stage{min-height:315px;margin-top:6px}.uie-stage-core{width:145px;height:145px}.uie-stage-core strong{font-size:33px}.uie-core-symbol{font-size:20px}.uie-stage-core small{font-size:6px}.uie-core-status{font-size:5px;margin-top:8px}.uie-stage-ring{width:245px;height:245px}.ring-two{width:295px;height:295px}.ring-three{width:200px;height:200px}.uie-node{width:43%;padding:8px 7px;gap:6px;border-radius:9px}.uie-node-icon{width:25px;height:25px;flex-basis:25px;font-size:14px}.uie-node b{font-size:7px}.uie-node small{font-size:6px}.node-patient,.node-treatment{top:3%}.node-specialist,.node-operations{bottom:10%}.uie-stage-caption{font-size:6px;bottom:0}.uie-hero-bottom .container{gap:8px 11px}.uie-hero-bottom span{font-size:6px}}
 @media(prefers-reduced-motion:reduce){.uie-stage-ring{animation:none!important}}
+
+/* Compact interactive hero */
+.uie-hero-premium{min-height:0!important}
+.uie-hero-layout{gap:24px;padding-top:38px;padding-bottom:28px;grid-template-columns:1.04fr .96fr}
+.uie-hero-content h1{font-size:clamp(42px,4.4vw,59px)!important;line-height:1.04!important;margin:10px 0 14px!important}
+.uie-hero-overline{margin-top:17px}.uie-hero-lead{font-size:13px!important;line-height:1.68!important;max-width:540px}
+.uie-hero-actions{margin-top:20px}.uie-hero-proof{margin-top:24px;padding-top:14px;gap:16px}
+.uie-hero-stage{min-height:340px}.uie-stage-ring{width:270px;height:270px}.ring-two{width:330px;height:330px}.ring-three{width:220px;height:220px}
+.uie-stage-core{width:158px;height:158px}.uie-stage-core strong{font-size:36px}
+.uie-node{width:190px;padding:10px 11px;cursor:pointer;text-align:left;color:inherit;font:inherit}
+.uie-node[aria-pressed="true"]{border-color:var(--champ);background:linear-gradient(135deg,#1b5a6b,#102c50);box-shadow:0 0 0 2px #d8c39a30,0 14px 32px #0005}
+.uie-node:focus-visible{outline:2px solid var(--champ);outline-offset:4px}
+.node-patient{top:2%;left:0}.node-treatment{top:2%;right:0}.node-specialist{bottom:12%;left:0}.node-operations{bottom:12%;right:0}
+.uie-stage-caption{bottom:0;max-width:90%;justify-content:center;text-align:center;letter-spacing:.08em}
+.uie-hero-bottom .container{min-height:42px}
+@media(max-width:900px){.uie-hero-layout{grid-template-columns:1fr;padding-top:34px;padding-bottom:18px;gap:0}.uie-hero-stage{min-height:330px}.uie-hero-content h1{font-size:clamp(42px,6.8vw,58px)!important}}
+@media(max-width:600px){.uie-hero-layout{padding-top:27px;padding-bottom:12px}.uie-hero-content h1{font-size:39px!important}.uie-hero-lead{font-size:11px!important}.uie-hero-proof{margin-top:16px}.uie-hero-stage{min-height:280px;margin-top:4px}.uie-stage-core{width:128px;height:128px}.uie-stage-core strong{font-size:29px}.uie-stage-ring{width:215px;height:215px}.ring-two{width:260px;height:260px}.ring-three{width:175px;height:175px}.uie-node{width:43%;padding:7px 6px;gap:5px}.uie-node b{font-size:7px}.uie-node small{font-size:5.5px}.uie-node-icon{width:23px;height:23px;flex-basis:23px}.node-specialist,.node-operations{bottom:11%}.uie-stage-caption{font-size:5.5px}.uie-hero-bottom .container{min-height:35px}}
+@media(prefers-reduced-motion:reduce){.uie-node{transition:none}}
 </style>
 </head>
 <body>
@@ -80,11 +98,11 @@ footer{background:#071b2c;color:#d0dce4;padding:45px 0 22px}.footer-grid{display
 <div class="uie-hero-stage" aria-label="Illustration of UIE connecting patient, treatment, specialist and practice intelligence">
 <div class="uie-stage-grid"></div><div class="uie-stage-ring ring-one"></div><div class="uie-stage-ring ring-two"></div><div class="uie-stage-ring ring-three"></div>
 <div class="uie-stage-core"><div class="uie-core-symbol">✳</div><strong>UIE</strong><small>UNIVERSAL INTELLIGENCE<br>ENGINE</small><span class="uie-core-status"><i></i> CONNECTED INTELLIGENCE</span></div>
-<div class="uie-node node-patient"><span class="uie-node-icon">◉</span><div><b>Patient intelligence</b><small>Records · Images · Reports</small></div></div>
-<div class="uie-node node-treatment"><span class="uie-node-icon">⌁</span><div><b>Treatment intelligence</b><small>Findings · Options · Plans</small></div></div>
-<div class="uie-node node-specialist"><span class="uie-node-icon">✚</span><div><b>Specialist intelligence</b><small>Expertise · Referrals</small></div></div>
-<div class="uie-node node-operations"><span class="uie-node-icon">▦</span><div><b>Practice intelligence</b><small>Materials · Stock · Costs</small></div></div>
-<div class="uie-stage-caption"><span>ONE ENGINE</span><i></i><span>CONNECTED WORKFLOWS</span></div>
+<button class="uie-node node-patient" type="button" data-title="PATIENT INTELLIGENCE" data-detail="Records · supported images · reports" aria-pressed="true"><span class="uie-node-icon">◉</span><div><b>Patient intelligence</b><small>Records · Images · Reports</small></div></button>
+<button class="uie-node node-treatment" type="button" data-title="TREATMENT INTELLIGENCE" data-detail="Findings · options · doctor-reviewed plans" aria-pressed="false"><span class="uie-node-icon">⌁</span><div><b>Treatment intelligence</b><small>Findings · Options · Plans</small></div></button>
+<button class="uie-node node-specialist" type="button" data-title="SPECIALIST INTELLIGENCE" data-detail="Expertise · referrals · coordination" aria-pressed="false"><span class="uie-node-icon">✚</span><div><b>Specialist intelligence</b><small>Expertise · Referrals</small></div></button>
+<button class="uie-node node-operations" type="button" data-title="PRACTICE INTELLIGENCE" data-detail="Materials · stock · costs · readiness" aria-pressed="false"><span class="uie-node-icon">▦</span><div><b>Practice intelligence</b><small>Materials · Stock · Costs</small></div></button>
+<div class="uie-stage-caption" id="uieStageCaption" aria-live="polite"><span>PATIENT INTELLIGENCE</span><i></i><span>Records · supported images · reports</span></div>
 </div>
 </div>
 <div class="uie-hero-bottom"><div class="container"><span>CLINICAL INTELLIGENCE</span><i></i><span>TREATMENT PLANNING</span><i></i><span>SPECIALIST COORDINATION</span><i></i><span>OPERATIONAL READINESS</span></div></div>
@@ -169,6 +187,6 @@ footer{background:#071b2c;color:#d0dce4;padding:45px 0 22px}.footer-grid{display
 <div><h4>Explore</h4><ul class="footer-links"><li><a href="#patient-intelligence">Patient intelligence</a></li><li><a href="#treatment-intelligence">Treatment planning</a></li><li><a href="#procurement">Procurement &amp; inventory</a></li><li><a href="#safety">Clinical responsibility</a></li></ul></div>
 </div><div class="footer-bottom"><span>© 2026 Oralyn. All rights reserved.</span><span>UIE is designed as doctor-supervised clinical decision support. Patient-facing AI diagnosis is not offered.</span></div></div></footer>
 <script>
-(function(){var b=document.getElementById('menu'),n=document.getElementById('navLinks');if(b&&n){b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',String(o));b.textContent=o?'×':'☰';});n.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){n.classList.remove('open');b.setAttribute('aria-expanded','false');b.textContent='☰';});});}})();
+(function(){var b=document.getElementById('menu'),n=document.getElementById('navLinks');if(b&&n){b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',String(o));b.textContent=o?'×':'☰';});n.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){n.classList.remove('open');b.setAttribute('aria-expanded','false');b.textContent='☰';});});}var nodes=document.querySelectorAll('.uie-node'),caption=document.getElementById('uieStageCaption');nodes.forEach(function(node){node.addEventListener('click',function(){nodes.forEach(function(item){item.setAttribute('aria-pressed',String(item===node));});if(caption){caption.innerHTML='<span>'+node.dataset.title+'</span><i></i><span>'+node.dataset.detail+'</span>';}});});})();
 </script>
 </body></html>
