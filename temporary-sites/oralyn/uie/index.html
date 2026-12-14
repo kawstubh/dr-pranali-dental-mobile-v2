@@ -430,7 +430,7 @@ footer{background:#071b2c;color:#d0dce4;padding:45px 0 22px}.footer-grid{display
 <article class="vendor-visual-card"><img src="https://www.dentag.com/images/nuovo-catalogo-dentag.jpg" alt="Dental instrument supplier catalogue showing product specifications" loading="lazy"><div><b>Supplier catalogues</b><span>Review product ranges, specifications and supplier information.</span></div></article>
 <article class="vendor-visual-card"><img src="https://clinicalsupplycompany.com/cdn/shop/articles/8a4afac53284cc65ebc8c601b90ebd1043449f13_1296x.jpg?v=1765911582" alt="Organised dental supplies and inventory shelves" loading="lazy"><div><b>Stock &amp; replenishment</b><span>Visualise organised supplies and replenishment needs.</span></div></article>
 </div></div>
-<div><div class="kicker">05 · Procedure and inventory intelligence</div><h2>Prepare the practice before the patient enters the chair.</h2><p>For an approved RCT, surgical or implant procedure, UIE is designed to generate a patient-linked readiness checklist.</p><div class="feature-list">
+<div><div class="kicker">05 · Procedure and inventory intelligence</div><h2>Prepare the practice before the patient enters the chair.</h2><p>For an approved RCT, surgical or implant procedure, UIE is designed to generate a patient-linked readiness checklist.</p><div class="feature-list procedure-feature-grid">
 <div class="feature procedure-feature"><div class="procedure-feature-copy"><b>Procedure tray</b><p>Instrument and tray checklist appropriate to the configured procedure protocol.</p></div><div class="procedure-feature-image panel-0" role="img" aria-label="Dental instruments arranged on a sterile tray"></div></div>
 <div class="feature procedure-feature"><div class="procedure-feature-copy"><b>Materials and disposables</b><p>Required files, irrigation or obturation supplies, PPE and consumables, as configured by the clinic.</p></div><div class="procedure-feature-image panel-1" role="img" aria-label="Dental materials and disposable supplies"></div></div>
 <div class="feature procedure-feature"><div class="procedure-feature-copy"><b>Stock reservation</b><p>Check quantities and reserve available stock against the scheduled procedure.</p></div><div class="procedure-feature-image panel-2" role="img" aria-label="Organised dental stock shelves"></div></div>
@@ -1108,36 +1108,45 @@ play.addEventListener('click',function(){if(timer){stop();return}if(current===3)
 #procurement .procedure-feature-image.panel-4{background-image:url("https://a.storyblok.com/f/45617/1080x900/57bfd67c59/storage-ideal-conditions-1080x900.jpg?t=1773511180")!important}
 @media(max-width:600px){#procurement .procedure-feature-image{flex-basis:104px!important;width:104px!important;height:72px!important}}
 </style>
-<style id="procedure-horizontal-row-v5">
-/* Five compact procedure cards in one desktop row */
-.feature-list:has(> .procedure-feature){
+<style id="procedure-horizontal-row-v6">
+/* Procedure inventory: five equal compact cards in a single desktop row */
+.procedure-feature-grid{
  display:grid!important;
  grid-template-columns:repeat(5,minmax(0,1fr))!important;
  gap:12px!important;
  align-items:stretch!important;
  width:100%!important;
 }
-.feature-list:has(> .procedure-feature) > .procedure-feature{
+.procedure-feature-grid > .procedure-feature{
  display:flex!important;
  flex-direction:column!important;
- justify-content:space-between!important;
  align-items:stretch!important;
- min-width:0!important;
+ justify-content:space-between!important;
  width:auto!important;
+ min-width:0!important;
+ min-height:190px!important;
  margin:0!important;
- padding:14px!important;
- min-height:184px!important;
+ padding:12px!important;
 }
-.procedure-feature-copy{min-width:0!important}
-.procedure-feature-copy b{display:block!important;font-size:14px!important;line-height:1.35!important;font-weight:750!important}
-.procedure-feature-copy p{font-size:12px!important;line-height:1.45!important;margin:6px 0 0!important}
-.procedure-feature-image{display:block!important;width:100%!important;flex:0 0 82px!important;height:82px!important;margin-top:10px!important;background-size:cover!important;background-position:center!important}
+.procedure-feature-grid .procedure-feature-copy{min-width:0!important}
+.procedure-feature-grid .procedure-feature-copy b{display:block!important;font-size:14px!important;line-height:1.3!important;font-weight:750!important}
+.procedure-feature-grid .procedure-feature-copy p{font-size:12px!important;line-height:1.4!important;margin:6px 0 0!important}
+.procedure-feature-grid .procedure-feature-image{
+ display:block!important;
+ width:100%!important;
+ height:88px!important;
+ flex:0 0 88px!important;
+ margin:10px 0 0!important;
+ border-radius:10px!important;
+ background-size:cover!important;
+ background-position:center!important;
+}
 @media(max-width:900px){
- .feature-list:has(> .procedure-feature){grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .procedure-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 }
 @media(max-width:560px){
- .feature-list:has(> .procedure-feature){display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;scroll-snap-type:x mandatory!important;padding-bottom:8px!important}
- .feature-list:has(> .procedure-feature) > .procedure-feature{flex:0 0 78vw!important;scroll-snap-align:start!important}
+ .procedure-feature-grid{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;scroll-snap-type:x mandatory!important}
+ .procedure-feature-grid > .procedure-feature{flex:0 0 78vw!important;scroll-snap-align:start!important}
 }
 </style>
 </body></html>
