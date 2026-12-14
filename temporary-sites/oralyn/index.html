@@ -3536,5 +3536,33 @@ header.navbar .navbar-inner{min-height:76px!important}
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',initMobileFeatures); else initMobileFeatures();
 })();
 </script>
+<style id="oralyn-mobile-navigation-contrast-fix">
+/* Mobile navigation contrast correction: retain the approved header design and make the white drawer readable. */
+@media (max-width: 1120px) {
+  header.navbar .nav-links.mobile-open {
+    background: #FFFFFF !important;
+    color: #102C50 !important;
+    border-bottom: 1px solid #DCE8ED !important;
+    box-shadow: 0 16px 28px rgba(16,44,80,.12) !important;
+  }
+  header.navbar .nav-links.mobile-open .nav-link,
+  header.navbar .nav-links.mobile-open .nav-link:visited,
+  header.navbar .nav-links.mobile-open .nav-link.active,
+  header.navbar .nav-links.mobile-open .nav-link:hover,
+  header.navbar .nav-links.mobile-open .nav-caret {
+    color: #102C50 !important;
+    -webkit-text-fill-color: #102C50 !important;
+    opacity: 1 !important;
+    text-shadow: none !important;
+  }
+  header.navbar .nav-links.mobile-open .nav-item {
+    border-bottom: 1px solid #E5EDF1 !important;
+  }
+  header.navbar .nav-links.mobile-open .nav-link.active::after {
+    background: #00BFC2 !important;
+  }
+}
+</style>
+
 </body>
 </html>
