@@ -597,7 +597,7 @@ async function captureAssistantAdminGate() {
       'location.pathname === "/doctor/dashboard" && document.body.innerText.includes("Sign in with your clinic-issued email and password")'
     ));
     const switchedToPatient = await evaluate(
-      "(() => { const button = [...document.querySelectorAll('button')].find((item) => (item.innerText || '').trim().includes('Patient services & appointment requests')); if (!button) return false; button.click(); return true; })()"
+      "(() => { const button = document.querySelector('button.oralyn-patient-link'); if (!button || !(button.innerText || '').includes('Book an appointment')) return false; button.click(); return true; })()"
     );
     if (!switchedToPatient) throw new Error("Doctor-to-public-patient portal link was not found.");
     await waitFor(() => evaluate(
