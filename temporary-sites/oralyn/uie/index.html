@@ -342,15 +342,15 @@ footer{background:#071b2c;color:#d0dce4;padding:45px 0 22px}.footer-grid{display
 <article class="cap"><div class="cap-art"><img src="https://www.dentsplysirona.com/content/dentsply-sirona-dt/rs/en/discover/discover-by-brand/sicat/jcr%3Acontent/root/container/layoutcard_1393220914/image.coreimg.png/1739523568013/img-image-sicat-implant.png" alt="Dentist discussing 3D dental imaging and treatment planning with a patient" loading="lazy" decoding="async"></div><h3>Treatment intelligence</h3><p>Organise relevant findings, possible explanations, treatment alternatives, sequencing, follow-up considerations and a draft plan for professional review.</p></article>
 <article class="cap"><div class="cap-art"><img src="https://ntand.dk/_next/image?q=75&url=https%3A%2F%2Fodnowwwproduction.blob.core.windows.net%2Fod-dk-ntand-production%2Fuploads%2F2026%2F01%2Fimplantater_klinikk_for_kabekirurg.jpg&w=3840" alt="Dental instruments arranged on a sterile procedure tray" loading="lazy" decoding="async"></div><h3>Procedure intelligence</h3><p>Translate an approved procedure into preparation lists for instruments, trays, materials, disposables, sterilisation checks and assistant tasks.</p></article>
 <article class="cap"><div class="cap-art"><img src="https://clinicalsupplycompany.com/cdn/shop/articles/8a4afac53284cc65ebc8c601b90ebd1043449f13_1200x1200.jpg?v=1765911582" alt="Organised dental supplies and consumables in clinic inventory" loading="lazy" decoding="async"></div><h3>Procurement intelligence</h3><p>Connect treatment requirements to configured product catalogues, vendors, stock levels, purchase needs and replenishment workflows.</p></article></div></div></section>
-<section class="section soft" id="patient-intelligence"><div class="container two-col">
+<section class="section soft" id="patient-intelligence"><div class="container patient-section">
+<div class="patient-top">
 <div class="uie-editorial-visual patient-art"><img src="https://olga-clinic-murino.ru/services/sinus.webp" alt="Dental clinician reviewing patient imaging during a consultation" loading="lazy" decoding="async"></div>
-<div class="patient-copy">
 <div class="patient-overview"><div class="kicker">01 · Patient intelligence</div><h2>See the patient's story in one clinical view.</h2><p>UIE is designed to help a doctor bring relevant patient information into one review: not just a single image or appointment, but the clinical context across the patient's record.</p><p>Depending on supported integrations and validated capabilities, inputs may include:</p><div class="feature-list">
 <div class="feature"><b>Imaging</b><p>Dental X-rays, OPG, supported CBCT studies and intraoral or extraoral photographs.</p></div>
 <div class="feature"><b>Reports and records</b><p>Diagnostic reports, previous treatment notes, prescriptions and relevant investigations.</p></div>
 <div class="feature"><b>Patient context</b><p>Presenting complaint, medical and dental history, allergies and relevant clinical notes.</p></div>
-</div></div>
-<div class="patient-workflow"><div class="tag">Doctor review workflow</div><div class="feature-list" style="margin-top:14px">
+</div></div></div>
+<div class="patient-workflow"><div class="workflow-heading"><div class="tag">Doctor review workflow</div><p>Structured support. Final clinical judgement stays with the treating doctor.</p></div><div class="feature-list workflow-cards">
 <div class="feature"><b>Extract and organise</b><p>Structure the information and surface relevant details for review.</p></div>
 <div class="feature"><b>Highlight observations</b><p>Identify visible features or reported findings that may merit attention, with source and uncertainty clearly shown.</p></div>
 <div class="feature"><b>Flag gaps and risks</b><p>Highlight missing information, conflicting history or factors that may need further assessment.</p></div>
@@ -436,4 +436,25 @@ play.addEventListener('click',function(){if(timer){stop();return}if(current===3)
 })();
 </script>
 
+
+<style id="patient-section-compact">
+#patient-intelligence{padding:48px 0 54px}
+#patient-intelligence .patient-top{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:30px;align-items:start}
+#patient-intelligence .patient-art{margin:0;position:relative;top:auto;align-self:start;border-radius:20px;overflow:hidden}
+#patient-intelligence .patient-art img{display:block;width:100%;height:auto;min-height:0;max-height:440px;aspect-ratio:4/3;object-fit:cover}
+#patient-intelligence .patient-overview{min-width:0}
+#patient-intelligence .patient-overview h2{margin-top:8px}
+#patient-intelligence .patient-overview>p{font-size:13px;line-height:1.65;margin:8px 0;color:#42586a}
+#patient-intelligence .patient-overview .feature-list{margin-top:12px;gap:9px}
+#patient-intelligence .patient-overview .feature{padding:12px 15px}
+#patient-intelligence .patient-overview .feature p{font-size:12px;line-height:1.5}
+#patient-intelligence .patient-workflow{margin-top:26px}
+#patient-intelligence .workflow-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:12px}
+#patient-intelligence .workflow-heading p{margin:0;color:#627789;font-size:12px;font-weight:600}
+#patient-intelligence .workflow-cards{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+#patient-intelligence .workflow-cards .feature{padding:15px;min-width:0}
+#patient-intelligence .workflow-cards .feature p{font-size:12px;line-height:1.55}
+@media(max-width:900px){#patient-intelligence .patient-top{grid-template-columns:1fr 1fr;gap:20px}#patient-intelligence .workflow-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){#patient-intelligence{padding:34px 0 40px}#patient-intelligence .patient-top{grid-template-columns:1fr}#patient-intelligence .patient-art img{aspect-ratio:16/9;max-height:260px}#patient-intelligence .workflow-heading{display:block}#patient-intelligence .workflow-heading p{margin-top:8px}#patient-intelligence .workflow-cards{grid-template-columns:1fr}}
+</style>
 </body></html>
