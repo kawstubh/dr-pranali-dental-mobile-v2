@@ -2601,6 +2601,54 @@ header.navbar .nav-actions .btn-gradient{background:#00bfc2!important;color:#082
  .ol-question-bar{min-height:60px!important}
  .ol-stats-grid{min-height:65px!important}
 }
+
+/* Mobile hero composition v2 — compact copy, legible UIE visual, visible prompt. */
+@media(max-width:850px){
+  .ol-hero-inner{padding-top:15px!important;padding-bottom:4px!important;gap:0!important}
+  .ol-hero-eyebrow{font-size:8px!important;letter-spacing:.07em!important;margin-bottom:6px!important}
+  .ol-hero-copy h1{font-size:clamp(32px,6.2vw,43px)!important;line-height:.99!important;letter-spacing:-.045em!important;margin:0 0 8px!important;max-width:520px!important}
+  .ol-hero-subtitle{font-size:11px!important;line-height:1.38!important;margin:0 0 10px!important;max-width:560px!important}
+  .ol-hero-actions{gap:7px!important;margin:0 0 2px!important}
+  .ol-btn-primary,.ol-btn-outline{min-height:36px!important;padding:0 11px!important;font-size:9px!important;border-radius:9px!important}
+  .ol-hero-trust{display:none!important}
+  .ol-hero-visual{min-height:225px!important;max-height:225px!important;width:100%!important;margin:0 auto!important}
+  .ol-orb{width:205px!important}
+  .ol-orbit{width:74%!important;height:29%!important}
+  .ol-orbit-b{width:82%!important;height:22%!important}
+  .ol-ui-core{transform:scale(.68)!important}
+  .ol-float-card{width:40%!important;min-height:53px!important;padding:5px 6px!important;grid-template-columns:16px 1fr 9px!important;gap:3px!important;border-radius:8px!important}
+  .ol-float-card>b{font-size:14px!important}
+  .ol-float-card strong{font-size:7.5px!important;line-height:1.1!important}
+  .ol-float-card small{font-size:5.8px!important;line-height:1.15!important}
+  .ol-float-card i{font-size:8px!important}
+  .ol-doctor,.ol-patient{top:2%!important}
+  .ol-assistant,.ol-practice{bottom:4%!important}
+  .ol-platform-base{width:48%!important;height:17px!important;bottom:0!important}
+  .ol-question-bar{width:100%!important;min-height:49px!important;margin:0 auto 3px!important;padding:6px 7px!important;grid-template-columns:1fr 37px!important;gap:5px!important;border-radius:11px!important}
+  .ol-question-bar label{font-size:9px!important;gap:5px!important}
+  .ol-question-bar label span{font-size:14px!important}
+  .ol-question-bar input{min-height:34px!important;padding:0 9px!important;font-size:9px!important}
+  .ol-question-bar button{width:37px!important;height:34px!important;font-size:17px!important}
+  .ol-stats-grid{min-height:58px!important;padding:7px 0!important;row-gap:6px!important}
+  .ol-stats-grid>div{padding:0 7px!important}
+  .ol-stats-grid b{font-size:12px!important}
+  .ol-stats-grid span{font-size:6.5px!important}
+}
+@media(max-width:390px){
+  .ol-hero-copy h1{font-size:32px!important}
+  .ol-hero-subtitle{font-size:10px!important}
+  .ol-hero-visual{min-height:205px!important;max-height:205px!important}
+  .ol-float-card{width:39%!important}
+  .ol-float-card strong{font-size:7px!important}
+  .ol-question-bar label{font-size:8px!important}
+}
+@media(max-height:740px) and (max-width:850px){
+  .ol-hero-inner{padding-top:10px!important}
+  .ol-hero-copy h1{font-size:31px!important}
+  .ol-hero-subtitle{margin-bottom:7px!important}
+  .ol-hero-visual{min-height:190px!important;max-height:190px!important}
+  .ol-stats-grid{min-height:50px!important}
+}
 </style>
 </head>
 <body>
