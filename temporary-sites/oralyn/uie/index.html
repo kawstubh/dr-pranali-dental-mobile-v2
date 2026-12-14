@@ -842,4 +842,42 @@ play.addEventListener('click',function(){if(timer){stop();return}if(current===3)
  #specialists .specialist-doctor-hub b{font-size:10px!important}
 }
 </style>
+<style id="specialist-tight-composition-v1">
+/* Compact composition: retain the approved visual style, remove unused canvas space */
+#specialists .specialist-network-stage{grid-template-columns:minmax(250px,.30fr) minmax(0,.70fr)!important;gap:14px!important;align-items:center!important}
+#specialists .specialist-network-canvas{
+ width:100%!important;max-width:700px!important;justify-self:center!important;
+ height:360px!important;min-height:360px!important;
+ grid-template-columns:minmax(0,1fr) 150px minmax(0,1fr)!important;
+ grid-template-rows:repeat(3,1fr)!important;
+ gap:5px 8px!important;padding:10px!important;
+}
+#specialists .specialist-node{width:100%!important;max-width:190px!important;height:70px!important;min-height:70px!important;padding:8px 9px!important;gap:8px!important}
+#specialists .specialist-node-top{width:100%!important;max-width:205px!important}
+#specialists .specialist-node-icon{flex-basis:38px!important;width:38px!important;height:38px!important;font-size:22px!important}
+#specialists .specialist-node b{font-size:12px!important}
+#specialists .specialist-node small{font-size:9px!important}
+#specialists .specialist-doctor-hub{width:150px!important;height:150px!important;transform:none!important}
+#specialists .specialist-doctor-icon{width:48px!important;height:48px!important}
+#specialists .specialist-doctor-hub b{font-size:14px!important}
+#specialists .specialist-platform-glow{width:72%!important;height:12px!important}
+#specialists .specialist-network-intro{padding:19px!important}
+#specialists .specialist-network-intro h3{font-size:20px!important}
+#specialists .specialist-network-intro li{font-size:12px!important}
+@media(max-width:900px){
+ #specialists .specialist-network-stage{grid-template-columns:1fr!important}
+ #specialists .specialist-network-canvas{max-width:700px!important}
+}
+@media(max-width:600px){
+ #specialists .specialist-network-canvas{height:340px!important;min-height:340px!important;grid-template-columns:minmax(0,1fr) 100px minmax(0,1fr)!important;padding:8px 5px!important}
+ #specialists .specialist-node{height:58px!important;min-height:58px!important;padding:5px!important;gap:5px!important}
+ #specialists .specialist-node-top{max-width:none!important}
+ #specialists .specialist-node-icon{flex-basis:28px!important;width:28px!important;height:28px!important;font-size:16px!important}
+ #specialists .specialist-node b{font-size:9px!important}
+ #specialists .specialist-node small{font-size:7px!important}
+ #specialists .specialist-doctor-hub{width:98px!important;height:98px!important}
+ #specialists .specialist-doctor-icon{width:32px!important;height:32px!important}
+ #specialists .specialist-doctor-hub b{font-size:10px!important}
+}
+</style>
 </body></html>
