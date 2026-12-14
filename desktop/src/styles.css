@@ -4662,3 +4662,15 @@ main.oralyn-auth-layout.oralyn-reference-layout {
 .oralyn-login-card-wordmark .oralyn-platform-tagline{color:#173a57!important;font-size:11px!important;text-align:center!important;padding:0!important;white-space:nowrap!important}
 @media(max-width:900px){.oralyn-reference-story .oralyn-vector-brand{width:min(100%,230px)!important}.oralyn-reference-story .oralyn-approved-wordmark{max-width:205px!important}}
 @media(max-width:560px){.oralyn-reference-story .oralyn-vector-brand{width:min(100%,210px)!important}.oralyn-reference-story .oralyn-approved-wordmark{max-width:190px!important}.oralyn-login-card-wordmark{width:min(100%,205px)!important}}
+
+
+/* Unified approved Oralyn full logo in the Doctor workspace sidebar. */
+.sidebar .brand { align-items:center!important; justify-content:center!important; padding:14px 10px 20px!important; }
+.sidebar .brand .portal-full-logo {
+  display:block!important; width:100%!important; max-width:218px!important;
+  height:auto!important; max-height:74px!important; object-fit:contain!important;
+  border-radius:8px!important; background:#fff!important; padding:5px 8px!important;
+}
+@media(max-width:640px) {
+  .sidebar .brand .portal-full-logo { max-width:184px!important; max-height:62px!important; }
+}
