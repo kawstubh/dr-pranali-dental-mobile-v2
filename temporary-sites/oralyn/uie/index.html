@@ -75,6 +75,45 @@ footer{background:#071b2c;color:#d0dce4;padding:45px 0 22px}.footer-grid{display
 @media(max-width:600px){.uie-hero-layout{padding-top:27px;padding-bottom:12px}.uie-hero-content h1{font-size:39px!important}.uie-hero-lead{font-size:11px!important}.uie-hero-proof{margin-top:16px}.uie-hero-stage{min-height:280px;margin-top:4px}.uie-stage-core{width:128px;height:128px}.uie-stage-core strong{font-size:29px}.uie-stage-ring{width:215px;height:215px}.ring-two{width:260px;height:260px}.ring-three{width:175px;height:175px}.uie-node{width:43%;padding:7px 6px;gap:5px}.uie-node b{font-size:7px}.uie-node small{font-size:5.5px}.uie-node-icon{width:23px;height:23px;flex-basis:23px}.node-specialist,.node-operations{bottom:11%}.uie-stage-caption{font-size:5.5px}.uie-hero-bottom .container{min-height:35px}}
 @media(prefers-reduced-motion:reduce){.uie-node{transition:none}}
 </style>
+
+<style id="uie-hero-refinement">
+/* Refined visual hierarchy, depth and interaction */
+.uie-hero-premium{background:radial-gradient(ellipse at 77% 46%,rgba(0,191,194,.19),transparent 31%),radial-gradient(ellipse at 12% 8%,rgba(216,195,154,.09),transparent 27%),linear-gradient(116deg,#06182a 0%,#0b2b48 54%,#071d32 100%)!important}
+.uie-hero-layout{gap:clamp(18px,3vw,38px)}
+.uie-hero-content{max-width:610px}
+.uie-hero-kicker{padding:7px 11px;box-shadow:inset 0 0 18px #ffffff08}
+.uie-hero-overline{letter-spacing:.23em}
+.uie-hero-content h1{max-width:590px;text-wrap:balance;text-shadow:0 5px 30px #0003}
+.uie-hero-content h1 em{background:linear-gradient(100deg,#a9f3ef,#6ed5d8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.uie-hero-lead{max-width:510px;color:#dce9ef!important}
+.uie-hero-actions .btn-primary{border:1px solid #9af0e8;background:linear-gradient(115deg,#00bfc2,#56d4ce);transition:transform .2s,box-shadow .2s}
+.uie-hero-actions .btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 34px #00bfc255}
+.uie-text-link{padding:9px 0;border-bottom:1px solid #d8c39a66}
+.uie-hero-proof{max-width:510px}
+.uie-hero-proof span{display:flex;align-items:center;gap:7px}
+.uie-hero-stage{filter:drop-shadow(0 18px 32px #0002)}
+.uie-stage-grid{opacity:.11;background-size:22px 22px}
+.uie-stage-ring{border-color:#72e4e36b;box-shadow:0 0 55px #00bfc21c,inset 0 0 30px #00bfc20b}
+.ring-two{border-color:#d8c39a70}
+.ring-three{border-color:#8ce7e87d}
+.uie-stage-core{background:radial-gradient(circle at 36% 25%,#247789 0%,#10445c 42%,#071f38 100%);box-shadow:0 0 0 10px #00bfc21a,0 0 0 22px #00bfc20c,0 0 85px #00bfc24d,inset 0 0 35px #b5ffff22;animation:uieCoreBreath 5s ease-in-out infinite}
+.uie-core-symbol{font-size:23px;text-shadow:0 0 18px #d8c39a88}
+.uie-node{border-color:#9de8e65c;background:linear-gradient(135deg,rgba(21,69,91,.96),rgba(7,31,53,.96));box-shadow:0 12px 30px #0004;backdrop-filter:blur(16px);min-height:58px}
+.uie-node:hover{transform:translateY(-3px) scale(1.015);box-shadow:0 16px 36px #0005,0 0 22px #00bfc222}
+.uie-node[aria-pressed="true"]{border-color:#e2d0a9;background:linear-gradient(135deg,#1d6070,#102c50);box-shadow:0 0 0 1px #d8c39a55,0 12px 32px #0005,0 0 24px #00bfc22a}
+.uie-node[aria-pressed="true"] .uie-node-icon{background:#00bfc239;color:#c0fffa;box-shadow:inset 0 0 14px #00bfc222}
+.uie-node b{font-size:10px;letter-spacing:.01em}
+.uie-node small{font-size:8px;color:#c9dce4}
+.uie-stage-caption{bottom:-2px;max-width:88%;padding:9px 15px;border:1px solid #a2e6e644;border-radius:99px;background:#071f38c9;backdrop-filter:blur(10px);box-shadow:0 8px 24px #0003;letter-spacing:.06em}
+.uie-stage-caption span:first-child{color:#e8d5ae}
+.uie-hero-bottom{background:#041626e8}
+.uie-hero-bottom .container{min-height:45px}
+@keyframes uieCoreBreath{0%,100%{box-shadow:0 0 0 10px #00bfc21a,0 0 0 22px #00bfc20c,0 0 75px #00bfc23d,inset 0 0 35px #b5ffff22}50%{box-shadow:0 0 0 13px #00bfc220,0 0 0 28px #00bfc20e,0 0 92px #00bfc255,inset 0 0 42px #b5ffff2b}}
+@media(max-width:900px){.uie-hero-layout{gap:0}.uie-hero-stage{max-width:650px;width:100%;margin:0 auto}.uie-hero-content{max-width:680px}}
+@media(max-width:600px){.uie-hero-layout{padding-top:30px}.uie-hero-content h1{font-size:clamp(39px,10vw,46px)!important}.uie-hero-lead{max-width:100%;font-size:12px!important}.uie-hero-proof{margin-top:17px;gap:8px 13px}.uie-hero-stage{min-height:292px;margin-top:4px}.uie-node{min-height:48px}.uie-stage-caption{max-width:94%;padding:7px 10px;gap:7px}.uie-hero-bottom .container{padding-top:10px;padding-bottom:10px}}
+@media(prefers-reduced-motion:reduce){.uie-stage-core{animation:none!important}.uie-hero-actions .btn-primary,.uie-node{transition:none!important}}
+</style>
+
 </head>
 <body>
 <header class="navbar"><div class="container nav-inner">
@@ -97,7 +136,7 @@ footer{background:#071b2c;color:#d0dce4;padding:45px 0 22px}.footer-grid{display
 </div>
 <div class="uie-hero-stage" aria-label="Illustration of UIE connecting patient, treatment, specialist and practice intelligence">
 <div class="uie-stage-grid"></div><div class="uie-stage-ring ring-one"></div><div class="uie-stage-ring ring-two"></div><div class="uie-stage-ring ring-three"></div>
-<div class="uie-stage-core"><div class="uie-core-symbol">✳</div><strong>UIE</strong><small>UNIVERSAL INTELLIGENCE<br>ENGINE</small><span class="uie-core-status"><i></i> CONNECTED INTELLIGENCE</span></div>
+<div class="uie-stage-core"><div class="uie-core-symbol">✳</div><strong>UIE</strong><small>UNIVERSAL INTELLIGENCE<br>ENGINE</small><span class="uie-core-status"><i></i> DOCTOR-SUPERVISED SUPPORT</span></div>
 <button class="uie-node node-patient" type="button" data-title="PATIENT INTELLIGENCE" data-detail="Records · supported images · reports" aria-pressed="true"><span class="uie-node-icon">◉</span><div><b>Patient intelligence</b><small>Records · Images · Reports</small></div></button>
 <button class="uie-node node-treatment" type="button" data-title="TREATMENT INTELLIGENCE" data-detail="Findings · options · doctor-reviewed plans" aria-pressed="false"><span class="uie-node-icon">⌁</span><div><b>Treatment intelligence</b><small>Findings · Options · Plans</small></div></button>
 <button class="uie-node node-specialist" type="button" data-title="SPECIALIST INTELLIGENCE" data-detail="Expertise · referrals · coordination" aria-pressed="false"><span class="uie-node-icon">✚</span><div><b>Specialist intelligence</b><small>Expertise · Referrals</small></div></button>
