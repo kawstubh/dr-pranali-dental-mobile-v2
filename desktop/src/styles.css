@@ -4674,3 +4674,55 @@ main.oralyn-auth-layout.oralyn-reference-layout {
 @media(max-width:640px) {
   .sidebar .brand .portal-full-logo { max-width:184px!important; max-height:62px!important; }
 }
+
+
+/* FINAL DOCTOR LOGIN LOGO CORRECTION — full approved Oralyn master lockup. */
+.oralyn-auth-layout:not(.assistant-reference-layout) .oralyn-reference-story header.oralyn-auth-brand {
+  display:block!important; width:100%!important; max-width:100%!important;
+  height:auto!important; min-height:0!important; margin:0 0 28px!important;
+  padding:0!important; overflow:visible!important; background:transparent!important;
+  border:0!important; box-shadow:none!important;
+}
+.oralyn-auth-layout:not(.assistant-reference-layout) .oralyn-reference-story header.oralyn-auth-brand .oralyn-vector-brand {
+  display:flex!important; flex-direction:column!important; align-items:flex-start!important;
+  justify-content:center!important; gap:4px!important;
+  width:min(100%,390px)!important; max-width:390px!important;
+  height:auto!important; min-height:0!important; margin:0!important;
+  padding:10px 12px!important; box-sizing:border-box!important;
+  background:#fff!important; border:1px solid rgba(255,255,255,.85)!important;
+  border-radius:12px!important; box-shadow:0 5px 18px rgba(0,0,0,.14)!important;
+}
+.oralyn-auth-layout:not(.assistant-reference-layout) .oralyn-reference-story header.oralyn-auth-brand .oralyn-approved-wordmark {
+  display:block!important; width:100%!important; max-width:366px!important;
+  height:auto!important; max-height:none!important; object-fit:contain!important;
+  object-position:left center!important; filter:none!important; background:transparent!important;
+}
+.oralyn-auth-layout:not(.assistant-reference-layout) .oralyn-reference-card .oralyn-login-card-wordmark {
+  display:flex!important; align-items:center!important; justify-content:center!important;
+  width:min(100%,360px)!important; max-width:360px!important;
+  height:auto!important; min-height:0!important; margin:0 auto 20px!important;
+  padding:0!important; overflow:visible!important; background:transparent!important;
+  border:0!important; border-radius:0!important; box-shadow:none!important;
+}
+.oralyn-auth-layout:not(.assistant-reference-layout) .oralyn-reference-card .oralyn-login-card-wordmark img {
+  display:block!important; width:100%!important; max-width:360px!important;
+  height:auto!important; max-height:none!important; object-fit:contain!important;
+  object-position:center!important; filter:none!important; background:transparent!important;
+  border:0!important; border-radius:0!important; padding:0!important; box-shadow:none!important;
+}
+@media(max-width:900px) {
+ .oralyn-auth-layout:not(.assistant-reference-layout) .oralyn-reference-story header.oralyn-auth-brand .oralyn-vector-brand {
+   width:min(100%,330px)!important; max-width:330px!important;
+ }
+ .oralyn-auth-layout:not(.assistant-reference-layout) .oralyn-reference-card .oralyn-login-card-wordmark {
+   width:min(100%,300px)!important; max-width:300px!important;
+ }
+}
+@media(max-width:560px) {
+ .oralyn-auth-layout:not(.assistant-reference-layout) .oralyn-reference-story header.oralyn-auth-brand .oralyn-vector-brand {
+   width:min(100%,290px)!important; max-width:290px!important; padding:8px!important;
+ }
+ .oralyn-auth-layout:not(.assistant-reference-layout) .oralyn-reference-card .oralyn-login-card-wordmark {
+   width:min(100%,260px)!important; max-width:260px!important;
+ }
+}
