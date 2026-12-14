@@ -826,4 +826,31 @@ play.addEventListener('click',function(){if(timer){stop();return}if(current===3)
  #uie-page .cap-section .section-head h2{font-size:28px!important;line-height:1.2!important;min-height:2.4em!important}
 }
 </style>
+
+<style id="specialist-compact-height-v5">
+/* Reduce excess vertical whitespace in the referral diagram */
+#specialists .specialist-network-stage{align-items:center!important;margin-top:10px!important;gap:14px!important}
+#specialists .specialist-network-canvas{
+ min-height:340px!important;height:340px!important;
+ grid-template-rows:repeat(3,minmax(0,1fr))!important;
+ gap:5px!important;padding:12px 14px!important;
+}
+#specialists .specialist-network-intro{padding:20px 20px!important}
+#specialists .specialist-node{height:68px!important;min-height:68px!important;padding:8px 10px!important}
+#specialists .specialist-node-icon{flex-basis:40px!important;width:40px!important;height:40px!important;font-size:23px!important}
+#specialists .specialist-node b{font-size:13px!important}
+#specialists .specialist-node small{font-size:9px!important}
+#specialists .specialist-doctor-hub{width:145px!important;height:145px!important}
+#specialists .specialist-doctor-icon{width:48px!important;height:48px!important}
+#specialists .specialist-doctor-hub b{font-size:14px!important}
+#specialists .specialist-platform-glow{height:12px!important}
+@media(max-width:900px){
+ #specialists .specialist-network-canvas{height:340px!important;min-height:340px!important}
+}
+@media(max-width:600px){
+ #specialists .specialist-network-canvas{height:320px!important;min-height:320px!important;grid-template-rows:repeat(3,minmax(0,1fr))!important;padding:8px 5px!important}
+ #specialists .specialist-node{height:56px!important;min-height:56px!important}
+ #specialists .specialist-doctor-hub{width:104px!important;height:104px!important}
+}
+</style>
 </body></html>
