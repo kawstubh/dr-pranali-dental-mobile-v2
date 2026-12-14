@@ -908,4 +908,15 @@ play.addEventListener('click',function(){if(timer){stop();return}if(current===3)
 @media(max-width:900px){#specialists .specialist-directory-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){#specialists .specialist-directory{padding:15px 10px}#specialists .specialist-directory-head h4{font-size:15px}#specialists .specialist-directory-head>span{display:none}#specialists .specialist-directory-grid{gap:8px}#specialists .specialist-directory-card{padding:11px}}
 </style>
+<style id="specialist-directory-full-width-fix-v2">
+/* Directory is a full-width row beneath the photo gallery, not a narrow grid cell */
+#specialists .specialist-directory{grid-column:1/-1!important;width:100%!important;min-width:0!important;display:block!important;box-sizing:border-box!important;margin-top:18px!important}
+#specialists .specialist-directory-head{width:100%!important;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important}
+#specialists .specialist-directory-grid{width:100%!important;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:12px!important}
+#specialists .specialist-directory-card{width:auto!important;min-width:0!important;box-sizing:border-box!important;overflow-wrap:anywhere}
+#specialists .specialist-directory-card b{font-size:13px!important;line-height:1.4!important}
+#specialists .specialist-directory-card p{font-size:11px!important;line-height:1.5!important}
+@media(max-width:900px){#specialists .specialist-directory-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:600px){#specialists .specialist-directory-grid{grid-template-columns:1fr!important;gap:9px!important}#specialists .specialist-directory-head{align-items:flex-start!important}}
+</style>
 </body></html>
