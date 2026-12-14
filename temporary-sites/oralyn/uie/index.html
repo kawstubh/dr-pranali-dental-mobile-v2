@@ -880,4 +880,9 @@ play.addEventListener('click',function(){if(timer){stop();return}if(current===3)
  #specialists .specialist-doctor-hub b{font-size:10px!important}
 }
 </style>
+<style id="specialist-hub-micro-adjust-v1">
+/* Move only the Treating Doctor hub down slightly; preserve chart dimensions and every card position */
+#specialists .specialist-doctor-hub{transform:translateY(12px)!important}
+@media(max-width:600px){#specialists .specialist-doctor-hub{transform:translateY(7px)!important}}
+</style>
 </body></html>
