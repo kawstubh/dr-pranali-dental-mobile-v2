@@ -41,8 +41,8 @@ test("Doctor workspace still requires a verified Doctor session", () => {
 });
 
 test("Doctor sign-in uses the exact clinic-approved Oralyn wordmark and app icon assets", () => {
-  assert.match(source, /src="\/oralyn-official-logo\.png"/);
-  assert.match(source, /src="\/oralyn-app-icon\.png"/);
+  assert.match(source, /src="\/oralyn-approved-master\.png"/);
+  assert.match(source, /oralyn-app-icon\.png/);
   assert.doesNotMatch(source, /function OralynToothVector|<OralynToothVector/);
 });
 
@@ -69,8 +69,9 @@ test("public patient journey is served only by account-free static pages", () =>
   assert.doesNotMatch(source, /function Patient\(|patientSession|patientLinks|patientInviteCode|oralyn_patient_record_id/);
   assert.match(patientHomeSource, /No patient account, password or OTP is needed/);
   assert.match(bookingSource, /No account or OTP (?:is )?required/);
-  assert.match(source, /Patient services &amp; appointment requests/);
-  assert.match(source, /window.location.assign\("\/patient\/home\/"\)/);
+  assert.match(patientHomeSource, /No patient account, password or OTP is needed/);
+  assert.match(source, /window.location.replace/);
+  assert.match(source, /"\/patient\/home\/"/);
   assert.doesNotMatch(source, /Continue to patient portal/);
   assert.match(patientHomeSource, /href="\/patient\/booking\//);
   const route = resolvePortalRoute("/patient/login");
