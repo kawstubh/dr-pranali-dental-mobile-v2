@@ -847,7 +847,7 @@ buttons.forEach(btn=>btn.addEventListener('click',()=>{const v=data[btn.dataset.
 </style>
 
 </head>
-<body>
+<body class="uie-page">
 <header class="navbar"><div class="container nav-inner">
 <a class="brand" href="/" aria-label="Oralyn home"><img src="/assets/oralyn-approved-master.png" alt="Oralyn logo"></a>
 <nav aria-label="Main navigation"><ul class="nav-links" id="navLinks">
@@ -1869,98 +1869,149 @@ play.addEventListener('click',function(){if(timer){stop();return}if(current===3)
  }));
 })();
 </script>
-<style id="uie-mobile-first-layout-fix">
-/* Dedicated UIE mobile experience: readable, single-column clinical storytelling. */
-@media (max-width:700px) {
-  #uie-page, #uie-page * {min-width:0}
-  #uie-page {overflow-x:clip}
-  #uie-page .container {width:calc(100% - 32px)!important;max-width:560px!important}
-  #uie-page .nav-inner {height:64px!important;gap:10px!important}
-  #uie-page .nav-links.open {z-index:1205!important;background:#fff!important}
-  #uie-page .nav-links a {color:#102c50!important;font-size:14px!important;font-weight:750!important}
-  #uie-page .nav-actions {display:none!important}
-  #uie-page .hero {padding:38px 0 30px!important}
-  #uie-page .hero-grid {grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
-  #uie-page .hero h1 {font-size:clamp(36px,10vw,46px)!important;line-height:1.08!important}
-  #uie-page .hero p {font-size:14px!important;line-height:1.65!important}
-  #uie-page .hero-visual {width:100%!important;min-height:300px!important;overflow:hidden}
-  #uie-page .core {width:150px!important;height:150px!important}
-  #uie-page .core b {font-size:34px!important}
-  #uie-page .orbit-label {max-width:44%!important;padding:8px!important;font-size:9px!important;overflow-wrap:anywhere}
-  #uie-page .orbit-label span {font-size:8px!important}
-  #uie-page .section {padding:38px 0!important}
-  #uie-page .section h2 {font-size:clamp(26px,7.5vw,32px)!important;line-height:1.18!important}
-  #uie-page .section-head {margin-bottom:20px!important}
-  #uie-page .section-head p,
-  #uie-page .section p {font-size:13px!important;line-height:1.65!important}
-  #uie-page .intro-grid {grid-template-columns:1fr!important}
-  #uie-page .intro-grid div {padding:13px 0!important;border-right:0!important}
-  #uie-page .cap-grid {grid-template-columns:1fr!important;gap:12px!important}
-  #uie-page .cap {padding:17px!important}
-  #uie-page .cap h3 {font-size:19px!important}
-  #uie-page .cap p {font-size:13px!important;line-height:1.55!important}
-  #uie-page .two-col,
-  #uie-page .safety,
-  #uie-page .roadmap {grid-template-columns:minmax(0,1fr)!important;gap:16px!important}
-  #uie-page .workflow {grid-template-columns:1fr!important;gap:10px!important}
-  #uie-page .step {padding:16px!important}
-  #uie-page .step h3 {font-size:15px!important}
-  #uie-page .step p {font-size:12px!important;line-height:1.55!important}
-  #uie-page .specialty-grid {grid-template-columns:repeat(2,minmax(0,1fr))!important}
-  #uie-page .adapter-grid {grid-template-columns:repeat(2,minmax(0,1fr))!important}
-  #uie-page .adapter {padding:13px 10px!important}
-  #uie-page .adapter b {font-size:12px!important}
-  #uie-page .adapter span {font-size:10px!important}
-  #uie-page .data-table {display:block!important;width:100%!important;max-width:100%!important;overflow-x:auto!important;-webkit-overflow-scrolling:touch!important}
-  #uie-page .data-table th,#uie-page .data-table td {min-width:135px!important;padding:10px!important;font-size:12px!important;line-height:1.5!important}
-  #uie-page .cta {padding:22px!important;display:block!important}
-  #uie-page .cta h2 {font-size:26px!important}
-  #uie-page .footer-grid {grid-template-columns:1fr!important;gap:18px!important}
-  #uie-page .footer-grid>div:first-child {grid-column:auto!important}
-  #uie-page .footer-bottom {display:grid!important;gap:8px!important}
-  #uie-page .uie-film-frame {min-height:540px!important;aspect-ratio:auto!important}
-  #uie-page .uie-film-copy {top:6%!important;left:6%!important;width:88%!important}
-  #uie-page .uie-film-copy h3 {font-size:26px!important;line-height:1.15!important}
-  #uie-page .uie-film-copy p {font-size:12px!important;line-height:1.55!important}
-  #uie-page .uie-film-panel {right:4%!important;bottom:4%!important;width:48%!important}
-  #uie-page .uie-film-controls {align-items:stretch!important;flex-direction:column!important}
-  #uie-page .uie-film-controls .film-nav {display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;width:100%!important}
-  #uie-page .uie-film-controls button {font-size:11px!important;padding:10px!important}
-  #uie-page .uie-domain-grid {grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
-  #uie-page .uie-domain-card {padding:12px!important}
-  #uie-page .uie-domain-card b {font-size:12px!important}
-  #uie-page .uie-domain-card small {font-size:10px!important;line-height:1.45!important}
-  #uie-page .uie-domain-detail {grid-template-columns:1fr!important;gap:12px!important;padding:14px!important}
-  #uie-page .uie-visual-showcase {grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
-  #uie-page .journey-track {grid-template-columns:repeat(5,128px)!important;overflow-x:auto!important}
-  #uie-page .journey-output {grid-template-columns:1fr!important}
-  #uie-page .vendor-visuals {grid-template-columns:1fr!important}
-  #uie-page .procedure-feature-grid {display:grid!important;grid-template-columns:1fr!important;grid-auto-flow:row!important;overflow:visible!important}
-  #uie-page .procedure-feature-grid>.procedure-feature {width:100%!important;min-height:0!important}
-  #uie-page #procurement .container.two-col>div:nth-child(2)>.vendor-feature-list,
-  #uie-page #procurement .container.two-col>div:nth-child(3)>.procedure-feature-grid {grid-template-columns:1fr!important;grid-auto-flow:row!important}
-  #uie-page .readiness-demo-body {grid-template-columns:1fr!important}
-  #uie-page .readiness-checklist label {font-size:12px!important;line-height:1.45!important}
-  #uie-page .uie-hero-layout {grid-template-columns:1fr!important;padding:32px 0 20px!important;gap:0!important}
-  #uie-page .uie-hero-content h1 {font-size:clamp(40px,10vw,48px)!important}
-  #uie-page .uie-hero-lead {font-size:13px!important}
-  #uie-page .uie-hero-stage {min-height:300px!important}
-  #uie-page .uie-node b {font-size:9px!important}
-  #uie-page .uie-node small {font-size:8px!important}
-  #uie-page .uie-stage-caption {font-size:7px!important}
-  #uie-page .uie-hero-proof span {font-size:9px!important}
-  #uie-page .uie-hero-bottom span {font-size:8px!important}
-  #uie-page .specialist-network-stage {grid-template-columns:1fr!important}
-  #uie-page .specialist-network-canvas {max-width:100%!important;grid-template-columns:minmax(0,1fr) 88px minmax(0,1fr)!important}
-  #uie-page .specialist-node b {font-size:9px!important}
-  #uie-page .specialist-node small {font-size:8px!important}
+<style id="uie-dedicated-mobile-design-v2">
+/* UIE mobile art direction: compact clinical-tech product experience, not a shrunk desktop page. */
+@media (max-width: 760px) {
+ body.uie-page{overflow-x:hidden;background:#fff}
+ body.uie-page .container{width:calc(100% - 36px)!important;max-width:560px!important;margin-inline:auto!important}
+ body.uie-page .navbar{position:sticky;top:0;z-index:1500;background:rgba(255,255,255,.98)!important;backdrop-filter:blur(16px);box-shadow:0 4px 18px rgba(7,29,50,.07)}
+ body.uie-page .nav-inner{height:66px!important;display:flex!important;justify-content:space-between!important;gap:12px!important}
+ body.uie-page .brand img{width:142px!important;height:48px!important}
+ body.uie-page .nav-actions{display:flex!important;margin-left:auto!important;gap:0!important}
+ body.uie-page .nav-actions .btn{display:none!important}
+ body.uie-page .menu{display:grid!important;place-items:center!important;width:42px!important;height:42px!important;padding:0!important;border:1px solid #d4e3e8!important;background:#f8fbfb!important;color:#102c50!important;border-radius:12px!important;font-size:23px!important}
+ body.uie-page nav{position:static!important}
+ body.uie-page .nav-links{display:none!important;position:absolute!important;top:66px!important;left:0!important;right:0!important;padding:8px 22px 16px!important;margin:0!important;background:#fff!important;border-bottom:1px solid #dce8eb!important;box-shadow:0 18px 25px rgba(7,29,50,.13)!important;z-index:1501!important}
+ body.uie-page .nav-links.open{display:grid!important;gap:0!important}
+ body.uie-page .nav-links li{padding:0!important;border-bottom:1px solid #edf1f3!important}
+ body.uie-page .nav-links li:last-child{border-bottom:0!important}
+ body.uie-page .nav-links a{display:flex!important;align-items:center!important;min-height:48px!important;color:#102c50!important;font-size:14px!important;font-weight:750!important}
+ body.uie-page .nav-links a.active{color:#008f91!important}
+ body.uie-page .uie-hero-premium{min-height:0!important;padding:0!important;background:radial-gradient(ellipse at 88% 34%,rgba(0,191,194,.2),transparent 36%),linear-gradient(150deg,#06182a 0%,#102f50 62%,#082638 100%)!important}
+ body.uie-page .uie-hero-layout{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:8px!important;padding:34px 0 18px!important}
+ body.uie-page .uie-hero-content{width:100%!important;max-width:none!important}
+ body.uie-page .uie-hero-kicker{font-size:8px!important;letter-spacing:.12em!important;padding:7px 10px!important}
+ body.uie-page .uie-hero-overline{margin-top:20px!important;font-size:9px!important;letter-spacing:.16em!important}
+ body.uie-page .uie-hero-content h1{font-size:clamp(39px,10.5vw,49px)!important;line-height:1.04!important;letter-spacing:-.035em!important;margin:11px 0 14px!important}
+ body.uie-page .uie-hero-lead{font-size:13px!important;line-height:1.68!important;color:#d7e6ee!important;max-width:100%!important}
+ body.uie-page .uie-hero-actions{display:grid!important;grid-template-columns:1fr!important;gap:13px!important;margin-top:20px!important;justify-items:start!important}
+ body.uie-page .uie-hero-actions .btn-primary{min-height:46px!important;padding:12px 16px!important;font-size:12px!important}
+ body.uie-page .uie-text-link{font-size:12px!important}
+ body.uie-page .uie-hero-proof{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important;margin-top:22px!important;padding-top:14px!important}
+ body.uie-page .uie-hero-proof span{font-size:9px!important;line-height:1.35!important}
+ body.uie-page .uie-hero-proof b{display:block!important;margin:0 0 4px!important;font-size:9px!important}
+ body.uie-page .uie-hero-stage{width:100%!important;min-height:290px!important;height:290px!important;margin:4px auto 0!important;overflow:hidden!important}
+ body.uie-page .uie-stage-core{width:142px!important;height:142px!important}
+ body.uie-page .uie-stage-core strong{font-size:34px!important}
+ body.uie-page .uie-core-symbol{font-size:20px!important}
+ body.uie-page .uie-stage-ring{width:225px!important;height:225px!important}
+ body.uie-page .ring-two{width:270px!important;height:270px!important}
+ body.uie-page .ring-three{width:185px!important;height:185px!important}
+ body.uie-page .uie-node{width:43%!important;min-height:54px!important;padding:8px 7px!important;gap:6px!important;border-radius:10px!important}
+ body.uie-page .uie-node-icon{width:25px!important;height:25px!important;flex:0 0 25px!important;font-size:13px!important}
+ body.uie-page .uie-node b{font-size:8px!important;line-height:1.3!important}
+ body.uie-page .uie-node small{font-size:7px!important;line-height:1.3!important}
+ body.uie-page .node-patient,body.uie-page .node-treatment{top:3%!important}
+ body.uie-page .node-specialist,body.uie-page .node-operations{bottom:9%!important}
+ body.uie-page .uie-stage-caption{font-size:6px!important;bottom:0!important}
+ body.uie-page .uie-hero-bottom .container{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;justify-content:stretch!important;padding-top:13px!important;padding-bottom:13px!important}
+ body.uie-page .uie-hero-bottom span{font-size:8px!important;line-height:1.4!important}
+ body.uie-page .section{padding:42px 0!important}
+ body.uie-page .section-head{margin-bottom:19px!important}
+ body.uie-page .section-head .kicker,body.uie-page .kicker{font-size:9px!important;letter-spacing:.13em!important}
+ body.uie-page .section h2,body.uie-page .uie-film-head h2{font-size:clamp(27px,7.5vw,34px)!important;line-height:1.14!important;margin:8px 0 10px!important}
+ body.uie-page .section-head p,body.uie-page .section p{font-size:13px!important;line-height:1.65!important}
+ body.uie-page .intro-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:0!important}
+ body.uie-page .intro-grid div{padding:14px 10px!important;border-right:1px solid var(--line)!important;border-bottom:1px solid var(--line)!important}
+ body.uie-page .intro-grid div:nth-child(2n){border-right:0!important}
+ body.uie-page .intro-grid b{font-size:17px!important}
+ body.uie-page .intro-grid span{font-size:10px!important}
+ body.uie-page .cap-grid{grid-template-columns:1fr!important;gap:11px!important}
+ body.uie-page .cap{padding:17px!important;border-radius:14px!important}
+ body.uie-page .cap h3{font-size:19px!important;margin:10px 0 6px!important}
+ body.uie-page .cap p{font-size:12px!important;line-height:1.55!important}
+ body.uie-page .two-col,body.uie-page .safety,body.uie-page .roadmap{grid-template-columns:1fr!important;gap:14px!important}
+ body.uie-page .workflow{grid-template-columns:1fr 1fr!important;gap:9px!important}
+ body.uie-page .step{padding:14px!important;border-radius:13px!important}
+ body.uie-page .step h3{font-size:13px!important;line-height:1.35!important}
+ body.uie-page .step p{font-size:11px!important;line-height:1.5!important}
+ body.uie-page .specialty-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+ body.uie-page .specialty{padding:12px!important}
+ body.uie-page .specialty b{font-size:12px!important}
+ body.uie-page .specialty span{font-size:10px!important}
+ body.uie-page .adapter-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+ body.uie-page .adapter{padding:12px 9px!important}
+ body.uie-page .adapter b{font-size:11px!important}
+ body.uie-page .adapter span{font-size:9px!important}
+ body.uie-page .data-table{display:block!important;width:100%!important;overflow-x:auto!important;-webkit-overflow-scrolling:touch!important}
+ body.uie-page .data-table th,body.uie-page .data-table td{min-width:145px!important;padding:10px!important;font-size:11px!important;line-height:1.5!important}
+ body.uie-page .uie-film{padding:40px 0!important}
+ body.uie-page .uie-film-head{margin-bottom:18px!important}
+ body.uie-page .uie-film-frame{min-height:490px!important;aspect-ratio:auto!important;border-radius:16px!important}
+ body.uie-page .uie-film-copy{top:7%!important;left:7%!important;width:86%!important;transform:none!important}
+ body.uie-page .uie-film-copy h3{font-size:26px!important;line-height:1.13!important}
+ body.uie-page .uie-film-copy p{font-size:12px!important;line-height:1.55!important}
+ body.uie-page .uie-film-orb{width:155px!important;top:64%!important}
+ body.uie-page .uie-film-orbit{width:250px!important;top:64%!important}
+ body.uie-page .uie-film-orbit.two{width:225px!important;top:64%!important}
+ body.uie-page .uie-film-panel{right:4%!important;bottom:4%!important;width:49%!important;padding:9px!important}
+ body.uie-page .uie-film-panel b{font-size:9px!important}
+ body.uie-page .uie-film-panel span{font-size:8px!important}
+ body.uie-page .uie-film-controls{align-items:stretch!important;flex-direction:column!important;gap:10px!important}
+ body.uie-page .uie-film-controls .film-nav{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;width:100%!important}
+ body.uie-page .uie-film-controls button{font-size:10px!important;padding:10px!important}
+ body.uie-page .uie-film-note{text-align:left!important;font-size:9px!important}
+ body.uie-page .uie-visual-showcase{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+ body.uie-page .uie-visual-card{min-height:160px!important}
+ body.uie-page .uie-visual-card b{font-size:12px!important}
+ body.uie-page .uie-visual-card span{font-size:9px!important}
+ body.uie-page .uie-domain-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+ body.uie-page .uie-domain-card{padding:11px!important}
+ body.uie-page .uie-domain-card b{font-size:11px!important}
+ body.uie-page .uie-domain-card small{font-size:9px!important;line-height:1.4!important}
+ body.uie-page .uie-domain-detail{grid-template-columns:1fr!important;gap:10px!important;padding:14px!important}
+ body.uie-page .journey-track{display:flex!important;gap:9px!important;overflow-x:auto!important;padding:4px 2px 12px!important;scroll-snap-type:x mandatory!important}
+ body.uie-page .journey-node{flex:0 0 128px!important;scroll-snap-align:start!important}
+ body.uie-page .journey-output{grid-template-columns:1fr!important;gap:10px!important;padding:14px!important}
+ body.uie-page #procurement .two-col{display:flex!important;flex-direction:column!important;gap:18px!important}
+ body.uie-page #procurement .two-col>div{width:100%!important;max-width:none!important}
+ body.uie-page .vendor-visuals{grid-template-columns:1fr!important;gap:10px!important}
+ body.uie-page .procedure-feature-grid{display:grid!important;grid-template-columns:1fr!important;grid-auto-flow:row!important;gap:9px!important;overflow:visible!important}
+ body.uie-page .procedure-feature-grid>.procedure-feature{width:100%!important;min-height:0!important;padding:12px!important}
+ body.uie-page #procurement .container.two-col>div:nth-child(2)>.vendor-feature-list{display:grid!important;grid-template-columns:1fr!important;grid-auto-flow:row!important}
+ body.uie-page #procurement .container.two-col>div:nth-child(3)>.procedure-feature-grid{display:grid!important;grid-template-columns:1fr!important;grid-auto-flow:row!important}
+ body.uie-page .readiness-demo{padding:12px!important}
+ body.uie-page .readiness-demo-body{grid-template-columns:1fr!important}
+ body.uie-page .readiness-checklist label{font-size:12px!important;line-height:1.45!important}
+ body.uie-page .readiness-status{min-height:0!important}
+ body.uie-page .uie-clinical-banner{grid-template-columns:1fr!important;padding:23px 19px!important}
+ body.uie-page .uie-clinical-columns{grid-template-columns:1fr!important}
+ body.uie-page .specialist-network-stage{grid-template-columns:1fr!important}
+ body.uie-page .specialist-network-canvas{max-width:100%!important;height:320px!important;min-height:320px!important;grid-template-columns:minmax(0,1fr) 88px minmax(0,1fr)!important;padding:7px 3px!important}
+ body.uie-page .specialist-node{height:54px!important;min-height:54px!important;padding:5px!important;gap:4px!important}
+ body.uie-page .specialist-node b{font-size:8px!important}
+ body.uie-page .specialist-node small{font-size:7px!important}
+ body.uie-page .specialist-doctor-hub{width:88px!important;height:88px!important;top:8px!important}
+ body.uie-page .specialist-doctor-icon{width:29px!important;height:29px!important}
+ body.uie-page .specialist-doctor-hub b{font-size:9px!important}
+ body.uie-page .cta{display:block!important;padding:22px!important;border-radius:16px!important}
+ body.uie-page .cta h2{font-size:26px!important}
+ body.uie-page .cta .btn{margin-top:14px!important}
+ body.uie-page .footer-grid{grid-template-columns:1fr!important;gap:17px!important}
+ body.uie-page .footer-grid>div:first-child{grid-column:auto!important}
+ body.uie-page .footer-bottom{display:grid!important;gap:9px!important}
+ body.uie-page footer{padding:32px 0 20px!important}
 }
-@media(max-width:380px) {
-  #uie-page .container {width:calc(100% - 24px)!important}
-  #uie-page .specialty-grid,#uie-page .adapter-grid,#uie-page .uie-domain-grid {grid-template-columns:1fr!important}
-  #uie-page .hero-visual {min-height:270px!important}
-  #uie-page .orbit-label {max-width:42%!important;font-size:8px!important}
-  #uie-page .uie-node b {font-size:8px!important}
+@media(max-width:390px){
+ body.uie-page .container{width:calc(100% - 28px)!important}
+ body.uie-page .uie-hero-stage{min-height:265px!important;height:265px!important}
+ body.uie-page .uie-stage-core{width:126px!important;height:126px!important}
+ body.uie-page .uie-stage-core strong{font-size:29px!important}
+ body.uie-page .uie-node{width:44%!important;padding:6px 5px!important}
+ body.uie-page .uie-node b{font-size:7px!important}
+ body.uie-page .workflow{grid-template-columns:1fr!important}
+ body.uie-page .specialty-grid,body.uie-page .adapter-grid{grid-template-columns:1fr 1fr!important}
+ body.uie-page .uie-film-frame{min-height:510px!important}
 }
 </style>
 
