@@ -1162,4 +1162,21 @@ play.addEventListener('click',function(){if(timer){stop();return}if(current===3)
  #procurement .two-col>div:nth-child(2)>.vendor-feature-list{grid-template-columns:1fr!important}
 }
 </style>
+<style id="vendor-grid-specificity-fix-v6">
+/* Match the later procedure-grid selector's specificity so Vendor panels stay 3-up. */
+#procurement .two-col>div:not(.uie-editorial-visual)>.vendor-feature-list{
+ display:grid!important;
+ grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ grid-auto-flow:initial!important;
+ gap:12px!important;
+ align-items:stretch!important;
+ width:100%!important;
+}
+#procurement .two-col>div:not(.uie-editorial-visual)>.vendor-feature-list>.feature{
+ min-width:0!important;width:auto!important;max-width:none!important;height:100%!important;
+}
+@media(max-width:700px){
+ #procurement .two-col>div:not(.uie-editorial-visual)>.vendor-feature-list{grid-template-columns:1fr!important}
+}
+</style>
 </body></html>
