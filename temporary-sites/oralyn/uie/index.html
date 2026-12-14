@@ -582,6 +582,19 @@ buttons.forEach(btn=>btn.addEventListener('click',()=>{const v=data[btn.dataset.
 .uie-domain-card small{position:relative;color:#f0f6f8!important;font-size:12px!important;font-weight:600!important;line-height:1.45!important;text-shadow:0 1px 4px #0009}
 .uie-domain-card em{position:relative;color:#9ff0e9!important;font-size:11px!important;font-weight:800!important}
 @media(max-width:760px){.uie-domain-card{min-height:124px!important;padding:12px!important}.uie-domain-card b{font-size:14px!important}.uie-domain-card small{font-size:11px!important}}
+</style><style id="uie-domain-card-remove-blue-tint-v5">
+/* Remove the blue colour cast: retain blurred photos with a neutral charcoal veil */
+.uie-domain-card:after{
+ background:linear-gradient(110deg,rgba(18,18,18,.48),rgba(18,18,18,.28))!important;
+}
+.uie-domain-card:before{
+ opacity:.88!important;
+ filter:blur(7px) saturate(1.08)!important;
+}
+.uie-domain-card:hover:before{opacity:.96!important}
+.uie-domain-card b,.uie-domain-card small{
+ text-shadow:0 1px 4px rgba(0,0,0,.72)!important;
+}
 </style></head>
 <body>
 <header class="navbar"><div class="container nav-inner">
