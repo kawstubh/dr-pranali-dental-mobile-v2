@@ -273,3 +273,27 @@ main.oralyn-auth-layout.oralyn-reference-layout {
 .assistant-reference-layout .oralyn-login-card-wordmark .oralyn-platform-tagline{color:#173a57!important;font-size:11px!important;text-align:center!important;padding:0!important;white-space:nowrap!important}
 @media(max-width:900px){.assistant-reference-layout .oralyn-auth-story .oralyn-vector-brand{width:min(100%,230px)!important}.assistant-reference-layout .oralyn-auth-story .oralyn-approved-wordmark{max-width:205px!important}}
 @media(max-width:560px){.assistant-reference-layout .oralyn-auth-story .oralyn-vector-brand{width:min(100%,210px)!important}.assistant-reference-layout .oralyn-auth-story .oralyn-approved-wordmark{max-width:190px!important}.assistant-reference-layout .oralyn-login-card-wordmark{width:min(100%,205px)!important}}
+
+
+/* Unified approved Oralyn full logo in the Assistant workspace header. */
+.assistant-shell .assistant-topbar .assistant-brand {
+  display:flex!important; align-items:center!important; gap:18px!important;
+  min-width:0!important;
+}
+.assistant-shell .assistant-topbar .assistant-brand .portal-full-logo {
+  display:block!important; width:min(34vw,238px)!important; height:auto!important;
+  max-height:76px!important; object-fit:contain!important; border-radius:0!important;
+  background:transparent!important; padding:0!important;
+}
+.assistant-shell .assistant-topbar .assistant-brand span {
+  font-size:10px!important; font-weight:800!important; letter-spacing:.12em!important;
+  color:#0c3b82!important; white-space:nowrap!important;
+}
+@media(max-width:640px) {
+  .assistant-shell .assistant-topbar { gap:10px!important; padding:10px 14px!important; }
+  .assistant-shell .assistant-topbar .assistant-brand { gap:8px!important; }
+  .assistant-shell .assistant-topbar .assistant-brand .portal-full-logo {
+    width:min(42vw,172px)!important; max-height:58px!important;
+  }
+  .assistant-shell .assistant-topbar .assistant-brand span { font-size:8px!important; letter-spacing:.07em!important; }
+}
