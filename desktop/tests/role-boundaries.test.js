@@ -158,7 +158,8 @@ test("private document actions remain fail-closed until storage and malware scan
 test("patient sessions, record linking and patient-account storage are absent from the portal shell", () => {
   assert.doesNotMatch(source, /patientSession|patientLinks|patientInviteCode|oralyn_patient_record_id|Link patient record|Clinic invite code/);
   assert.doesNotMatch(apiSource, /patientLink:|patientLinkedRecords:/);
-  assert.match(source, /window\.location\.assign\("\/patient\/home\/"\)/);
+  assert.match(source, /window\.location\.replace/);
+  assert.match(source, /"\/patient\/home\/"/);
 });
 
 test("public patient booking remains separate from Doctor identity and tenant APIs", () => {
