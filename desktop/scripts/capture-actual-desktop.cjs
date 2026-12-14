@@ -47,7 +47,13 @@ async function waitFor(fn, timeoutMs = 30000) {
     } catch {}
     await sleep(250);
   }
-  throw new Error("Timed out waiting for " + baseUrl);
+  let lastState = "unavailable";
+  try {
+    lastState = await evaluate("JSON.stringify({href: location.href, path: location.pathname, title: document.title, text: (document.body?.innerText || '').slice(0, 500)})");
+  } catch (error) {
+    lastState = String(error?.message || error);
+  }
+  throw new Error("Timed out waiting for " + baseUrl + "; browser state: " + lastState);
 }
 
 function send(method, params = {}) {
@@ -592,9 +598,9 @@ async function captureAssistantAdminGate() {
       "assistant-login"
     );
     accessibilityResults.assistantKeyboardFocus = await verifyKeyboardFocus();
-    await send("Page.navigate", { url: baseUrl + "/" });
+    await send("Page.navigate", { url: baseUrl + "/doctor/dashboard" });
     await waitFor(() => evaluate(
-      'location.pathname === "/" && document.body.innerText.includes("Sign in with your clinic-issued email and password")'
+      'location.pathname === "/doctor/dashboard" && document.body.innerText.includes("Sign in with your clinic-issued email and password")'
     ));
     const switchedToPatient = await evaluate(
       "(() => { const button = document.querySelector('button.oralyn-patient-link'); if (!button || !(button.innerText || '').includes('Book an appointment')) return false; button.click(); return true; })()"
@@ -611,7 +617,7 @@ async function captureAssistantAdminGate() {
     ));
     await evaluate("history.back()");
     await waitFor(() => evaluate(
-      'location.pathname === "/" && document.body.innerText.includes("Sign in with your clinic-issued email and password")'
+      'location.pathname === "/doctor/dashboard" && document.body.innerText.includes("Sign in with your clinic-issued email and password")'
     ));
     await evaluate("history.forward()");
     await waitFor(() => evaluate(
