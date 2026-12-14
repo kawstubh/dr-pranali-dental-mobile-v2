@@ -367,7 +367,37 @@ footer{background:#071b2c;color:#d0dce4;padding:45px 0 22px}.footer-grid{display
 <tr><td><b>Cost estimate</b></td><td>A patient-specific estimate calculated from clinic-configured fees, packages, materials, lab charges and approved specialist fees.</td></tr>
 <tr><td><b>Doctor approval</b></td><td>An editable plan and quotation that the treating clinician reviews and approves before it is shared.</td></tr>
 </tbody></table></div></section>
-<section class="section soft" id="specialists"><div class="container"><div class="section-head"><div class="kicker">03 · Specialist intelligence</div><h2>Help the right expertise enter the care journey.</h2><p>UIE can help identify when a case may benefit from specialist review and connect that recommendation to a clinic's configured referral network.</p></div><div class="uie-editorial-visual specialist-art" role="img" aria-label="Specialist referral network connected to the treating dentist"><svg viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="300" rx="22" fill="#f4f8fa"/><g stroke="#a7c9cf" stroke-width="2.5" fill="none"><path d="M380 145L170 72M380 145L590 72M380 145L170 230M380 145L590 230M380 145L380 45"/></g><g><circle cx="380" cy="145" r="64" fill="#102c50"/><circle cx="380" cy="145" r="47" fill="#164b60"/><path d="M380 111c-19 0-26 16-22 33 3 13 11 23 18 23 5 0 6-10 12-10s7 10 12 10c7 0 15-10 18-23 4-17-3-33-22-33-6 0-10 4-16 4s-10-4-16-4z" fill="#a5e9e5"/><text x="380" y="205" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">TREATING DOCTOR</text></g><g fill="#fff" stroke="#d6e4e8"><rect x="91" y="35" width="158" height="72" rx="13"/><rect x="511" y="35" width="158" height="72" rx="13"/><rect x="91" y="194" width="158" height="72" rx="13"/><rect x="511" y="194" width="158" height="72" rx="13"/><rect x="301" y="8" width="158" height="64" rx="13"/></g><g fill="#102c50" font-size="12" font-weight="700" text-anchor="middle"><text x="170" y="68">Endodontist</text><text x="590" y="68">Prosthodontist</text><text x="170" y="227">Orthodontist</text><text x="590" y="227">Surgeon</text><text x="380" y="45">Periodontist</text></g><g fill="#668092" font-size="9" text-anchor="middle"><text x="170" y="85">Specialist review</text><text x="590" y="85">Restorative care</text><text x="170" y="244">Alignment</text><text x="590" y="244">Surgical assessment</text></g></svg></div><div class="specialist-photo-gallery" aria-label="Explore dental specialties">
+<section class="section soft" id="specialists"><div class="container"><div class="section-head"><div class="kicker">03 · Specialist intelligence</div><h2>Help the right expertise enter the care journey.</h2><p>UIE can help identify when a case may benefit from specialist review and connect that recommendation to a clinic's configured referral network.</p></div><div class="uie-editorial-visual specialist-art" role="img" aria-label="Specialist referral network connected to the treating dentist"><svg class="specialist-network-chart" viewBox="0 0 900 360" role="img" aria-label="Treating doctor connected through an organised referral hub to five specialist disciplines" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <linearGradient id="hubBlue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1677d2"/><stop offset="1" stop-color="#102c50"/></linearGradient>
+ <linearGradient id="hubTeal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#00bfc2"/><stop offset="1" stop-color="#1684c7"/></linearGradient>
+ <filter id="hubShadow" x="-20%" y="-30%" width="140%" height="170%"><feDropShadow dx="0" dy="7" stdDeviation="8" flood-color="#102c50" flood-opacity=".12"/></filter>
+</defs>
+<rect x="1" y="1" width="898" height="358" rx="22" fill="#f3f8fe"/>
+<path d="M450 174V105M450 174L210 118M450 174L690 118M450 174L210 270M450 174L690 270" fill="none" stroke="#80b5dc" stroke-width="3" stroke-linecap="round"/>
+<path d="M450 174V105M450 174L210 118M450 174L690 118M450 174L210 270M450 174L690 270" fill="none" stroke="#fff" stroke-width="1" stroke-dasharray="4 8" stroke-linecap="round"/>
+<g fill="#1684c7"><circle cx="450" cy="105" r="5"/><circle cx="210" cy="118" r="5"/><circle cx="690" cy="118" r="5"/><circle cx="210" cy="270" r="5"/><circle cx="690" cy="270" r="5"/></g>
+<g filter="url(#hubShadow)">
+ <rect x="105" y="76" width="210" height="82" rx="16" fill="#fff" stroke="#cfe0f1"/>
+ <rect x="585" y="76" width="210" height="82" rx="16" fill="#fff" stroke="#cfe0f1"/>
+ <rect x="345" y="20" width="210" height="82" rx="16" fill="#fff" stroke="#cfe0f1"/>
+ <rect x="105" y="230" width="210" height="82" rx="16" fill="#fff" stroke="#cfe0f1"/>
+ <rect x="585" y="230" width="210" height="82" rx="16" fill="#fff" stroke="#cfe0f1"/>
+ <circle cx="450" cy="180" r="66" fill="#dceeff"/>
+ <circle cx="450" cy="180" r="54" fill="url(#hubBlue)"/>
+ <circle cx="450" cy="180" r="42" fill="#174d70"/>
+</g>
+<path d="M450 149c-16 0-22 13-19 27 3 11 9 19 15 19 4 0 5-8 10-8s6 8 10 8c6 0 12-8 15-19 3-14-3-27-19-27-5 0-8 3-12 3s-7-3-12-3z" fill="#a5f1ed"/>
+<text x="450" y="220" text-anchor="middle" fill="#fff" font-size="10" font-weight="800" letter-spacing=".7">TREATING DOCTOR</text>
+<g fill="#0b3970" text-anchor="middle" font-family="Plus Jakarta Sans,Arial,sans-serif">
+ <text x="210" y="112" font-size="15" font-weight="800">Endodontist</text><text x="210" y="133" font-size="11" fill="#5c7894">Root canal expertise</text>
+ <text x="450" y="56" font-size="15" font-weight="800">Periodontist</text><text x="450" y="77" font-size="11" fill="#5c7894">Gum and supporting tissue</text>
+ <text x="690" y="112" font-size="15" font-weight="800">Prosthodontist</text><text x="690" y="133" font-size="11" fill="#5c7894">Restorative rehabilitation</text>
+ <text x="210" y="266" font-size="15" font-weight="800">Orthodontist</text><text x="210" y="287" font-size="11" fill="#5c7894">Alignment assessment</text>
+ <text x="690" y="266" font-size="15" font-weight="800">Oral surgeon</text><text x="690" y="287" font-size="11" fill="#5c7894">Surgical assessment</text>
+</g>
+<g fill="#1684c7"><circle cx="210" cy="91" r="4"/><circle cx="450" cy="35" r="4"/><circle cx="690" cy="91" r="4"/><circle cx="210" cy="245" r="4"/><circle cx="690" cy="245" r="4"/></g>
+</svg></div><div class="specialist-photo-gallery" aria-label="Explore dental specialties">
 <button type="button" class="specialist-photo active" data-specialist="0" aria-pressed="true"><img src="https://mukkhamdentalclinic.com/uploads/services/root-canal-treatment.webp" alt="Endodontist performing root canal treatment" loading="lazy"><span>Endodontics</span></button>
 <button type="button" class="specialist-photo" data-specialist="1" aria-pressed="false"><img src="https://thedentalexperts.in/images/specialities/prosthodontics.png" alt="Prosthodontist discussing a dental restoration" loading="lazy"><span>Prosthodontics</span></button>
 <button type="button" class="specialist-photo" data-specialist="2" aria-pressed="false"><img src="https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=900&q=85" alt="Orthodontic dental consultation" loading="lazy"><span>Orthodontics</span></button>
