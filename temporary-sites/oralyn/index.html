@@ -2520,6 +2520,68 @@ header.navbar .nav-actions .btn{padding:10px 13px!important;font-size:11px!impor
   .ol-stats-grid{min-height:82px!important}
 }
 @media(prefers-reduced-motion:reduce){.ol-orb,.ol-orb:before,.ol-orbit{animation:none!important}}
+
+/* Brand visibility and dedicated mobile hero polish. */
+header.navbar .navbar-inner>.brand{
+  width:176px!important;flex:0 0 176px!important;min-width:0!important;
+  padding:5px 10px!important;border-radius:11px!important;
+  background:#faf8f3!important;box-shadow:0 3px 14px rgba(0,0,0,.18)!important;
+  align-items:center!important;justify-content:center!important;
+}
+header.navbar .navbar-inner>.brand img.brand-logo{
+  display:block!important;width:100%!important;max-width:100%!important;
+  max-height:48px!important;height:auto!important;object-fit:contain!important;
+  object-position:center!important;filter:none!important;opacity:1!important;
+}
+header.navbar .navbar-inner>.brand .brand-tagline{display:none!important}
+header.navbar .navbar-inner{gap:14px!important}
+header.navbar .nav-links{align-items:center!important}
+header.navbar .nav-link{color:#f3fbff!important}
+header.navbar .nav-actions .btn-gradient{background:#00bfc2!important;color:#08263d!important}
+@media(max-width:850px){
+  header.navbar .navbar-inner{min-height:64px!important;height:64px!important;padding-top:5px!important;padding-bottom:5px!important}
+  header.navbar .navbar-inner>.brand{width:143px!important;flex:0 0 143px!important;padding:4px 8px!important;border-radius:9px!important}
+  header.navbar .navbar-inner>.brand img.brand-logo{width:100%!important;max-height:43px!important}
+  header.navbar .mobile-toggle{color:#fff!important;background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.32)!important;border-radius:10px!important}
+  .ol-hero-inner{padding-top:19px!important;padding-bottom:5px!important}
+  .ol-hero-copy h1{font-size:clamp(35px,6.5vw,48px)!important;line-height:1.0!important;margin-bottom:9px!important}
+  .ol-hero-eyebrow{font-size:9px!important;margin-bottom:8px!important}
+  .ol-hero-subtitle{font-size:12px!important;line-height:1.42!important;margin-bottom:12px!important}
+  .ol-hero-actions{margin-bottom:8px!important;gap:8px!important}
+  .ol-btn-primary,.ol-btn-outline{min-height:39px!important;padding:0 12px!important;font-size:10px!important}
+  .ol-hero-trust{display:none!important}
+  .ol-hero-visual{min-height:255px!important;max-height:255px!important;margin:0 auto!important}
+  .ol-orb{width:220px!important}
+  .ol-orbit{width:78%!important;height:31%!important}
+  .ol-orbit-b{width:86%!important;height:23%!important}
+  .ol-ui-core{transform:scale(.73)!important}
+  .ol-float-card{width:42%!important;min-height:57px!important;padding:6px 7px!important;grid-template-columns:17px 1fr 10px!important;gap:3px!important;border-radius:9px!important}
+  .ol-float-card>b{font-size:15px!important}
+  .ol-float-card strong{font-size:8px!important}
+  .ol-float-card small{font-size:6px!important}
+  .ol-float-card i{font-size:9px!important}
+  .ol-doctor,.ol-patient{top:3%!important}
+  .ol-assistant,.ol-practice{bottom:5%!important}
+  .ol-platform-base{height:21px!important;bottom:0!important}
+  .ol-question-bar{min-height:54px!important;margin:2px auto 4px!important;padding:7px 9px!important;grid-template-columns:1fr 40px!important;gap:6px!important}
+  .ol-question-bar label{font-size:10px!important}
+  .ol-question-bar label span{font-size:16px!important}
+  .ol-question-bar input{min-height:37px!important;font-size:10px!important}
+  .ol-question-bar button{width:40px!important;height:37px!important}
+  .ol-stats-grid{min-height:68px!important;padding-top:9px!important;padding-bottom:9px!important;row-gap:8px!important}
+  .ol-stats-grid>div{padding:0 8px!important}
+  .ol-stats-grid b{font-size:14px!important}
+  .ol-stats-grid span{font-size:7px!important}
+}
+@media(max-width:390px){
+  header.navbar .navbar-inner>.brand{width:130px!important;flex-basis:130px!important}
+  .ol-hero-inner{padding-top:15px!important}
+  .ol-hero-copy h1{font-size:35px!important}
+  .ol-hero-visual{min-height:230px!important;max-height:230px!important}
+  .ol-float-card{width:43%!important}
+  .ol-question-bar label{font-size:9px!important}
+  .ol-stats-grid b{font-size:13px!important}
+}
 </style>
 </head>
 <body>
