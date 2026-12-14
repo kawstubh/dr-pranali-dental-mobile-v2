@@ -717,6 +717,41 @@ buttons.forEach(btn=>btn.addEventListener('click',()=>{const v=data[btn.dataset.
 }
 </style>
 
+<style id="uie-roadmap-compact-v2">
+/* Compact roadmap redesign: shorter stage strip and denser milestone grid */
+#roadmap.section{padding:30px 0!important}
+#roadmap .section-head{max-width:900px;margin:0 auto 12px!important}
+#roadmap .section-head h2{font-size:clamp(28px,3vw,36px)!important;line-height:1.12!important;margin:4px 0 6px!important}
+#roadmap .section-head p{font-size:13px!important;line-height:1.45!important;max-width:790px}
+#roadmap .uie-editorial-visual{width:100%;max-width:1000px;margin:12px auto 14px!important;border-radius:14px!important;box-shadow:none!important}
+#roadmap .uie-editorial-visual svg{display:block;width:100%;height:auto;max-height:152px}
+#roadmap .roadmap{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important}
+#roadmap .road{min-height:0!important;align-items:flex-start!important;gap:9px!important;padding:11px 12px!important;border:1px solid #e0e9eb!important;border-radius:10px!important;background:#fff!important;box-shadow:none!important}
+#roadmap .road strong{flex:0 0 23px!important;width:23px;height:23px;display:grid;place-items:center;border-radius:7px;background:#e6f7f6;color:#087f82!important;font-size:10px!important;font-weight:800!important}
+#roadmap .road>div{min-width:0}
+#roadmap .road b{display:block;font-size:12px!important;line-height:1.35!important;font-weight:800!important;color:#102c50}
+#roadmap .road p{font-size:10.5px!important;line-height:1.4!important;margin:3px 0 0!important;color:#657b89}
+@media(max-width:900px){
+ #roadmap .roadmap{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:700px){
+ #roadmap.section{padding:24px 0!important}
+ #roadmap .section-head{margin-bottom:10px!important}
+ #roadmap .section-head h2{font-size:27px!important}
+ #roadmap .section-head p{font-size:12px!important}
+ #roadmap .uie-editorial-visual{margin:10px auto 12px!important}
+ #roadmap .uie-editorial-visual svg{max-height:none}
+ #roadmap .roadmap{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important}
+ #roadmap .road{padding:10px!important;gap:7px!important}
+ #roadmap .road b{font-size:11px!important}
+ #roadmap .road p{font-size:10px!important}
+}
+@media(max-width:390px){
+ #roadmap .road{padding:9px!important}
+ #roadmap .road strong{flex-basis:20px!important;width:20px;height:20px}
+}
+</style>
+
 </head>
 <body>
 <header class="navbar"><div class="container nav-inner">
@@ -938,7 +973,7 @@ buttons.forEach(btn=>btn.addEventListener('click',()=>{const v=data[btn.dataset.
  </div>
  <p class="uie-clinical-disclaimer">Clinical validation before deployment: imaging interpretation, clinical recommendations and other AI-assisted functions must be validated for their intended use. UIE outputs are decision support—not a substitute for examination or professional judgement.</p>
 </div></section>
-<section class="section soft" id="roadmap"><div class="container"><div class="section-head"><div class="kicker">A transparent product journey</div><h2>Building the intelligence in deliberate stages.</h2><p>The full vision spans clinical intelligence and operational execution. Capabilities are released only as their integrations, validation and workflows are ready.</p></div><div class="uie-editorial-visual" role="img" aria-label="Product development roadmap showing staged delivery and validation"><svg viewBox="0 0 760 190" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="190" rx="20" fill="#eef6f6"/><path d="M75 90H685" stroke="#a8cacc" stroke-width="4" stroke-linecap="round"/><g fill="#102c50" stroke="#00bfc2" stroke-width="4"><circle cx="90" cy="90" r="17"/><circle cx="285" cy="90" r="17"/><circle cx="480" cy="90" r="17"/><circle cx="675" cy="90" r="17"/></g><g fill="#fff" font-size="11" font-weight="700" text-anchor="middle"><text x="90" y="94">01</text><text x="285" y="94">02</text><text x="480" y="94">03</text><text x="675" y="94">04</text></g><g fill="#102c50" font-size="12" font-weight="700" text-anchor="middle"><text x="90" y="133">CORE</text><text x="285" y="133">CLINICAL</text><text x="480" y="133">WORKFLOWS</text><text x="675" y="133">EXPANSION</text></g><g fill="#657b89" font-size="9" text-anchor="middle"><text x="90" y="151">Connection</text><text x="285" y="151">Doctor-side</text><text x="480" y="151">Operational</text><text x="675" y="151">New domains</text></g></svg></div><div class="roadmap">
+<section class="section soft" id="roadmap"><div class="container"><div class="section-head"><div class="kicker">A transparent product journey</div><h2>Building the intelligence in deliberate stages.</h2><p>The full vision spans clinical intelligence and operational execution. Capabilities are released only as their integrations, validation and workflows are ready.</p></div><div class="uie-editorial-visual" role="img" aria-label="Product development roadmap showing staged delivery and validation"><svg viewBox="0 0 760 116" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="116" rx="16" fill="#eef6f6"/><path d="M75 36H685" stroke="#a8cacc" stroke-width="3" stroke-linecap="round"/><g fill="#102c50" stroke="#00bfc2" stroke-width="3"><circle cx="90" cy="36" r="15"/><circle cx="285" cy="36" r="15"/><circle cx="480" cy="36" r="15"/><circle cx="675" cy="36" r="15"/></g><g fill="#fff" font-size="10" font-weight="700" text-anchor="middle"><text x="90" y="40">01</text><text x="285" y="40">02</text><text x="480" y="40">03</text><text x="675" y="40">04</text></g><g fill="#102c50" font-size="12" font-weight="700" text-anchor="middle"><text x="90" y="76">CORE</text><text x="285" y="76">CLINICAL</text><text x="480" y="76">WORKFLOWS</text><text x="675" y="76">EXPANSION</text></g><g fill="#657b89" font-size="10" text-anchor="middle"><text x="90" y="94">Connection</text><text x="285" y="94">Doctor-side</text><text x="480" y="94">Operational</text><text x="675" y="94">New domains</text></g></svg></div><div class="roadmap">
 <div class="road"><strong>01</strong><div><b>Core connection and authentication</b><p>Verify secure, authenticated communication between Oralyn and the UIE core.</p></div></div>
 <div class="road"><strong>02</strong><div><b>Doctor-side patient intelligence</b><p>Connect patient context, clinical records and doctor-facing responses.</p></div></div>
 <div class="road"><strong>03</strong><div><b>Imaging and report workflows</b><p>Implement supported modalities with clinical validation and clear limitations.</p></div></div>
