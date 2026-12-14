@@ -1126,4 +1126,15 @@ play.addEventListener('click',function(){if(timer){stop();return}if(current===3)
 #procurement .procedure-feature:nth-child(5){--procedure-bg:url("https://clinicalsupplycompany.com/cdn/shop/articles/8a4afac53284cc65ebc8c601b90ebd1043449f13_1296x.jpg?v=1765911582")}
 @media(max-width:760px){#procurement .vendor-feature-list{grid-template-columns:1fr!important;gap:9px!important}#procurement .vendor-feature-list>.feature{min-height:0!important;padding:14px!important}#procurement .procedure-feature{min-height:96px!important;padding:14px!important}#procurement .procedure-feature-copy{max-width:100%!important}}
 </style>
+<style id="procedure-feature-clear-image-grid-v3">
+#procurement .two-col>div:not(.uie-editorial-visual)>.feature-list{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}
+#procurement .procedure-feature{display:grid!important;grid-template-columns:132px minmax(0,1fr)!important;align-items:stretch!important;gap:15px!important;min-height:132px!important;padding:10px!important;background:#fff!important;border:1px solid #dce7ec!important;border-radius:15px!important;overflow:hidden!important;box-shadow:0 6px 18px rgba(16,44,80,.055)!important}
+#procurement .procedure-feature:before{display:none!important}
+#procurement .procedure-feature-image{display:block!important;grid-column:1!important;grid-row:1!important;width:132px!important;height:132px!important;min-height:132px!important;flex:none!important;border:0!important;border-radius:10px!important;background-size:cover!important;background-position:center!important;opacity:1!important;filter:none!important}
+#procurement .procedure-feature-copy{grid-column:2!important;grid-row:1!important;align-self:center!important;max-width:none!important;min-width:0!important}
+#procurement .procedure-feature-copy b{font-size:14px!important;font-weight:800!important;line-height:1.35!important;color:#102c50!important}
+#procurement .procedure-feature-copy p{margin:6px 0 0!important;font-size:12px!important;font-weight:600!important;line-height:1.55!important;color:#50677b!important}
+@media(max-width:850px){#procurement .two-col>div:not(.uie-editorial-visual)>.feature-list{grid-template-columns:1fr!important}}
+@media(max-width:560px){#procurement .procedure-feature{grid-template-columns:104px minmax(0,1fr)!important;min-height:104px!important;gap:11px!important;padding:8px!important}#procurement .procedure-feature-image{width:104px!important;height:104px!important;min-height:104px!important}#procurement .procedure-feature-copy b{font-size:13px!important}#procurement .procedure-feature-copy p{font-size:11px!important}}
+</style>
 </body></html>
