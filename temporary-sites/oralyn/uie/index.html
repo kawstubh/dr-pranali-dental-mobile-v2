@@ -565,6 +565,23 @@ buttons.forEach(btn=>btn.addEventListener('click',()=>{const v=data[btn.dataset.
  .uie-domain-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
  .uie-domain-card{min-height:130px!important}
 }
+</style><style id="uie-domain-card-blurred-background-v4">
+/* Replace card thumbnails/icons with softly blurred full-card photography */
+.uie-domain-card{position:relative!important;isolation:isolate!important;overflow:hidden!important;background:#102c50!important;border-color:#527080!important;color:#fff!important;min-height:132px!important;padding:14px!important}
+.uie-domain-card:before{content:"";position:absolute;z-index:-2;inset:-9px;background-size:cover;background-position:center;filter:blur(7px);transform:scale(1.08);opacity:.72;transition:transform .35s ease,opacity .25s ease}
+.uie-domain-card:after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(110deg,rgba(5,23,39,.82),rgba(7,34,53,.60))!important}
+.uie-domain-card[data-domain="dental"]:before{background-image:url("https://mukkhamdentalclinic.com/uploads/services/root-canal-treatment.webp")}
+.uie-domain-card[data-domain="medical"]:before{background-image:url("https://adelaidemaxfax.com.au/imager/uploads/22939/DSC05236_dd0894f059eace54768c87580e769da3.jpg")}
+.uie-domain-card[data-domain="specialty"]:before{background-image:url("https://thedentalexperts.in/images/specialities/prosthodontics.png")}
+.uie-domain-card[data-domain="future"]:before{background-image:url("https://www.dentsplysirona.com/content/dentsply-sirona-dt/rs/en/discover/discover-by-brand/sicat/jcr%3Acontent/root/container/layoutcard_1393220914/image.coreimg.png/1739523568013/img-image-sicat-implant.png")}
+.uie-domain-card:hover:before{transform:scale(1.13);opacity:.88}
+.uie-domain-card.selected{border-color:#00d0ca!important;box-shadow:0 0 0 2px #00bfc255,0 10px 24px #071d3240!important}
+.uie-domain-card .uie-domain-icon{display:none!important}
+.uie-domain-card .uie-domain-index{display:none!important}
+.uie-domain-card b{position:relative;color:#fff!important;font-size:15px!important;font-weight:800!important;text-shadow:0 1px 4px #0008}
+.uie-domain-card small{position:relative;color:#f0f6f8!important;font-size:12px!important;font-weight:600!important;line-height:1.45!important;text-shadow:0 1px 4px #0009}
+.uie-domain-card em{position:relative;color:#9ff0e9!important;font-size:11px!important;font-weight:800!important}
+@media(max-width:760px){.uie-domain-card{min-height:124px!important;padding:12px!important}.uie-domain-card b{font-size:14px!important}.uie-domain-card small{font-size:11px!important}}
 </style></head>
 <body>
 <header class="navbar"><div class="container nav-inner">
