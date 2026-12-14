@@ -431,11 +431,11 @@ footer{background:#071b2c;color:#d0dce4;padding:45px 0 22px}.footer-grid{display
 <article class="vendor-visual-card"><img src="https://clinicalsupplycompany.com/cdn/shop/articles/8a4afac53284cc65ebc8c601b90ebd1043449f13_1296x.jpg?v=1765911582" alt="Organised dental supplies and inventory shelves" loading="lazy"><div><b>Stock &amp; replenishment</b><span>Visualise organised supplies and replenishment needs.</span></div></article>
 </div></div>
 <div><div class="kicker">05 · Procedure and inventory intelligence</div><h2>Prepare the practice before the patient enters the chair.</h2><p>For an approved RCT, surgical or implant procedure, UIE is designed to generate a patient-linked readiness checklist.</p><div class="feature-list">
-<div class="feature"><b>Procedure tray</b><p>Instrument and tray checklist appropriate to the configured procedure protocol.</p></div>
-<div class="feature"><b>Materials and disposables</b><p>Required files, irrigation or obturation supplies, PPE and consumables, as configured by the clinic.</p></div>
-<div class="feature"><b>Stock reservation</b><p>Check quantities and reserve available stock against the scheduled procedure.</p></div>
-<div class="feature"><b>Shortage and replenishment</b><p>Flag missing items, prepare purchase requirements and assign preparation tasks.</p></div>
-<div class="feature"><b>Usage reconciliation</b><p>Record actual consumption after the procedure and update inventory when staff confirm it.</p></div>
+<div class="feature procedure-feature"><div class="procedure-feature-copy"><b>Procedure tray</b><p>Instrument and tray checklist appropriate to the configured procedure protocol.</p></div><img src="https://www.dentalpost.net/static/25ae8d41e36386db5e4ce7d4dfe319a2/e233a/Dentist%20holding%20tray%20with%20equipment%20in%20dental%20clinic.jpg" alt="Dental professional preparing an instrument tray" loading="lazy"></div>
+<div class="feature procedure-feature"><div class="procedure-feature-copy"><b>Materials and disposables</b><p>Required files, irrigation or obturation supplies, PPE and consumables, as configured by the clinic.</p></div><img src="https://thedentalsolutions.ca/cdn/shop/collections/272e3d_e42bb2539e21465bb2c5adfc0ea93f4a_mv2.webp?v=1694104259&width=1500" alt="Dental procedure supplies and disposable materials" loading="lazy"></div>
+<div class="feature procedure-feature"><div class="procedure-feature-copy"><b>Stock reservation</b><p>Check quantities and reserve available stock against the scheduled procedure.</p></div><img src="https://clinicalsupplycompany.com/cdn/shop/articles/8a4afac53284cc65ebc8c601b90ebd1043449f13_1296x.jpg?v=1765911582" alt="Organised dental supply inventory shelves" loading="lazy"></div>
+<div class="feature procedure-feature"><div class="procedure-feature-copy"><b>Shortage and replenishment</b><p>Flag missing items, prepare purchase requirements and assign preparation tasks.</p></div><img src="https://www.medic-star.de/cdn/shop/articles/materialverwaltung-zahnarztpraxis_c440fe9c-cd93-4fc0-a6c8-1127e0747587.jpg?v=1764103324" alt="Dental clinic staff replenishing supply shelves" loading="lazy"></div>
+<div class="feature procedure-feature"><div class="procedure-feature-copy"><b>Usage reconciliation</b><p>Record actual consumption after the procedure and update inventory when staff confirm it.</p></div><img src="https://www.managementodontoiatrico.it/Images/2025/NEWS/Amosso/Workflow/Amosso_2.jpg" alt="Dental clinic team reviewing preparation and usage records" loading="lazy"></div>
 </div></div>
 </div></section>
 <section class="section dark" id="how-it-works"><div class="container"><div class="section-head center"><div class="kicker" style="color:#8ce7e8">One connected workflow</div><h2>From patient context to practice readiness.</h2><p>UIE connects clinical and operational steps so approved decisions can move into coordinated action.</p></div><div class="uie-editorial-visual uie-visual-dark" role="img" aria-label="Four stages linking patient context, treatment planning, specialist coordination and practice readiness"><svg viewBox="0 0 760 220" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="220" rx="20" fill="#0b263d"/><path d="M110 108H650" stroke="#4a9b9e" stroke-width="2" stroke-dasharray="7 8"/><g fill="#123e56" stroke="#6ad7d4"><circle cx="110" cy="108" r="48"/><circle cx="290" cy="108" r="48"/><circle cx="470" cy="108" r="48"/><circle cx="650" cy="108" r="48"/></g><g fill="#a8f0ed" font-size="22" font-weight="700" text-anchor="middle"><text x="110" y="116">01</text><text x="290" y="116">02</text><text x="470" y="116">03</text><text x="650" y="116">04</text></g><g fill="#fff" font-size="12" font-weight="700" text-anchor="middle"><text x="110" y="181">UNDERSTAND</text><text x="290" y="181">PLAN</text><text x="470" y="181">COORDINATE</text><text x="650" y="181">PREPARE</text></g></svg></div><div class="workflow">
@@ -1083,6 +1083,20 @@ play.addEventListener('click',function(){if(timer){stop();return}if(current===3)
  #procurement .readiness-checklist label{font-size:12px!important}
  #procurement .readiness-subhead b{font-size:13px!important}
  #procurement .readiness-demo-top>div{font-size:13px!important}
+}
+</style>
+<style id="procedure-feature-right-images-v1">
+#procurement .two-col>div:not(.uie-editorial-visual)>.feature-list{display:grid!important;grid-template-columns:1fr!important;gap:9px!important}
+#procurement .procedure-feature{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:18px!important;min-height:104px!important;padding:12px 14px!important;overflow:hidden!important}
+#procurement .procedure-feature-copy{flex:1 1 auto!important;min-width:0!important}
+#procurement .procedure-feature-copy b{display:block!important;font-size:14px!important;line-height:1.35!important;color:#102c50!important}
+#procurement .procedure-feature-copy p{margin:5px 0 0!important;font-size:12px!important;line-height:1.5!important;color:#50677b!important}
+#procurement .procedure-feature img{display:block!important;flex:0 0 148px!important;width:148px!important;height:78px!important;object-fit:cover!important;border-radius:10px!important;border:1px solid #d7e7ed!important}
+@media(max-width:600px){
+ #procurement .procedure-feature{min-height:88px!important;gap:10px!important;padding:10px!important}
+ #procurement .procedure-feature img{flex-basis:94px!important;width:94px!important;height:68px!important}
+ #procurement .procedure-feature-copy b{font-size:12px!important}
+ #procurement .procedure-feature-copy p{font-size:10px!important}
 }
 </style>
 </body></html>
