@@ -432,26 +432,41 @@ footer{background:#071b2c;color:#d0dce4;padding:45px 0 22px}.footer-grid{display
  #procurement .procedure-feature-image{flex-basis:82px!important;width:82px!important;min-width:82px!important;height:68px!important}
 }
 </style>
-<style id="uie-connected-workflow">
+<style id="uie-connected-case-journey">
 #how-it-works{padding:54px 0!important}
-#how-it-works .section-head{margin:0 auto 24px!important;max-width:790px}
+#how-it-works .section-head{max-width:790px;margin:0 auto 24px!important}
 #how-it-works .section-head h2{font-size:clamp(29px,3.3vw,40px)!important;line-height:1.16!important}
 #how-it-works .section-head p{font-size:13px!important}
-.connected-flow{max-width:1060px;margin:0 auto}
-.connected-flow-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.connected-flow-card{position:relative;min-height:154px;padding:16px 17px;text-align:left;display:flex;flex-direction:column;align-items:flex-start;gap:7px;border:1px solid #31536b;border-radius:15px;background:#102f49;color:#fff;cursor:pointer;transition:border-color .2s,background .2s,transform .2s}
-.connected-flow-card:hover{transform:translateY(-2px);border-color:#69d7d4}
-.connected-flow-card.is-active{background:linear-gradient(145deg,#16465c,#0c354e);border:1.5px solid #00bfc2;box-shadow:0 0 0 3px #00bfc21c,0 12px 28px #0002}
-.connected-flow-number{position:absolute;right:14px;top:12px;color:#9ebbc6;font-size:10px;font-weight:800;letter-spacing:.12em}
-.connected-flow-icon{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:#00bfc222;color:#8ce7e8;font-size:22px;font-weight:700}
-.connected-flow-card b{font-size:15px;font-weight:800;color:#fff}
-.connected-flow-card small{font-size:11px;line-height:1.45;color:#c3d6e0;font-weight:600}
-.connected-flow-detail{margin-top:13px;padding:17px 20px;border:1px solid #31536b;border-radius:14px;background:#0b263d;display:grid;grid-template-columns:.8fr 1.2fr;gap:24px;align-items:center}
-.connected-flow-label{font-size:9px;letter-spacing:.14em;font-weight:800;color:#8ce7e8}
-.connected-flow-detail h3{font:600 21px/1.2 'Playfair Display',serif;color:#fff;margin:5px 0 0}
-.connected-flow-detail p{margin:0;color:#d0e0e7;font-size:12px;line-height:1.65;font-weight:600}
-@media(max-width:700px){#how-it-works{padding:40px 0!important}.connected-flow-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.connected-flow-card{min-height:135px;padding:13px}.connected-flow-card b{font-size:14px}.connected-flow-card small{font-size:10px}.connected-flow-detail{grid-template-columns:1fr;gap:8px;padding:15px}.connected-flow-detail h3{font-size:19px}}
-@media(max-width:380px){.connected-flow-grid{grid-template-columns:1fr}.connected-flow-card{min-height:0}}
+.journey-demo{max-width:1080px;margin:0 auto}
+.journey-case{padding:16px 19px;border:1px solid #31536b;border-radius:15px;background:linear-gradient(110deg,#123c55,#102d47);box-shadow:0 12px 28px #0002}
+.journey-case-top,.journey-case-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.journey-case-tag,.journey-case-foot{font-size:9px;letter-spacing:.12em;font-weight:800;color:#a9c4ce}
+.journey-case-status{font-size:10px;color:#9ce9e4;font-weight:700}
+.journey-case-status i{display:inline-block;width:6px;height:6px;margin-right:6px;border-radius:50%;background:#00bfc2}
+.journey-case-main{display:flex;align-items:center;gap:12px;margin:13px 0}
+.journey-patient-icon{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:#00bfc222;border:1px solid #00bfc255;color:#9ce9e4;font-size:17px;font-weight:800}
+.journey-case-main b{font-size:15px;color:#fff;font-weight:800}
+.journey-case-main p{margin:3px 0 0;color:#c4d8e1;font-size:11px;line-height:1.5;font-weight:600}
+.journey-case-foot{padding-top:10px;border-top:1px solid #ffffff18;letter-spacing:.06em}
+.journey-case-foot b{color:#fff;margin-left:5px}
+.journey-track-wrap{position:relative;margin:17px 0 13px;padding:0 4px}
+.journey-track{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;position:relative}
+.journey-track:before{content:"";position:absolute;top:26px;left:9%;right:9%;height:2px;background:#31576c}
+.journey-node{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0;padding:0 5px 8px;background:transparent;border:0;color:#fff;cursor:pointer;text-align:center}
+.journey-node-num{font-size:9px;letter-spacing:.12em;font-weight:800;color:#8eabb9}
+.journey-node-symbol{width:52px;height:52px;display:grid;place-items:center;border-radius:50%;border:1px solid #477086;background:#102f49;color:#b9d6df;font-size:20px;font-weight:800;box-shadow:0 0 0 5px #0a2137}
+.journey-node.is-active .journey-node-symbol{background:#00bfc2;color:#062b40;border:2px solid #a3f0eb;box-shadow:0 0 0 5px #0a2137,0 0 0 8px #00bfc233}
+.journey-node.is-active .journey-node-num{color:#8ce7e8}
+.journey-node b{font-size:12px;line-height:1.3;font-weight:800}
+.journey-node small{font-size:10px;line-height:1.35;color:#a9c2ce;font-weight:600}
+.journey-output{display:grid;grid-template-columns:.9fr 1.1fr;gap:22px;align-items:center;padding:17px 20px;border:1px solid #31536b;border-radius:14px;background:#0b263d}
+.journey-output-kicker{font-size:9px;letter-spacing:.13em;font-weight:800;color:#8ce7e8}
+.journey-output h3{font:600 20px/1.22 'Playfair Display',serif;color:#fff;margin:6px 0 0}
+.journey-output-content p{font-size:12px;line-height:1.6;color:#d0e0e7;font-weight:600;margin:0 0 10px}
+.journey-output-pills{display:flex;flex-wrap:wrap;gap:7px}
+.journey-output-pills span{padding:5px 9px;border:1px solid #416477;border-radius:30px;background:#14364d;color:#bfe6e4;font-size:9px;font-weight:800}
+.journey-demo-note{font-size:10px;line-height:1.5;color:#90aab8;text-align:center;margin:12px 0 0}
+@media(max-width:700px){#how-it-works{padding:40px 0!important}.journey-track{grid-template-columns:repeat(5,128px);overflow-x:auto;padding:4px 2px 10px;scroll-snap-type:x mandatory}.journey-node{scroll-snap-align:center}.journey-track:before{left:60px;right:60px}.journey-output{grid-template-columns:1fr;gap:8px;padding:15px}.journey-case{padding:14px}.journey-case-main b{font-size:13px}}
 </style>
 </head>
 <body>
@@ -614,15 +629,27 @@ footer{background:#071b2c;color:#d0dce4;padding:45px 0 22px}.footer-grid{display
 </div></div>
 </div></section>
 <section class="section dark" id="how-it-works"><div class="container">
-<div class="section-head center"><div class="kicker" style="color:#8ce7e8">One connected workflow</div><h2>From patient context to practice readiness.</h2><p>UIE connects clinical and operational steps so approved decisions can move into coordinated action.</p></div>
-<div class="connected-flow" aria-label="Interactive four-stage Oralyn workflow">
-<div class="connected-flow-grid" role="tablist" aria-label="Workflow stages">
-<button class="connected-flow-card is-active" type="button" role="tab" aria-selected="true" data-flow="0"><span class="connected-flow-number">01</span><span class="connected-flow-icon" aria-hidden="true">◎</span><b>Understand</b><small>Build the patient context</small></button>
-<button class="connected-flow-card" type="button" role="tab" aria-selected="false" data-flow="1"><span class="connected-flow-number">02</span><span class="connected-flow-icon" aria-hidden="true">⌁</span><b>Plan</b><small>Shape an approved care plan</small></button>
-<button class="connected-flow-card" type="button" role="tab" aria-selected="false" data-flow="2"><span class="connected-flow-number">03</span><span class="connected-flow-icon" aria-hidden="true">⇄</span><b>Coordinate</b><small>Connect people and resources</small></button>
-<button class="connected-flow-card" type="button" role="tab" aria-selected="false" data-flow="3"><span class="connected-flow-number">04</span><span class="connected-flow-icon" aria-hidden="true">✓</span><b>Prepare &amp; track</b><small>Make the practice ready</small></button>
+<div class="section-head center"><div class="kicker" style="color:#8ce7e8">One connected workflow</div><h2>From patient context to practice readiness.</h2><p>See how one doctor-approved decision can travel across the practice — with each hand-off visible, assigned and ready for review.</p></div>
+<div class="journey-demo" aria-label="Interactive example of a connected patient-to-practice workflow">
+<div class="journey-case">
+<div class="journey-case-top"><span class="journey-case-tag">ILLUSTRATIVE CASE · DEMO DATA</span><span class="journey-case-status"><i></i> Doctor review completed</span></div>
+<div class="journey-case-main"><div class="journey-patient-icon" aria-hidden="true">P</div><div><b>Patient case · Multiple missing teeth</b><p>A sample care plan has been reviewed and approved by the treating doctor.</p></div></div>
+<div class="journey-case-foot"><span>CASE REF <b>ORL-DEMO-024</b></span><span>PLAN <b>Doctor-approved</b></span></div>
 </div>
-<div class="connected-flow-detail" aria-live="polite"><div><span class="connected-flow-label">STAGE 01 · PATIENT CONTEXT</span><h3 id="connected-flow-title">Understand the patient story.</h3></div><p id="connected-flow-copy">Bring together available records, supported images, reports and patient history in one organised clinical view for the treating doctor to review.</p></div>
+<div class="journey-track-wrap">
+<div class="journey-track" role="tablist" aria-label="Select a workflow hand-off">
+<button class="journey-node is-active" type="button" role="tab" aria-selected="true" data-journey="0"><span class="journey-node-num">01</span><span class="journey-node-symbol">✓</span><b>Plan approved</b><small>Doctor sign-off</small></button>
+<button class="journey-node" type="button" role="tab" aria-selected="false" data-journey="1"><span class="journey-node-num">02</span><span class="journey-node-symbol">↗</span><b>Tasks created</b><small>Team assignments</small></button>
+<button class="journey-node" type="button" role="tab" aria-selected="false" data-journey="2"><span class="journey-node-num">03</span><span class="journey-node-symbol">▤</span><b>Resources checked</b><small>Stock &amp; supplier</small></button>
+<button class="journey-node" type="button" role="tab" aria-selected="false" data-journey="3"><span class="journey-node-num">04</span><span class="journey-node-symbol">◷</span><b>Visit prepared</b><small>Readiness check</small></button>
+<button class="journey-node" type="button" role="tab" aria-selected="false" data-journey="4"><span class="journey-node-num">05</span><span class="journey-node-symbol">✓</span><b>Usage recorded</b><small>Close the loop</small></button>
+</div>
+</div>
+<div class="journey-output" aria-live="polite">
+<div class="journey-output-heading"><span class="journey-output-kicker" id="journey-output-kicker">HAND-OFF 01 · CLINICAL APPROVAL</span><h3 id="journey-output-title">The approved plan becomes the source of action.</h3></div>
+<div class="journey-output-content"><p id="journey-output-copy">The treating doctor confirms the plan. Only approved items move forward to operational coordination; the clinical decision remains with the doctor.</p><div class="journey-output-pills" id="journey-output-pills"><span>Approved plan</span><span>Doctor sign-off</span></div></div>
+</div>
+<p class="journey-demo-note">Illustrative workflow only. Actual task creation, inventory updates and integrations depend on configured Oralyn modules and clinic processes.</p>
 </div>
 </div></section>
 <section class="section soft" id="architecture"><div class="container"><div class="section-head center"><div class="kicker">Shared intelligence architecture</div><h2>One engine. Domain-specific clinical intelligence.</h2><p>UIE is conceived as a shared intelligence core with specialist adapters, rather than a separate chatbot built into every application.</p></div>
@@ -1375,20 +1402,21 @@ play.addEventListener('click',function(){if(timer){stop();return}if(current===3)
  #procurement .container.two-col>div:nth-child(3)>.procedure-feature-grid{grid-template-columns:1fr!important}
 }
 </style>
-<script id="uie-connected-workflow-interaction">
+<script id="uie-connected-case-journey-interaction">
 (function(){
- const root=document.querySelector('#how-it-works'); if(!root)return;
+ const root=document.querySelector('#how-it-works');if(!root)return;
  const stages=[
-  {label:'STAGE 01 · PATIENT CONTEXT',title:'Understand the patient story.',copy:'Bring together available records, supported images, reports and patient history in one organised clinical view for the treating doctor to review.'},
-  {label:'STAGE 02 · TREATMENT PLANNING',title:'Shape a considered care plan.',copy:'Organise clinical findings, possible options, sequencing and an indicative cost view. The treating doctor reviews and approves the plan.'},
-  {label:'STAGE 03 · COORDINATION',title:'Connect the people and resources.',copy:'Link approved next steps to specialist review, configured suppliers, required products and the staff responsible for coordination.'},
-  {label:'STAGE 04 · PRACTICE READINESS',title:'Prepare, confirm and track.',copy:'Turn the approved procedure into readiness tasks: tray checks, materials, stock reservation, team assignments and post-procedure usage confirmation.'}
+ {k:'HAND-OFF 01 · CLINICAL APPROVAL',t:'The approved plan becomes the source of action.',c:'The treating doctor confirms the plan. Only approved items move forward to operational coordination; the clinical decision remains with the doctor.',p:['Approved plan','Doctor sign-off']},
+ {k:'HAND-OFF 02 · TEAM ASSIGNMENT',t:'Responsibilities become visible to the team.',c:'The approved next steps can be translated into clinic tasks, with an owner and due point for front-desk, clinical assistant or coordinator follow-through.',p:['Assigned tasks','Named owner','Due point']},
+ {k:'HAND-OFF 03 · RESOURCE CHECK',t:'Required materials are checked before the visit.',c:'The procedure requirements can be compared with configured inventory and supplier information. Any shortage is surfaced for staff action before scheduling or treatment.',p:['Materials list','Stock check','Shortage flag']},
+ {k:'HAND-OFF 04 · VISIT READINESS',t:'The clinic confirms the visit is prepared.',c:'The team can verify appointment details, room and tray preparation, required materials and patient documents against a readiness checklist.',p:['Appointment ready','Tray checklist','Documents']},
+ {k:'HAND-OFF 05 · USAGE RECONCILIATION',t:'The workflow closes with a record of what was used.',c:'After the procedure, staff can record actual material usage, note discrepancies and update stock records where the relevant inventory workflow is configured.',p:['Usage record','Variance review','Stock update']}
  ];
- const buttons=[...root.querySelectorAll('[data-flow]')],label=root.querySelector('.connected-flow-label'),title=root.querySelector('#connected-flow-title'),copy=root.querySelector('#connected-flow-copy');
- buttons.forEach((button)=>button.addEventListener('click',()=>{
-  const index=Number(button.dataset.flow),stage=stages[index]; if(!stage)return;
-  buttons.forEach((item,i)=>{const active=i===index;item.classList.toggle('is-active',active);item.setAttribute('aria-selected',String(active));});
-  label.textContent=stage.label;title.textContent=stage.title;copy.textContent=stage.copy;
+ const buttons=[...root.querySelectorAll('[data-journey]')],k=root.querySelector('#journey-output-kicker'),t=root.querySelector('#journey-output-title'),c=root.querySelector('#journey-output-copy'),p=root.querySelector('#journey-output-pills');
+ buttons.forEach(btn=>btn.addEventListener('click',()=>{
+ const n=Number(btn.dataset.journey),v=stages[n];if(!v)return;
+ buttons.forEach((b,i)=>{const active=i===n;b.classList.toggle('is-active',active);b.setAttribute('aria-selected',String(active));});
+ k.textContent=v.k;t.textContent=v.t;c.textContent=v.c;p.innerHTML=v.p.map(x=>'<span>'+x+'</span>').join('');
  }));
 })();
 </script>
