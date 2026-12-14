@@ -555,4 +555,52 @@ play.addEventListener('click',function(){if(timer){stop();return}if(current===3)
 (function(){document.querySelectorAll('#specialists .specialist-photo img').forEach(function(img){function failed(){img.closest('.specialist-photo').classList.add('image-failed')}img.addEventListener('error',failed);if(img.complete&&img.naturalWidth===0)failed()});document.querySelectorAll('#specialists .specialist-photo').forEach(function(card,i){var badge=document.createElement('i');badge.className='specialist-index';badge.textContent='0'+(i+1);card.appendChild(badge)})})();
 </script>
 
+
+<style id="specialist-blue-card-emphasis">
+/* Specialist capability cards: blue-forward hierarchy and visual emphasis */
+#specialists .specialty-grid{margin-top:22px!important;gap:13px!important}
+#specialists .specialty{
+ position:relative!important;isolation:isolate;overflow:hidden;
+ min-height:104px;padding:18px 18px 17px 54px!important;
+ border:1px solid #c8dcf2!important;border-radius:15px!important;
+ background:linear-gradient(112deg,#edf6ff 0%,#fff 76%)!important;
+ box-shadow:0 6px 18px rgba(16,44,80,.07)!important;
+ transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease,background .22s ease!important
+}
+#specialists .specialty:before{
+ content:"";position:absolute;z-index:-1;left:0;top:0;bottom:0;width:5px;
+ border-radius:15px 0 0 15px;background:linear-gradient(180deg,#00bfc2,#1674d1)!important
+}
+#specialists .specialty:after{
+ content:"";position:absolute;z-index:-1;width:94px;height:94px;right:-34px;top:-42px;
+ border-radius:50%;background:radial-gradient(circle,#d8ebff 0,rgba(216,235,255,0) 72%)
+}
+#specialists .specialty:hover{
+ transform:translateY(-3px)!important;border-color:#2784d8!important;
+ background:linear-gradient(112deg,#e0efff 0%,#f8fbff 100%)!important;
+ box-shadow:0 12px 26px rgba(21,91,158,.14)!important
+}
+#specialists .specialty:before{width:5px!important}
+#specialists .specialty b{
+ display:block!important;color:#0b3970!important;font-size:13px!important;
+ font-weight:800!important;line-height:1.35!important;margin:0 0 6px!important
+}
+#specialists .specialty span{
+ display:block!important;color:#365a7d!important;font-size:11px!important;
+ font-weight:700!important;line-height:1.55!important
+}
+#specialists .specialty:before{content:"";background:linear-gradient(180deg,#00bfc2,#1674d1)!important}
+#specialists .specialty-grid .specialty:nth-child(1),
+#specialists .specialty-grid .specialty:nth-child(2),
+#specialists .specialty-grid .specialty:nth-child(3),
+#specialists .specialty-grid .specialty:nth-child(4),
+#specialists .specialty-grid .specialty:nth-child(5),
+#specialists .specialty-grid .specialty:nth-child(6),
+#specialists .specialty-grid .specialty:nth-child(7),
+#specialists .specialty-grid .specialty:nth-child(8),
+#specialists .specialty-grid .specialty:nth-child(9){border-top:1px solid #c5ddf5!important}
+#specialists .specialty-grid .specialty:nth-child(3n+2){background:linear-gradient(112deg,#eaf4ff 0%,#fff 78%)!important}
+@media(max-width:600px){#specialists .specialty-grid{grid-template-columns:1fr!important}#specialists .specialty{min-height:0;padding:15px 15px 15px 48px!important}}
+</style>
+
 </body></html>
