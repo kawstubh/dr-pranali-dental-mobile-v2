@@ -297,3 +297,30 @@ main.oralyn-auth-layout.oralyn-reference-layout {
   }
   .assistant-shell .assistant-topbar .assistant-brand span { font-size:8px!important; letter-spacing:.07em!important; }
 }
+
+
+/* FIX: left-side Assistant logo card must contain the complete master artwork,
+   including the "Complete Dental Care Platform" tagline. */
+.assistant-reference-layout .oralyn-reference-story .oralyn-auth-brand {
+  display:block!important; width:min(100%,280px)!important; max-width:280px!important;
+  height:auto!important; min-height:0!important; padding:8px 10px!important;
+  margin:0!important; overflow:visible!important; box-sizing:border-box!important;
+  background:#fff!important; border:1px solid rgba(255,255,255,.85)!important;
+  border-radius:10px!important; box-shadow:0 4px 16px rgba(0,0,0,.12)!important;
+}
+.assistant-reference-layout .oralyn-reference-story .oralyn-vector-brand {
+  display:block!important; width:100%!important; max-width:none!important;
+  height:auto!important; min-height:0!important; margin:0!important; padding:0!important;
+  overflow:visible!important; background:transparent!important; border:0!important;
+  border-radius:0!important; box-shadow:none!important;
+}
+.assistant-reference-layout .oralyn-reference-story .oralyn-approved-wordmark {
+  display:block!important; width:100%!important; max-width:none!important;
+  height:auto!important; max-height:none!important; object-fit:contain!important;
+  object-position:center!important; filter:none!important; background:transparent!important;
+}
+@media(max-width:760px) {
+  .assistant-reference-layout .oralyn-reference-story .oralyn-auth-brand {
+    width:min(100%,248px)!important; max-width:248px!important;
+  }
+}
