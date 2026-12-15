@@ -82,7 +82,7 @@ main{padding:17px 15px 100px;max-width:680px;margin:auto}.panel{display:none;ani
 </section>
 <a class="back" href="/uie/">← Return to full UIE overview</a>
 </main>
-<div class="footer"><a class="secondary" href="/#portals">Explore Oralyn</a><a class="primary" href="/contact/">Talk to Oralyn ↗</a></div>
+<div class="footer"><a class="secondary" href="/#portals">Explore Oralyn</a><a class="primary" href="/#demo-enquiry">Talk to Oralyn ↗</a></div>
 <script>
 (()=>{const tabs=[...document.querySelectorAll('.tab')],panels=[...document.querySelectorAll('.panel')];tabs.forEach(t=>t.addEventListener('click',()=>{tabs.forEach(x=>x.classList.toggle('active',x===t));panels.forEach(p=>p.classList.toggle('active',p.id===t.dataset.tab));window.scrollTo({top:0,behavior:'smooth'});}));
 const checks=[...document.querySelectorAll('#readiness input')],bar=document.querySelector('#bar'),copy=document.querySelector('#progress-copy');function update(){const n=checks.filter(x=>x.checked).length;bar.style.width=(n/checks.length*100)+'%';copy.textContent=n+' of '+checks.length+' checks complete';}checks.forEach(c=>c.addEventListener('change',update));
