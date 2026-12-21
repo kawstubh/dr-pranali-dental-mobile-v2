@@ -1,0 +1,82 @@
+/* Oralyn mobile motion layer — isolated to phone/tablet layouts. */
+@media (max-width: 760px) {
+  :root { scroll-behavior:smooth; }
+  html { scroll-padding-top:82px!important; }
+  body { overflow-x:clip; padding-bottom:calc(92px + env(safe-area-inset-bottom))!important; }
+  .wrap { width:calc(100% - 34px)!important; }
+  .oralyn-mobile-accordion { display:block!important; }
+  .oralyn-mobile-accordion > summary { display:none!important; }
+  .oralyn-mobile-accordion > .mobile-accordion-content { display:block!important; padding-top:0!important; }
+  .oralyn-mobile-accordion[open] > .mobile-accordion-content { animation:none!important; }
+
+  /* Immersive hero: cinematic photo, legible copy and gently floating product cues. */
+  .oralyn-photo-showcase { padding:10px 10px 0!important; background:var(--ivory,#FAF8F3)!important; }
+  .oralyn-photo-frame { min-height: min(720px, calc(100svh - 92px))!important; min-height: min(720px, calc(100vh - 92px))!important; border-radius:24px!important; overflow:hidden!important; isolation:isolate; box-shadow:0 22px 54px rgba(7,24,43,.18)!important; }
+  .oralyn-photo-art { transform:scale(1.035); animation:oralynHeroDrift 18s ease-in-out infinite alternate; }
+  .oralyn-photo-shade { background:linear-gradient(180deg,rgba(5,23,39,.20) 0%,rgba(5,23,39,.12) 24%,rgba(5,23,39,.80) 65%,rgba(5,23,39,.94) 100%)!important; }
+  .oralyn-photo-brand { top:16px!important; left:16px!important; right:16px!important; gap:10px!important; align-items:center!important; padding:10px 12px!important; border:1px solid rgba(255,255,255,.24)!important; border-radius:16px!important; background:rgba(8,28,47,.48)!important; backdrop-filter:blur(16px); }
+  .oralyn-photo-brand-lockup { min-width:0!important; }
+  .oralyn-photo-brand-lockup img { width:clamp(132px,42vw,174px)!important; max-height:48px!important; }
+  .oralyn-platform-tagline { color:#f5f8fa!important; font-size:9px!important; letter-spacing:.04em!important; }
+  .oralyn-brand-actions { display:none!important; }
+  .oralyn-photo-copy { left:22px!important; right:22px!important; bottom:26px!important; max-width:unset!important; }
+  .oralyn-photo-kicker { display:inline-flex!important; padding:7px 10px!important; border:1px solid rgba(0,191,194,.6)!important; border-radius:30px!important; background:rgba(0,191,194,.13)!important; color:#d9ffff!important; font-size:9px!important; letter-spacing:.12em!important; }
+  .oralyn-photo-copy h1 { max-width:560px!important; margin:15px 0 12px!important; color:#fff!important; font-size:clamp(36px,10vw,49px)!important; line-height:1.04!important; letter-spacing:-.045em!important; text-wrap:balance; }
+  .oralyn-photo-copy p { max-width:380px!important; color:rgba(255,255,255,.86)!important; font-size:13px!important; line-height:1.65!important; }
+  .oralyn-photo-actions { display:grid!important; grid-template-columns:1fr 1fr!important; gap:9px!important; margin-top:20px!important; }
+  .oralyn-photo-primary,.oralyn-photo-secondary { min-height:48px!important; display:flex!important; align-items:center!important; justify-content:center!important; border-radius:14px!important; font-size:12px!important; font-weight:800!important; }
+  .oralyn-photo-primary { background:var(--teal,#00BFC2)!important; color:#06263b!important; box-shadow:0 9px 24px rgba(0,191,194,.25)!important; }
+  .oralyn-photo-secondary { border:1px solid rgba(255,255,255,.65)!important; background:rgba(255,255,255,.08)!important; color:#fff!important; backdrop-filter:blur(10px); }
+  .oralyn-photo-capabilities { display:flex!important; gap:9px!important; overflow-x:auto!important; padding:15px 2px 18px!important; scroll-snap-type:x mandatory; scrollbar-width:none; }
+  .oralyn-photo-capabilities::-webkit-scrollbar { display:none; }
+  .oralyn-photo-capability { flex:0 0 42%!important; min-height:66px!important; scroll-snap-align:start; border:1px solid rgba(16,44,80,.10)!important; border-radius:14px!important; background:#fff!important; box-shadow:0 8px 22px rgba(7,24,43,.05)!important; }
+  .oralyn-photo-capability b { color:#009fa2!important; }
+  .oralyn-photo-capability span { color:var(--navy,#102C50)!important; font-size:11px!important; }
+
+  /* Product storytelling: horizontal rails with deliberate snapping and layered depth. */
+  #platform.section { padding:36px 0 22px!important; }
+  #platform .center { margin:0 auto 18px!important; text-align:left!important; }
+  #platform .center .eyebrow { justify-content:flex-start!important; }
+  #platform .center h2,.section .center h2 { font-size:clamp(27px,7.5vw,35px)!important; line-height:1.12!important; }
+  #platform .ws-card,.portal-shell,.command-center,.pricing-panel,.demo-form { border-radius:20px!important; }
+  #platform .ws-tabs { display:flex!important; overflow-x:auto!important; gap:7px!important; padding:9px!important; scrollbar-width:none; }
+  #platform .ws-tab { flex:1 0 31%!important; min-height:58px!important; border-radius:13px!important; }
+  #platform .ws-panel { padding:20px 16px!important; }
+  #platform .ws-role-title { font-size:25px!important; line-height:1.12!important; }
+  #platform .ws-role-desc { font-size:13px!important; line-height:1.65!important; }
+  #platform .ws-visual-wrap { margin-top:18px!important; }
+  #platform .ws-bg-photo { height:250px!important; border-radius:18px!important; }
+  #platform .ws-phone { transform:rotate(-3deg)!important; animation:oralynPhoneFloat 6s ease-in-out infinite!important; transform-origin:center bottom; }
+  #platform .pillars,.product-preview-grid,.feature-grid,.downloads,.pricing-tiers { display:flex!important; flex-wrap:nowrap!important; overflow-x:auto!important; gap:13px!important; padding:4px 2px 16px!important; scroll-snap-type:x mandatory!important; scrollbar-width:none!important; -webkit-overflow-scrolling:touch; }
+  #platform .pillars::-webkit-scrollbar,.product-preview-grid::-webkit-scrollbar,.feature-grid::-webkit-scrollbar,.downloads::-webkit-scrollbar,.pricing-tiers::-webkit-scrollbar { display:none; }
+  #platform .pillars > *, .product-preview-grid > *, .feature-grid > *, .downloads > *, .pricing-tiers > * { flex:0 0 84%!important; min-width:0!important; scroll-snap-align:start!important; }
+  .product-preview-card,.feature-card,.download-card,.pricing-tier,.card { border-radius:18px!important; box-shadow:0 12px 32px rgba(7,24,43,.07)!important; }
+  .product-preview-image { border-radius:14px!important; overflow:hidden!important; }
+  #why.section,#uie.section,#product-previews.section,#features.section,#architecture.section,#downloads.section,#portals.section,#security.section,#pricing.section { padding:30px 0!important; }
+  #why .why-editorial { gap:18px!important; }
+  #uie .uie-panel { padding:27px 19px!important; border-radius:22px!important; }
+  #uie .uie-panel h2 { font-size:clamp(28px,7.6vw,36px)!important; line-height:1.1!important; }
+  #uie .uie-grid { display:flex!important; overflow-x:auto!important; gap:10px!important; padding-bottom:8px!important; scroll-snap-type:x mandatory; }
+  #uie .uie-card { flex:0 0 76%!important; scroll-snap-align:start; border-radius:15px!important; }
+  #architecture .command-center { padding:24px 16px!important; border-radius:20px!important; }
+  #downloads .downloads { display:flex!important; }
+  #downloads .download-card { min-height:0!important; }
+  #pricing .pricing-tiers { display:flex!important; }
+  #demo.section { padding:34px 0 42px!important; }
+  .section { padding-top:34px!important; padding-bottom:34px!important; }
+  .section .lead { font-size:13px!important; line-height:1.7!important; }
+  .oralyn-mobile-dock { z-index:120!important; width:calc(100% - 24px)!important; max-width:480px!important; min-height:64px!important; bottom:calc(9px + env(safe-area-inset-bottom))!important; padding:7px 9px!important; border:1px solid rgba(16,44,80,.12)!important; border-radius:22px!important; background:rgba(250,248,243,.94)!important; box-shadow:0 12px 38px rgba(7,24,43,.20)!important; backdrop-filter:blur(20px)!important; }
+  .dock-item { min-height:48px!important; font-size:9px!important; }
+  .dock-center > span { box-shadow:0 8px 22px rgba(0,191,194,.3)!important; }
+  .oralyn-mobile-dock a:active,.oralyn-photo-actions a:active,.ws-tab:active { transform:scale(.97); }
+  .oralyn-motion-ready .oralyn-reveal { opacity:0; transform:translateY(22px); transition:opacity .72s cubic-bezier(.2,.7,.2,1),transform .72s cubic-bezier(.2,.7,.2,1); }
+  .oralyn-motion-ready .oralyn-reveal.is-visible { opacity:1; transform:none; }
+  .oralyn-photo-copy { animation:oralynCopyIn .8s cubic-bezier(.2,.7,.2,1) both; }
+}
+@keyframes oralynHeroDrift { from { transform:scale(1.035) translate3d(0,0,0) } to { transform:scale(1.10) translate3d(-1.2%,.8%,0) } }
+@keyframes oralynPhoneFloat { 0%,100% { translate:0 0 } 50% { translate:0 -9px } }
+@keyframes oralynCopyIn { from { opacity:0; transform:translateY(18px) } to { opacity:1; transform:translateY(0) } }
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after { scroll-behavior:auto!important; animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; }
+  .oralyn-motion-ready .oralyn-reveal { opacity:1!important; transform:none!important; }
+}
