@@ -97,6 +97,9 @@ async function request(path, { token, method = "GET", body, headers = {} } = {})
 
 export const dentalApi = {
   health: () => request("/v1/dental/health"),
+  membershipPlans: (token) => request("/v1/dental/billing/plans", { token }),
+  createMembershipOrder: (token, plan_id) => request("/v1/dental/billing/order", { token, method: "POST", body: { plan_id } }),
+  verifyMembershipPayment: (token, body) => request("/v1/dental/billing/verify", { token, method: "POST", body }),
   login: (email, password) =>
     request("/v1/dental/auth/password/login", {
       method: "POST",
