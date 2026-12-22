@@ -92,8 +92,8 @@ export default function MembershipCheckout({ token }) {
   };
 
   return (
-    <section className="panel" aria-labelledby="membership-title">
-      <div className="panel-heading">
+    <section className="membership-checkout-panel" aria-labelledby="membership-title">
+      <div className="membership-checkout-heading">
         <div>
           <div className="eyebrow">ORALYN MEMBERSHIP</div>
           <h1 id="membership-title">Choose your clinic plan</h1>
@@ -101,8 +101,8 @@ export default function MembershipCheckout({ token }) {
         </div>
         <CreditCard size={22} />
       </div>
-      {error && <div className="error-message" role="alert">{error}</div>}
-      {notice && <div className="success-message" role="status"><CheckCircle2 size={17} />{notice}</div>}
+      {error && <div className="membership-feedback error" role="alert">{error}</div>}
+      {notice && <div className="membership-feedback success" role="status"><CheckCircle2 size={17} />{notice}</div>}
       <div className="membership-plan-grid">
         {plans.map((plan) => (
           <button type="button" key={plan.id} className={selected === plan.id ? "membership-plan selected" : "membership-plan"} onClick={() => setSelected(plan.id)} aria-pressed={selected === plan.id}>
@@ -112,10 +112,10 @@ export default function MembershipCheckout({ token }) {
           </button>
         ))}
       </div>
-      <button className="primary" type="button" disabled={busy || !plans.length} onClick={checkout}>
+      <button className="membership-checkout-action" type="button" disabled={busy || !plans.length} onClick={checkout}>
         <CreditCard size={17} /> {busy ? "Opening secure checkout…" : "Continue to secure payment"}
       </button>
-      <p className="security-note"><ShieldCheck size={16} /> Payment signature is verified on Oralyn's server. Membership is activated only after the signed capture webhook is received.</p>
+      <p className="membership-security-note"><ShieldCheck size={16} /> Payment signature is verified on Oralyn's server. Membership is activated only after the signed capture webhook is received.</p>
     </section>
   );
 }
