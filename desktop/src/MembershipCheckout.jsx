@@ -44,6 +44,7 @@ export default function MembershipCheckout({ token }) {
       const order = await dentalApi.createMembershipOrder(token, selected);
       if (order?.free) {
         setNotice("Dr. Pranali Master membership is complimentary; no payment is required.");
+        setBusy(false);
         return;
       }
       const loaded = await loadRazorpayCheckout();
