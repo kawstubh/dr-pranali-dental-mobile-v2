@@ -772,7 +772,97 @@ function Panel({ title, sub, children, action }) {
     </section>
   );
 }
-function AccountSettings({ user, activeWorkspace, onSignOut }) {
+function MembershipPanel({ token }) {
+  const [membership, setMembership] = useState(null);
+  const [plans, setPlans] = useState([]);
+  const [busy, setBusy] = useState("");
+  const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
+  const [cancelBusy, setCancelBusy] = useState(false);
+  const refresh = async () => {
+    const [current, catalog] = await Promise.all([
+      dentalApi.membership(token),
+      dentalApi.membershipPlans(),
+    ]);
+    setMembership(current);
+    setPlans(catalog?.plans || []);
+  };
+  useEffect(() => {
+    let live = true;
+    Promise.all([dentalApi.membership(token), dentalApi.membershipPlans()])
+      .then(([current, catalog]) => {
+        if (!live) return;
+        setMembership(current);
+        setPlans(catalog?.plans || []);
+      })
+      .catch((err) => { if (live) setError(err?.message || "Membership status could not be loaded."); });
+    return () => { live = false; };
+  }, [token]);
+  const checkout = async (planId) => {
+    setBusy(planId); setError(""); setNotice("");
+    try {
+      const result = await dentalApi.createMembershipOrder(token, planId);
+      if (result?.free) {
+        setNotice("This clinic has complimentary founding access.");
+        await refresh();
+        return;
+      }
+      const url = result?.razorpay?.short_url;
+      if (!url || !/^https:\/\/rzp\.io\//i.test(url)) {
+        throw new Error("Razorpay did not return a valid hosted payment link.");
+      }
+      window.location.assign(url);
+    } catch (err) {
+      setError(err?.message || "Checkout could not be started.");
+    } finally {
+      setBusy("");
+    }
+  };
+  const entitlement = membership?.entitlement || {};
+  const current = membership?.membership || {};
+  const end = entitlement.current_period_end || current.current_period_end;
+  const endLabel = end ? new Date(Number(end) * 1000).toLocaleDateString("en-IN", { dateStyle: "medium" }) : "Not set";
+  return (
+    <Panel title="Oralyn membership" sub="One subscription covers the clinic workspace and its authorised team. Clinical records remain preserved if access expires.">
+      <div className="settings-list">
+        <div><small>Membership status</small><b>{membership?.master ? "Lifetime founding access" : (entitlement.status || current.status || "72-hour trial / not yet subscribed").replaceAll("_", " ")}</b></div>
+        <div><small>Current plan</small><b>{current.plan_id || entitlement.plan_id || (membership?.master ? "Founding" : "Trial")}</b></div>
+        <div><small>Access until</small><b>{membership?.master ? "No expiry" : endLabel}</b></div>
+      </div>
+      {error && <div className="autherror" role="alert">{error}</div>}
+      {notice && <p className="care-hint" role="status">{notice}</p>}
+      {!membership?.master && current?.status === "active" && (
+        <button className="outline" disabled={cancelBusy} onClick={async () => {
+          if (!window.confirm("Cancel automatic renewal? Clinic access will continue until the paid period ends.")) return;
+          setCancelBusy(true); setError(""); setNotice("");
+          try {
+            const result = await dentalApi.cancelMembership(token);
+            setNotice(result?.message || "Renewal cancelled; access remains until the paid period ends.");
+            await refresh();
+          } catch (err) { setError(err?.message || "Membership cancellation could not be completed."); }
+          finally { setCancelBusy(false); }
+        }}>{cancelBusy ? "Cancelling renewal…" : "Cancel renewal"}</button>
+      )}
+      {!membership?.master && <div className="care-grid" style={{ marginTop: 16 }}>
+        {plans.map((plan) => (
+          <div className="panel" key={plan.id}>
+            <div className="eyebrow">{plan.period || "MEMBERSHIP"}</div>
+            <h3>{plan.name}</h3>
+            <strong>₹{Number(plan.price_inr).toLocaleString("en-IN")}</strong>
+            <p className="care-hint">{plan.duration_days} days · {plan.tagline || "Clinic membership"}</p>
+            <ul>{(plan.features || []).slice(0, 6).map((feature) => <li key={feature}>{feature}</li>)}</ul>
+            <button className="primary wide" disabled={Boolean(busy)} onClick={() => checkout(plan.id)}>
+              {busy === plan.id ? "Creating secure checkout…" : "Continue to secure payment"}
+            </button>
+          </div>
+        ))}
+      </div>}
+      <p className="care-hint">Payments are confirmed by Razorpay's signed server webhook. Returning from the payment page alone does not activate a plan. If your payment succeeds but access has not updated, refresh this section after webhook processing.</p>
+    </Panel>
+  );
+}
+
+function AccountSettings({ user, activeWorkspace, onSignOut, token }) {
   return (
     <>
       <Title eyebrow="ACCOUNT & SECURITY" title="Settings" desc="Review the signed-in account and active clinic context." />
@@ -790,12 +880,9 @@ function AccountSettings({ user, activeWorkspace, onSignOut }) {
             <div><small>Organisation</small><b>{activeWorkspace?.organisation_name || "Not returned"}</b></div>
           </div>
         </Panel>
-        <Panel title="Oralyn plans & subscription" sub="Review clinic plans, team limits and available upgrades.">
-          <p className="care-hint">Compare Oralyn Solo, Clinic, Pro and Multi-Clinic plans. Subscription enquiries are handled by the Oralyn team; no plan or payment is changed from this portal.</p>
-          <a className="outline" href="https://oralyn-platform-temporary.onrender.com/#pricing" target="_blank" rel="noreferrer">View Oralyn plan pricing</a>
-        </Panel>
+        <MembershipPanel token={token} />
         <Panel title="Privacy and access" sub="Oralyn keeps clinical records behind role and clinic permissions.">
-          <p className="care-hint">Patient-facing AI diagnosis and self-diagnosis are not available. Clinical notes remain private. Private document uploads, downloads, review and patient sharing are disabled until secure private storage and fail-closed malware scanning are configured and verified.</p>
+          <p className="care-hint">Patient-facing AI diagnosis and self-diagnosis are not available. Clinical notes remain private. Private document uploads, downloads, review and patient sharing remain governed by the clinic's secure-storage configuration.</p>
           <button className="outline" onClick={onSignOut}>Sign out securely</button>
         </Panel>
       </div>
@@ -1412,7 +1499,7 @@ function Doctor({
     return (
       <>
         <AssistantManagement token={token} user={user} />
-        <AccountSettings user={user} activeWorkspace={activeWorkspace} onSignOut={onSignOut} />
+        <AccountSettings user={user} activeWorkspace={activeWorkspace} onSignOut={onSignOut} token={token} />
       </>
     );
   if (page === "imaging")
