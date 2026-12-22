@@ -7,6 +7,7 @@ import {
   ClipboardList,
   FileText,
   Wallet,
+  CreditCard,
   BarChart3,
   Settings,
   Search,
