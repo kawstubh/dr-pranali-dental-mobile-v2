@@ -134,7 +134,16 @@ export default function AssistantApp() {
       .catch((error) => console.warn("[Oralyn PWA] Assistant service worker registration failed.", error));
     return undefined;
   }, []);
-  const [token, setToken] = useState("");
+  // Keep the Assistant session across a page refresh in this tab only.
+  // sessionStorage is intentionally used instead of localStorage so shared
+  // clinic workstations do not retain a long-lived bearer token between tabs.
+  const [token, setToken] = useState(() => {
+    try {
+      return window.sessionStorage.getItem("oralyn.assistant.access_token") || "";
+    } catch {
+      return "";
+    }
+  });
   const [user, setUser] = useState(null);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -151,6 +160,15 @@ export default function AssistantApp() {
   const [booting, setBooting] = useState(Boolean(token));
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
+
+  useEffect(() => {
+    try {
+      if (token) window.sessionStorage.setItem("oralyn.assistant.access_token", token);
+      else window.sessionStorage.removeItem("oralyn.assistant.access_token");
+    } catch {
+      // The in-memory session remains usable when browser storage is blocked.
+    }
+  }, [token]);
 
   const loadData = async (accessToken) => {
     const [patientResult, appointmentResult] = await Promise.all([
