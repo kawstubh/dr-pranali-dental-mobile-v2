@@ -775,8 +775,16 @@ function Panel({ title, sub, children, action }) {
 function loadRazorpayCheckout() {
   if (window.Razorpay) return Promise.resolve(true);
   return new Promise((resolve) => {
-    const existing = document.querySelector('script[data-razorpay-checkout="true"]');
+    let existing = document.querySelector('script[data-razorpay-checkout="true"]');
+    if (existing?.dataset.razorpayCheckoutState === "failed") {
+      existing.remove();
+      existing = null;
+    }
     if (existing) {
+      if (existing.dataset.razorpayCheckoutState === "loaded") {
+        resolve(Boolean(window.Razorpay));
+        return;
+      }
       existing.addEventListener("load", () => resolve(Boolean(window.Razorpay)), { once: true });
       existing.addEventListener("error", () => resolve(false), { once: true });
       return;
@@ -785,8 +793,15 @@ function loadRazorpayCheckout() {
     script.src = "https://checkout.razorpay.com/v1/checkout.js";
     script.async = true;
     script.dataset.razorpayCheckout = "true";
-    script.onload = () => resolve(Boolean(window.Razorpay));
-    script.onerror = () => resolve(false);
+    script.onload = () => {
+      script.dataset.razorpayCheckoutState = "loaded";
+      resolve(Boolean(window.Razorpay));
+    };
+    script.onerror = () => {
+      script.dataset.razorpayCheckoutState = "failed";
+      script.remove();
+      resolve(false);
+    };
     document.body.appendChild(script);
   });
 }
@@ -858,7 +873,8 @@ function MembershipPanel({ token }) {
         },
         modal: {
           ondismiss: () => {
-            setNotice("Checkout was closed. No membership activation was recorded.");
+            setNotice("Checkout was closed. Payment status may still be pending; check membership status before retrying.");
+            refresh().catch(() => {});
             setBusy("");
           },
         },
