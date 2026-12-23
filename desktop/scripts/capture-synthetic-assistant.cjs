@@ -206,7 +206,7 @@ async function main() {
 
   const signout = await evaluate("(() => { const button = document.querySelector('button[aria-label=\"Sign out\"]'); if (!button) return false; button.click(); return true; })()");
   if (!signout) throw new Error("Assistant sign-out action was not found.");
-  await waitFor(() => evaluate('document.body.innerText.includes("Clinic Assistant") && Boolean(document.querySelector("input[type=password]"))'));
+  await waitFor(() => evaluate('document.body.innerText.toLowerCase().includes("clinic assistant") && Boolean(document.querySelector("input[type=password]"))'));
   await captureResponsive("assistant-login-after-logout");
 
   const evidence = await evaluate("({writes:window.__ORALYN_ASSISTANT_WRITES || [],unhandled:window.__ORALYN_ASSISTANT_UNHANDLED || []})");
