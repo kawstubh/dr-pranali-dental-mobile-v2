@@ -497,17 +497,17 @@ async function submitSyntheticGuestBooking(seed) {
 async function captureAssistantAdminGate() {
   await send("Page.navigate", { url: baseUrl + "/assistant-admin/" });
   await waitFor(() => evaluate(
-    'location.pathname === "/doctor/settings" && document.body.innerText.includes("Sign in with your clinic-issued email and password")'
+    'location.pathname === "/assistant-admin/" && document.body.innerText.includes("Sign in with your clinic-issued email and password")'
   ));
-  const state = await evaluate('(() => ({ redirectedToDoctorSettings: location.pathname === "/doctor/settings", doctorSignInVisible: document.body.innerText.includes("Sign in with your clinic-issued email and password"), assistantManagementFormVisible: Boolean(document.querySelector(".assistant-management-form")) }))()');
-  if (!state.redirectedToDoctorSettings || !state.doctorSignInVisible || state.assistantManagementFormVisible) {
-    throw new Error("Legacy Assistant admin route did not fail closed to Doctor authentication: " + JSON.stringify(state));
+  const state = await evaluate('(() => ({ legacyRoutePreserved: location.pathname === "/assistant-admin/", doctorSignInVisible: document.body.innerText.includes("Sign in with your clinic-issued email and password"), assistantManagementFormVisible: Boolean(document.querySelector(".assistant-management-form")) }))()');
+  if (!state.legacyRoutePreserved || !state.doctorSignInVisible || state.assistantManagementFormVisible) {
+    throw new Error("Legacy Assistant admin alias must retain the Doctor-authenticated route without exposing an unauthenticated form: " + JSON.stringify(state));
   }
   const plusJakartaSans = await evaluate('document.fonts.load("400 16px \\"Plus Jakarta Sans\\"").then((faces) => faces.length > 0)');
-  if (!plusJakartaSans) throw new Error("Doctor settings gate did not load the bundled Plus Jakarta Sans font.");
-  await capture("assistant-admin-redirect-gate-1440x1000.png", 1440, 1000);
-  await capture("assistant-admin-redirect-gate-768x1024.png", 768, 1024);
-  await capture("assistant-admin-redirect-gate-390x844.png", 390, 844, true);
+  if (!plusJakartaSans) throw new Error("Doctor Assistant-management gate did not load the bundled Plus Jakarta Sans font.");
+  await capture("assistant-admin-auth-gate-1440x1000.png", 1440, 1000);
+  await capture("assistant-admin-auth-gate-768x1024.png", 768, 1024);
+  await capture("assistant-admin-auth-gate-390x844.png", 390, 844, true);
   return { ...state, plusJakartaSans };
 }
 
@@ -780,7 +780,7 @@ async function verifyAssistantManagementWithSyntheticOwner() {
       "patient_login_redirect=" + Boolean(fontResults.patientLegacyLoginRedirect),
       "authenticated_screens=false",
       "mobile_viewport=390x844",
-      "assistant_admin_redirect_gate=passed",
+      "assistant_admin_auth_gate=passed",
       "guest_booking_validation=passed",
       "guest_booking_browser_e2e=" + fontResults.guestBookingBrowserE2E.passed,
       "guest_booking_browser_http_status=" + fontResults.guestBookingBrowserE2E.httpStatus,

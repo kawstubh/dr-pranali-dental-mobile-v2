@@ -212,11 +212,13 @@ test("Clinic Assistant UI matches the backend route and result-envelope contract
   assert.doesNotMatch(assistantAppSource, /\/v1\/dental\/auth\/assistants/);
 });
 
-test("Assistant account management is restricted to owner and admin identities", () => {
-  assert.ok(assistantAppSource.includes('const allowed = ["owner", "admin"]'));
+test("Assistant account management recognizes owner/admin clinic roles without bypassing API authorization", () => {
+  assert.match(assistantAppSource, /const roles = \[user\?\.role, user\?\.clinic_role, user\?\.membership_role/);
+  assert.match(assistantAppSource, /\["owner", "admin", "administrator"\]/);
   assert.ok(assistantAppSource.includes("/v1/dental/clinic-assistants"));
   assert.ok(assistantAppSource.includes("method: \"PATCH\""));
   assert.ok(assistantAppSource.includes("body: { active: false }"));
+  assert.ok(assistantAppSource.includes("Only a clinic owner or administrator"));
 });
 
 test("legacy patient-linked API methods are absent from the shipped client", () => {
@@ -230,17 +232,19 @@ test("legacy patient-linked API methods are absent from the shipped client", () 
 });
 
 
-test("legacy Assistant admin static page is removed in favor of Doctor owner/admin management", () => {
+test("legacy Assistant admin route resolves to the authenticated Doctor assistant page", () => {
   assert.equal(fs.existsSync(path.join(root, "public", "assistant-admin", "index.html")), false);
-  assert.ok(source.includes("<AssistantManagement token={token} user={{ ...user, role: activeWorkspace?.role || user?.role }} />"));
-  assert.ok(source.includes("isLegacyAssistantAdminRoute"));
-  assert.ok(assistantAppSource.includes('const allowed = ["owner", "admin"]'));
+  assert.ok(source.includes('if (page === "assistants")'));
+  assert.ok(source.includes('["assistants", "Clinic assistants", Users]'));
+  assert.ok(!source.includes("isLegacyAssistantAdminRoute"));
+  assert.deepEqual(resolvePortalRoute("/assistant-admin/"), { role: "doctor", page: "assistants" });
 });
 
-test("Doctor settings embeds the real owner/admin-gated Assistant management component", () => {
-  assert.ok(source.includes("<AssistantManagement token={token} user={{ ...user, role: activeWorkspace?.role || user?.role }} />"));
-  assert.ok(assistantAppSource.includes('const allowed = ["owner", "admin"]'));
+test("Doctor Clinic assistants page embeds the owner/admin-gated account manager", () => {
+  assert.ok(source.includes("<AssistantManagement"));
+  assert.ok(source.includes('if (page === "assistants")'));
   assert.ok(assistantAppSource.includes("/v1/dental/clinic-assistants"));
+  assert.ok(assistantAppSource.includes("Only a clinic owner or administrator"));
 });
 
 

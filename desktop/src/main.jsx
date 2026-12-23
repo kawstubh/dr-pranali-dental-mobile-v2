@@ -345,7 +345,7 @@ function App() {
     ],
     [
       "Administration",
-      [["workspaces", "Workspaces", Building2], ["settings", "Settings", Settings]],
+      [["workspaces", "Workspaces", Building2], ["assistants", "Clinic assistants", Users], ["settings", "Settings", Settings]],
     ],
   ];
   const nav = doctorNav;
@@ -1566,13 +1566,18 @@ function Doctor({
     return <DoctorFollowUpWorklist appointments={appointments} patients={patients} onOpenAppointments={() => P("appointments")} />;
   if (page === "messages")
     return <PatientCommunication token={token} activePatient={activePatient} />;
-  if (page === "settings")
+  if (page === "assistants")
     return (
-      <>
-        <AssistantManagement token={token} user={{ ...user, role: activeWorkspace?.role || user?.role }} />
-        <AccountSettings user={user} activeWorkspace={activeWorkspace} onSignOut={onSignOut} token={token} />
-      </>
+      <AssistantManagement
+        token={token}
+        user={{
+          ...user,
+          roles: [user?.role, user?.clinic_role, user?.membership_role, activeWorkspace?.role].filter(Boolean),
+        }}
+      />
     );
+  if (page === "settings")
+    return <AccountSettings user={user} activeWorkspace={activeWorkspace} onSignOut={onSignOut} token={token} />;
   if (page === "imaging")
     return <DoctorImagingWorkspace activePatient={activePatient} patients={patients} onSelectPatient={setSelectedPatientId} />;
   if (page === "files")
@@ -1930,7 +1935,6 @@ const currentPath = window.location.pathname;
 const normalizedPath = currentPath.replace(/\/+$/, "") || "/";
 const publicPatientPaths = new Set(["/patient/home", "/patient/booking"]);
 const isAssistantRoute = /^\/assistant(?:\/|$)/.test(currentPath);
-const isLegacyAssistantAdminRoute = /^\/assistant-admin(?:\/|$)/.test(currentPath);
 const isPublicPatientAlias = publicPatientPaths.has(normalizedPath) && !currentPath.endsWith("/");
 const isDisabledPatientRoute =
   /^\/patient(?:\/|$)/.test(currentPath) && !publicPatientPaths.has(normalizedPath);
@@ -1944,12 +1948,11 @@ if (redirectPatientRoute) {
         : "/patient/home/"
   );
 }
-if (isLegacyAssistantAdminRoute) window.location.replace("/doctor/settings");
 createRoot(document.getElementById("root")).render(
   <ErrorBoundary>
     {isAssistantRoute ? (
       <AssistantApp />
-    ) : redirectPatientRoute || isLegacyAssistantAdminRoute ? (
+    ) : redirectPatientRoute ? (
       <main className="redirect-screen" role="status">Opening the secure clinic workspace…</main>
     ) : (
       <App />

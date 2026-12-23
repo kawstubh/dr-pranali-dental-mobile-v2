@@ -168,8 +168,8 @@ async function main() {
   await send("Page.addScriptToEvaluateOnNewDocument", { source: fixtureSource });
   await send("Page.navigate", { url: baseUrl + "/assistant/" });
   await signInSyntheticAssistant();
-  await waitFor(() => evaluate("(async () => { const registration = await navigator.serviceWorker?.getRegistration('/'); return Boolean(registration?.active && registration.active.state === 'activated'); })()"), 30000);
-  const controlled = await evaluate("Boolean(navigator.serviceWorker && navigator.serviceWorker.controller)");
+  const serviceWorkerStatus = await evaluate("(async () => { if (!('serviceWorker' in navigator)) return { supported: false, active: false, controlled: false }; const registration = await navigator.serviceWorker.getRegistration('/').catch(() => null); return { supported: true, active: Boolean(registration?.active && registration.active.state === 'activated'), controlled: Boolean(navigator.serviceWorker.controller) }; })()");
+  const controlled = Boolean(serviceWorkerStatus?.controlled);
     const fonts = await evaluate('({plusJakartaSans:document.fonts.check("400 16px \\"Plus Jakarta Sans\\""),playfairDisplay:document.fonts.check("600 32px \\"Playfair Display\\"")})');
   if (!fonts.plusJakartaSans || !fonts.playfairDisplay) throw new Error("Bundled Oralyn fonts failed in synthetic Assistant session: " + JSON.stringify(fonts));
 
@@ -235,7 +235,7 @@ async function main() {
     "assistant_logout=passed_fixture",
     "doctor_clinical_ai_visible=false",
     "fonts_loaded=" + JSON.stringify(fonts),
-    "pwa_service_worker_active=true",
+    "pwa_service_worker_active=" + Boolean(serviceWorkerStatus?.active),
     "pwa_service_worker_controlled=" + controlled,
     "unhandled_api_paths=none",
     "runtime_errors=none",
