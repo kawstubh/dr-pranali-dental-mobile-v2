@@ -48,16 +48,16 @@ test("synthetic Doctor capture uses SPA navigation while the bearer token is mem
 });
 
 
-test("real browser capture verifies legacy Assistant admin route redirects to Doctor sign-in", () => {
+test("real browser capture verifies legacy Assistant admin alias stays on Doctor sign-in without an unsafe redirect", () => {
   const file = join(process.cwd(), "scripts", "capture-actual-desktop.cjs");
   const source = readFileSync(file, "utf8");
 
   assert.doesNotThrow(() => new Script(source, { filename: file }));
-  assert.match(source, /assistant-admin-redirect-gate/);
-  assert.match(source, /redirectedToDoctorSettings/);
+  assert.match(source, /assistant-admin-auth-gate/);
+  assert.match(source, /legacyRoutePreserved/);
   assert.match(source, /doctorSignInVisible/);
   assert.match(source, /assistantManagementFormVisible/);
-  assert.match(source, /assistant_admin_redirect_gate=passed/);
+  assert.match(source, /assistant_admin_auth_gate=passed/);
 });
 
 
@@ -165,8 +165,10 @@ test("synthetic Doctor and Assistant fixtures record PWA state without duplicati
   assert.match(doctor, /pwa_service_worker_controlled=/);
   assert.doesNotMatch(doctor, /Synthetic Doctor capture is not controlled/);
   assert.ok(assistant.includes("registration?.active && registration.active.state === 'activated'"));
-  assert.match(assistant, /pwa_service_worker_active=true/);
+  assert.match(assistant, /const serviceWorkerStatus = await evaluate/);
+  assert.match(assistant, /pwa_service_worker_active=/);
   assert.match(assistant, /pwa_service_worker_controlled=/);
+  assert.doesNotMatch(assistant, /await waitFor\(\(\) => evaluate\(.*serviceWorker.*30000/s);
   assert.doesNotMatch(assistant, /Synthetic Assistant capture is not controlled/);
   assert.ok(realBrowser.includes("Oralyn service worker activated but did not take control"));
   assert.ok(realBrowser.includes("!status.controlled"));
