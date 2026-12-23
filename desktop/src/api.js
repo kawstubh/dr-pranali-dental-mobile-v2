@@ -100,6 +100,7 @@ export const dentalApi = {
   membershipPlans: () => request("/v1/dental/billing/plans"),
   membership: (token) => request("/v1/dental/billing/membership", { token }),
   createMembershipOrder: (token, plan_id) => request("/v1/dental/billing/order", { token, method: "POST", body: { plan_id } }),
+  verifyMembershipPayment: (token, body) => request("/v1/dental/billing/verify", { token, method: "POST", body }),
   cancelMembership: (token) => request("/v1/dental/billing/membership/cancel", { token, method: "POST" }),
   login: (email, password) =>
     request("/v1/dental/auth/password/login", {
