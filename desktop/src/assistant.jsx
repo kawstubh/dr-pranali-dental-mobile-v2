@@ -152,6 +152,18 @@ export default function AssistantApp() {
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
 
+  const expireSession = (message = "Your Clinic Assistant session has expired. Please sign in again.") => {
+    setToken("");
+    setUser(null);
+    setPatients([]);
+    setAppointments([]);
+    setBilling([]);
+    setReceiptDrafts({});
+    setRescheduleDrafts({});
+    setError(message);
+    setNotice("");
+  };
+
   const loadData = async (accessToken) => {
     const [patientResult, appointmentResult] = await Promise.all([
       assistantRequest("/v1/dental/assistant/patients", { token: accessToken }),
@@ -183,15 +195,10 @@ export default function AssistantApp() {
       } catch (cause) {
         if (!live) return;
         if (cause?.status === 401) {
-          setToken("");
-          setUser(null);
-          setPatients([]);
-          setAppointments([]);
-          setBilling([]);
-          setReceiptDrafts({});
-          setRescheduleDrafts({});
+          expireSession("Your Clinic Assistant session has expired. Please sign in again.");
+        } else {
+          setError(cause?.message || "Assistant session could not be verified.");
         }
-        setError(cause?.message || "Assistant session could not be verified.");
       } finally {
         if (live) setBooting(false);
       }
@@ -211,15 +218,10 @@ export default function AssistantApp() {
       .catch((cause) => {
         if (!live) return;
         if (cause?.status === 401) {
-          setToken("");
-          setUser(null);
-          setPatients([]);
-          setAppointments([]);
-          setBilling([]);
-          setReceiptDrafts({});
-          setRescheduleDrafts({});
+          expireSession("Your Clinic Assistant session has expired. Please sign in again.");
+        } else {
+          setError(cause?.message || "Billing summaries could not be loaded.");
         }
-        setError(cause?.message || "Billing summaries could not be loaded.");
       })
       .finally(() => {
         if (live) setBusy(false);
@@ -281,8 +283,8 @@ export default function AssistantApp() {
       if (tab === "billing") setBilling(await loadBilling(token));
       setNotice("Reception data refreshed.");
     } catch (cause) {
-      if (cause?.status === 401) await signOut();
-      setError(cause?.message || "Could not refresh reception data.");
+      if (cause?.status === 401) expireSession();
+      else setError(cause?.message || "Could not refresh reception data.");
     } finally {
       setBusy(false);
     }
@@ -303,7 +305,8 @@ export default function AssistantApp() {
       setPatientForm({ name: "", phone: "" });
       setNotice("Patient contact details added.");
     } catch (cause) {
-      setError(cause?.message || "Patient intake could not be saved.");
+      if (cause?.status === 401) expireSession();
+      else setError(cause?.message || "Patient intake could not be saved.");
     } finally {
       setBusy(false);
     }
@@ -337,7 +340,8 @@ export default function AssistantApp() {
           : "Appointment rescheduled to " + dateLabel(next?.starts_at || startsAt) + "."
       );
     } catch (cause) {
-      setError(cause?.message || "Appointment status could not be changed.");
+      if (cause?.status === 401) expireSession();
+      else setError(cause?.message || "Appointment status could not be changed.");
     } finally {
       setBusy(false);
     }
@@ -424,7 +428,8 @@ export default function AssistantApp() {
     } catch (cause) {
       // Keep the same idempotency key after a network error so a retry cannot
       // record the same already-received payment twice.
-      setError(cause?.message || "The received payment could not be recorded.");
+      if (cause?.status === 401) expireSession();
+      else setError(cause?.message || "The received payment could not be recorded.");
     } finally {
       setBusy(false);
     }
