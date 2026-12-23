@@ -630,7 +630,9 @@ export default function AssistantApp() {
 
 
 export function AssistantManagement({ token, user }) {
-  const allowed = ["owner", "admin"].includes(String(user?.role || "").toLowerCase());
+  const roles = [user?.role, user?.clinic_role, user?.membership_role, ...(Array.isArray(user?.roles) ? user.roles : [])]
+    .map((role) => String(role || "").toLowerCase());
+  const allowed = roles.some((role) => ["owner", "admin", "administrator"].includes(role));
   const [assistants, setAssistants] = useState([]);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -660,7 +662,12 @@ export function AssistantManagement({ token, user }) {
     return () => { live = false; };
   }, [allowed, token]);
 
-  if (!allowed) return null;
+  if (!allowed) return (
+    <section className="assistant-panel assistant-management-panel">
+      <div className="assistant-panel-heading"><div><h2>Clinic assistants</h2><p>Assistant accounts are managed by the clinic owner or an administrator.</p></div><ShieldCheck size={20} /></div>
+      <ErrorMessage>Ask your clinic owner or administrator to grant the appropriate clinic-management role.</ErrorMessage>
+    </section>
+  );
 
   const createAssistant = async (event) => {
     event.preventDefault();
