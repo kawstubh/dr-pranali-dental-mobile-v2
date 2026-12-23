@@ -4189,3 +4189,20 @@ main.oralyn-reference-layout {
 .oralyn-approved-wordmark {display:block;width:clamp(66px,6vw,86px);max-height:88px;height:auto;object-fit:contain;filter:none;}
 .oralyn-reference-card .oralyn-app-squircle {background:transparent;border-radius:22%;box-shadow:none;overflow:hidden;}
 .oralyn-reference-card .oralyn-app-squircle img {display:block!important;width:100%;height:100%;object-fit:contain;filter:none;}
+
+
+/* Oralyn Razorpay Standard Checkout */
+.membership-plan-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:24px 0}
+.membership-plan{display:flex;flex-direction:column;align-items:flex-start;gap:9px;padding:20px;border:1px solid var(--line,#dce5e8);border-radius:16px;background:var(--surface,#fff);color:inherit;text-align:left;cursor:pointer}
+.membership-plan.selected{border:2px solid #00bfc2;box-shadow:0 0 0 3px rgba(0,191,194,.1)}
+.membership-plan-name{font-weight:700}.membership-plan strong{font-size:20px}.membership-plan small{color:var(--muted,#667085);line-height:1.5}
+.membership-checkout-action{display:inline-flex;align-items:center;gap:9px;border:0;border-radius:10px;padding:12px 18px;background:#102c50;color:#fff;font-weight:700;cursor:pointer}
+.membership-checkout-action:disabled{opacity:.55;cursor:not-allowed}
+.membership-security-note{display:flex;align-items:flex-start;gap:8px;margin-top:18px;color:var(--muted,#667085);font-size:13px;line-height:1.5}
+.membership-feedback{margin:12px 0;padding:12px 14px;border-radius:10px;font-size:14px}
+.membership-feedback.error{background:#fff1f0;color:#9b1c1c}.membership-feedback.success{background:#eaf8f6;color:#145b55}
+
+.membership-checkout-panel{background:var(--surface,#fff);border:1px solid var(--line,#e5eaee);border-radius:18px;padding:24px;box-shadow:0 8px 28px rgba(16,44,80,.05)}
+.membership-checkout-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:18px}
+.membership-checkout-heading h1{margin:6px 0 8px}.membership-checkout-heading p{max-width:680px;color:var(--muted,#667085);line-height:1.55}
+@media(max-width:640px){.membership-checkout-panel{padding:16px}.membership-checkout-heading{gap:8px}}

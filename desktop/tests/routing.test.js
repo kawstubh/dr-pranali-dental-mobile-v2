@@ -104,3 +104,11 @@ test("patient navigation performs a full load of public pages; Doctor history re
   router.dispose();
   assert.equal(listeners.has("popstate"), false);
 });
+
+test("Doctor membership route resolves and persists through portal navigation", () => {
+  assert.deepEqual(resolvePortalRoute("/doctor/membership"), {
+    role: "doctor",
+    page: "membership",
+  });
+  assert.equal(portalPath("doctor", "membership"), "/doctor/membership");
+});

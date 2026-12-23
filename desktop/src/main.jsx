@@ -7,6 +7,7 @@ import {
   ClipboardList,
   FileText,
   Wallet,
+  CreditCard,
   BarChart3,
   Settings,
   Search,
@@ -43,6 +44,7 @@ import { DoctorCareManagement, DoctorClinicalNotes, PatientCommunication } from 
 import AssistantApp, { AssistantManagement } from "./assistant.jsx";
 import { createPortalNavigator, resolvePortalRoute } from "./routing.js";
 import { createControllerChangeHandler } from "./serviceWorkerLifecycle.js";
+import MembershipCheckout from "./MembershipCheckout.jsx";
 function doctorDisplayName(user) {
   const candidate = String(
     user?.name || user?.full_name || user?.display_name || user?.email?.split("@")[0] || "",
@@ -331,6 +333,7 @@ function App() {
       [
         ["treatments", "Treatment plans", HeartPulse],
         ["billing", "Billing & invoices", Wallet],
+        ["membership", "Membership", CreditCard],
         ["files", "Private documents", FileText],
         ["messages", "Patient messages", MessageCircle],
         ["reports", "Reports & analytics", BarChart3],
@@ -1315,6 +1318,8 @@ function Doctor({
     return <DoctorCareManagement page={page} token={token} activePatient={activePatient} ping={ping} />;
   if (page === "billing")
     return <DoctorCareManagement page={page} token={token} activePatient={activePatient} ping={ping} />;
+  if (page === "membership")
+    return <MembershipCheckout token={token} />;
   if (page === "reports")
     return (
       <>

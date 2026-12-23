@@ -6,13 +6,22 @@
   "build": {
     "development": {
       "developmentClient": true,
-      "distribution": "internal"
+      "distribution": "internal",
+      "env": {
+        "EXPO_PUBLIC_DENTAL_API_URL": "https://dr-pranali-dental-api-staging.onrender.com"
+      }
     },
     "preview": {
-      "distribution": "internal"
+      "distribution": "internal",
+      "env": {
+        "EXPO_PUBLIC_DENTAL_API_URL": "https://dr-pranali-dental-api-staging.onrender.com"
+      }
     },
     "production": {
-      "autoIncrement": true
+      "autoIncrement": true,
+      "env": {
+        "EXPO_PUBLIC_DENTAL_API_URL": "https://dr-pranali-dental-api.onrender.com"
+      }
     }
   },
   "submit": {

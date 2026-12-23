@@ -13,6 +13,7 @@ const ALLOWED_PAGES = Object.freeze({
     "appointments",
     "treatments",
     "billing",
+    "membership",
     "files",
     "messages",
     "reports",
