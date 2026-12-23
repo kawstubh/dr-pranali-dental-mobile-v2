@@ -772,7 +772,168 @@ function Panel({ title, sub, children, action }) {
     </section>
   );
 }
-function AccountSettings({ user, activeWorkspace, onSignOut }) {
+function loadRazorpayCheckout() {
+  if (window.Razorpay) return Promise.resolve(true);
+  return new Promise((resolve) => {
+    let existing = document.querySelector('script[data-razorpay-checkout="true"]');
+    if (existing?.dataset.razorpayCheckoutState === "failed") {
+      existing.remove();
+      existing = null;
+    }
+    if (existing) {
+      if (existing.dataset.razorpayCheckoutState === "loaded") {
+        resolve(Boolean(window.Razorpay));
+        return;
+      }
+      existing.addEventListener("load", () => resolve(Boolean(window.Razorpay)), { once: true });
+      existing.addEventListener("error", () => resolve(false), { once: true });
+      return;
+    }
+    const script = document.createElement("script");
+    script.src = "https://checkout.razorpay.com/v1/checkout.js";
+    script.async = true;
+    script.dataset.razorpayCheckout = "true";
+    script.onload = () => {
+      script.dataset.razorpayCheckoutState = "loaded";
+      resolve(Boolean(window.Razorpay));
+    };
+    script.onerror = () => {
+      script.dataset.razorpayCheckoutState = "failed";
+      script.remove();
+      resolve(false);
+    };
+    document.body.appendChild(script);
+  });
+}
+
+function MembershipPanel({ token }) {
+  const [membership, setMembership] = useState(null);
+  const [plans, setPlans] = useState([]);
+  const [busy, setBusy] = useState("");
+  const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
+  const [cancelBusy, setCancelBusy] = useState(false);
+  const refresh = async () => {
+    const [current, catalog] = await Promise.all([
+      dentalApi.membership(token),
+      dentalApi.membershipPlans(),
+    ]);
+    setMembership(current);
+    setPlans(catalog?.plans || []);
+  };
+  useEffect(() => {
+    let live = true;
+    Promise.all([dentalApi.membership(token), dentalApi.membershipPlans()])
+      .then(([current, catalog]) => {
+        if (!live) return;
+        setMembership(current);
+        setPlans(catalog?.plans || []);
+      })
+      .catch((err) => { if (live) setError(err?.message || "Membership status could not be loaded."); });
+    return () => { live = false; };
+  }, [token]);
+  const checkout = async (planId) => {
+    setBusy(planId); setError(""); setNotice("");
+    try {
+      const result = await dentalApi.createMembershipOrder(token, planId);
+      if (result?.free) {
+        setNotice("This clinic has complimentary founding access.");
+        await refresh();
+        setBusy("");
+        return;
+      }
+      const loaded = await loadRazorpayCheckout();
+      if (!loaded || !window.Razorpay) {
+        throw new Error("Razorpay Checkout could not be loaded. Check your connection and retry.");
+      }
+      const modal = new window.Razorpay({
+        key: result.key_id,
+        order_id: result.order_id,
+        amount: result.amount,
+        currency: result.currency || "INR",
+        name: "Oralyn",
+        description: (result.plan?.name || "Clinic") + " membership",
+        theme: { color: "#00BFC2" },
+        handler: async (response) => {
+          try {
+            const verified = await dentalApi.verifyMembershipPayment(token, {
+              razorpay_order_id: response.razorpay_order_id,
+              razorpay_payment_id: response.razorpay_payment_id,
+              razorpay_signature: response.razorpay_signature,
+            });
+            setNotice(verified?.verified
+              ? "Payment signature verified. Membership activates after Razorpay confirms capture."
+              : "Payment verification is pending. Contact support before retrying.");
+            await refresh().catch(() => {});
+          } catch (err) {
+            setError(err?.message || "Payment verification failed. Do not retry until payment status is checked.");
+          } finally {
+            setBusy("");
+          }
+        },
+        modal: {
+          ondismiss: () => {
+            setNotice("Checkout was closed. Payment status may still be pending; check membership status before retrying.");
+            refresh().catch(() => {});
+            setBusy("");
+          },
+        },
+      });
+      modal.on("payment.failed", (event) => {
+        setError(event?.error?.description || "Payment failed. No membership activation was recorded.");
+        setBusy("");
+      });
+      modal.open();
+    } catch (err) {
+      setError(err?.message || "Checkout could not be started.");
+      setBusy("");
+    }
+  };
+  const entitlement = membership?.entitlement || {};
+  const current = membership?.membership || {};
+  const end = entitlement.current_period_end || current.current_period_end;
+  const endLabel = end ? new Date(Number(end) * 1000).toLocaleDateString("en-IN", { dateStyle: "medium" }) : "Not set";
+  return (
+    <Panel title="Oralyn membership" sub="One subscription covers the clinic workspace and its authorised team. Clinical records remain preserved if access expires.">
+      <div className="settings-list">
+        <div><small>Membership status</small><b>{membership?.master ? "Lifetime founding access" : (entitlement.status || current.status || "72-hour trial / not yet subscribed").replaceAll("_", " ")}</b></div>
+        <div><small>Current plan</small><b>{current.plan_id || entitlement.plan_id || (membership?.master ? "Founding" : "Trial")}</b></div>
+        <div><small>Access until</small><b>{membership?.master ? "No expiry" : endLabel}</b></div>
+      </div>
+      {error && <div className="autherror" role="alert">{error}</div>}
+      {notice && <p className="care-hint" role="status">{notice}</p>}
+      {!membership?.master && current?.status === "active" && (
+        <button className="outline" disabled={cancelBusy} onClick={async () => {
+          if (!window.confirm("Cancel automatic renewal? Clinic access will continue until the paid period ends.")) return;
+          setCancelBusy(true); setError(""); setNotice("");
+          try {
+            const result = await dentalApi.cancelMembership(token);
+            setNotice(result?.message || "Renewal cancelled; access remains until the paid period ends.");
+            await refresh();
+          } catch (err) { setError(err?.message || "Membership cancellation could not be completed."); }
+          finally { setCancelBusy(false); }
+        }}>{cancelBusy ? "Cancelling renewal…" : "Cancel renewal"}</button>
+      )}
+      {!membership?.master && <div className="care-grid" style={{ marginTop: 16 }}>
+        {plans.map((plan) => (
+          <div className="panel" key={plan.id}>
+            <div className="eyebrow">{plan.period || "MEMBERSHIP"}</div>
+            <h3>{plan.name}</h3>
+            <strong>₹{Number(plan.price_inr).toLocaleString("en-IN")}</strong>
+            <p className="care-hint">{plan.duration_days} days · {plan.tagline || "Clinic membership"}</p>
+            <ul>{(plan.features || []).slice(0, 6).map((feature) => <li key={feature}>{feature}</li>)}</ul>
+            <button className="primary wide" disabled={Boolean(busy)} onClick={() => checkout(plan.id)}>
+              {busy === plan.id ? "Creating secure checkout…" : "Continue to secure payment"}
+            </button>
+          </div>
+        ))}
+      </div>}
+      <p className="care-hint">Payments are confirmed by Razorpay's signed server webhook. Returning from the payment page alone does not activate a plan. If your payment succeeds but access has not updated, refresh this section after webhook processing.</p>
+    </Panel>
+  );
+}
+
+function AccountSettings({ user, activeWorkspace, onSignOut, token }) {
   return (
     <>
       <Title eyebrow="ACCOUNT & SECURITY" title="Settings" desc="Review the signed-in account and active clinic context." />
@@ -790,12 +951,9 @@ function AccountSettings({ user, activeWorkspace, onSignOut }) {
             <div><small>Organisation</small><b>{activeWorkspace?.organisation_name || "Not returned"}</b></div>
           </div>
         </Panel>
-        <Panel title="Oralyn plans & subscription" sub="Review clinic plans, team limits and available upgrades.">
-          <p className="care-hint">Compare Oralyn Solo, Clinic, Pro and Multi-Clinic plans. Subscription enquiries are handled by the Oralyn team; no plan or payment is changed from this portal.</p>
-          <a className="outline" href="https://oralyn-platform-temporary.onrender.com/#pricing" target="_blank" rel="noreferrer">View Oralyn plan pricing</a>
-        </Panel>
+        <MembershipPanel token={token} />
         <Panel title="Privacy and access" sub="Oralyn keeps clinical records behind role and clinic permissions.">
-          <p className="care-hint">Patient-facing AI diagnosis and self-diagnosis are not available. Clinical notes remain private. Private document uploads, downloads, review and patient sharing are disabled until secure private storage and fail-closed malware scanning are configured and verified.</p>
+          <p className="care-hint">Patient-facing AI diagnosis and self-diagnosis are not available. Clinical notes remain private. Private document uploads, downloads, review and patient sharing remain governed by the clinic's secure-storage configuration.</p>
           <button className="outline" onClick={onSignOut}>Sign out securely</button>
         </Panel>
       </div>
@@ -1411,8 +1569,8 @@ function Doctor({
   if (page === "settings")
     return (
       <>
-        <AssistantManagement token={token} user={user} />
-        <AccountSettings user={user} activeWorkspace={activeWorkspace} onSignOut={onSignOut} />
+        <AssistantManagement token={token} user={{ ...user, role: activeWorkspace?.role || user?.role }} />
+        <AccountSettings user={user} activeWorkspace={activeWorkspace} onSignOut={onSignOut} token={token} />
       </>
     );
   if (page === "imaging")

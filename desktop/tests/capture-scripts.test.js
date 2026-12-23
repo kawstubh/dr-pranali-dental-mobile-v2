@@ -72,7 +72,8 @@ test("real browser capture verifies the approved Oralyn wordmark and app icon lo
 test("real browser capture follows the current premium Doctor login and patient-services link", () => {
   const source = readFileSync(join(process.cwd(), "scripts", "capture-actual-desktop.cjs"), "utf8");
   assert.match(source, /Sign in with your clinic-issued email and password/);
-  assert.match(source, /Patient services & appointment requests/);
+  assert.ok(source.includes("button.oralyn-patient-link"));
+  assert.match(source, /Book an appointment/);
   assert.doesNotMatch(source, /Sign in with your clinic doctor account|Public patient services/);
 });
 

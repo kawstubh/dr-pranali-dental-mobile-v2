@@ -47,7 +47,13 @@ async function waitFor(fn, timeoutMs = 30000) {
     } catch {}
     await sleep(250);
   }
-  throw new Error("Timed out waiting for " + baseUrl);
+  let lastState = "unavailable";
+  try {
+    lastState = await evaluate("JSON.stringify({href: location.href, path: location.pathname, title: document.title, text: (document.body?.innerText || '').slice(0, 500)})");
+  } catch (error) {
+    lastState = String(error?.message || error);
+  }
+  throw new Error("Timed out waiting for " + baseUrl + "; browser state: " + lastState);
 }
 
 function send(method, params = {}) {
@@ -506,6 +512,89 @@ async function captureAssistantAdminGate() {
 }
 
 
+async function verifyAssistantManagementWithSyntheticOwner() {
+  await evaluate(`(() => {
+    const nativeFetch = window.fetch.bind(window);
+    let assistantCreated = false;
+    window.__oralynSyntheticAssistantCreated = false;
+    window.fetch = async (input, init = {}) => {
+      const rawUrl = typeof input === "string" ? input : input.url;
+      const url = new URL(rawUrl, location.href);
+      const method = String(init.method || (input instanceof Request ? input.method : "GET")).toUpperCase();
+      const json = (payload, status = 200) => new Response(JSON.stringify(payload), {
+        status,
+        headers: { "Content-Type": "application/json" },
+      });
+      if (url.pathname === "/v1/dental/auth/password/login" && method === "POST") {
+        return json({ access_token: "synthetic-doctor-owner-token", token_type: "bearer", expires_in: 3600 });
+      }
+      if (url.pathname === "/v1/dental/auth/me") {
+        return json({ user: { id: "synthetic-owner", email: "owner.synthetic@example.test", clinic_id: "clinic-synthetic", role: "doctor" } });
+      }
+      if (url.pathname === "/v1/dental/auth/workspaces") {
+        return json({ workspaces: [{ id: "clinic-synthetic", clinic_id: "clinic-synthetic", organisation_id: "org-synthetic", name: "Synthetic Clinic", role: "owner" }] });
+      }
+      if (url.pathname === "/v1/dental/patients" || url.pathname === "/v1/dental/appointments") return json([]);
+      if (url.pathname === "/v1/dental/doctor/dashboard/summary") return json({});
+      if (url.pathname === "/v1/dental/clinic-assistants" && method === "GET") {
+        return json(assistantCreated ? [{ id: "synthetic-assistant", email: "assistant.synthetic@example.test", active: true }] : []);
+      }
+      if (url.pathname === "/v1/dental/clinic-assistants" && method === "POST") {
+        assistantCreated = true;
+        window.__oralynSyntheticAssistantCreated = true;
+        return json({ result: { id: "synthetic-assistant", email: "assistant.synthetic@example.test", active: true } }, 201);
+      }
+      if (url.pathname.startsWith("/v1/dental/") && method === "GET") return json([]);
+      if (url.pathname.startsWith("/v1/dental/") && method !== "OPTIONS") return json({ result: {} });
+      return nativeFetch(input, init);
+    };
+    return true;
+  })()`);
+  const emailFilled = await evaluate(`(() => {
+    const email = document.querySelector('input[type="email"]');
+    const password = document.querySelector('input[type="password"]');
+    if (!email || !password) return false;
+    const set = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set;
+    set.call(email, "owner.synthetic@example.test");
+    email.dispatchEvent(new Event("input", { bubbles: true }));
+    email.dispatchEvent(new Event("change", { bubbles: true }));
+    set.call(password, "SyntheticDoctorOwnerPass#2026!");
+    password.dispatchEvent(new Event("input", { bubbles: true }));
+    password.dispatchEvent(new Event("change", { bubbles: true }));
+    const form = email.closest("form");
+    if (!form) return false;
+    form.querySelector("button.oralyn-signin")?.click();
+    return true;
+  })()`);
+  if (!emailFilled) throw new Error("Synthetic Doctor owner login form could not be completed.");
+  await waitFor(() => evaluate('Boolean(document.querySelector(".assistant-management-form"))'));
+  const formState = await evaluate('(() => ({ formVisible: Boolean(document.querySelector(".assistant-management-form")), ownerWorkspaceVisible: document.body.innerText.includes("Synthetic Clinic") }))()');
+  if (!formState.formVisible) throw new Error("Owner workspace did not expose the Assistant management form: " + JSON.stringify(formState));
+  const created = await evaluate(`(() => {
+    const form = document.querySelector(".assistant-management-form");
+    if (!form) return false;
+    const inputs = form.querySelectorAll("input");
+    if (inputs.length < 2) return false;
+    const set = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set;
+    set.call(inputs[0], "assistant.synthetic@example.test");
+    inputs[0].dispatchEvent(new Event("input", { bubbles: true }));
+    inputs[0].dispatchEvent(new Event("change", { bubbles: true }));
+    set.call(inputs[1], "SyntheticAssistantPass#2026!");
+    inputs[1].dispatchEvent(new Event("input", { bubbles: true }));
+    inputs[1].dispatchEvent(new Event("change", { bubbles: true }));
+    form.querySelector('button[type="submit"]')?.click();
+    return true;
+  })()`);
+  if (!created) throw new Error("Synthetic Assistant account form could not be submitted.");
+  await waitFor(() => evaluate('window.__oralynSyntheticAssistantCreated === true && document.body.innerText.includes("assistant.synthetic@example.test")'));
+  const result = await evaluate('(() => ({ formVisible: Boolean(document.querySelector(".assistant-management-form")), accountCreationSubmitted: window.__oralynSyntheticAssistantCreated === true, assistantListed: document.body.innerText.includes("assistant.synthetic@example.test"), successNotice: document.body.innerText.includes("Separate Clinic Assistant account created") }))()');
+  if (!result.formVisible || !result.accountCreationSubmitted || !result.assistantListed || !result.successNotice) {
+    throw new Error("Synthetic owner Assistant account creation UI failed: " + JSON.stringify(result));
+  }
+  return result;
+}
+
+
 (async () => {
   try {
     await waitFor(async () => {
@@ -588,7 +677,7 @@ async function captureAssistantAdminGate() {
     }
     fontResults.assistantLogin = await navigate(
       "/assistant/",
-      "Clinic Assistant",
+      "CLINIC ASSISTANT PORTAL",
       "assistant-login"
     );
     accessibilityResults.assistantKeyboardFocus = await verifyKeyboardFocus();
@@ -597,17 +686,17 @@ async function captureAssistantAdminGate() {
       'location.pathname === "/doctor/dashboard" && document.body.innerText.includes("Sign in with your clinic-issued email and password")'
     ));
     const switchedToPatient = await evaluate(
-      "(() => { const button = [...document.querySelectorAll('button')].find((item) => (item.innerText || '').trim().includes('Patient services & appointment requests')); if (!button) return false; button.click(); return true; })()"
+      "(() => { const button = document.querySelector('button.oralyn-patient-link'); if (!button || !(button.innerText || '').includes('Book an appointment')) return false; button.click(); return true; })()"
     );
     if (!switchedToPatient) throw new Error("Doctor-to-public-patient portal link was not found.");
     await waitFor(() => evaluate(
-      'location.pathname === "/patient/home/" && document.body.innerText.includes("Your smile, your care.")'
+      'location.pathname === "/patient/booking/" && document.body.innerText.includes("Request an appointment")'
     ));
 
-    // The public patient route must survive a hard reload without patient login.
+    // The public patient booking route must survive a hard reload without patient login.
     await send("Page.reload", { ignoreCache: true });
     await waitFor(() => evaluate(
-      'location.pathname === "/patient/home/" && document.body.innerText.includes("Your smile, your care.")'
+      'location.pathname === "/patient/booking/" && document.body.innerText.includes("Request an appointment")'
     ));
     await evaluate("history.back()");
     await waitFor(() => evaluate(
@@ -615,9 +704,9 @@ async function captureAssistantAdminGate() {
     ));
     await evaluate("history.forward()");
     await waitFor(() => evaluate(
-      'location.pathname === "/patient/home/" && document.body.innerText.includes("Your smile, your care.")'
+      'location.pathname === "/patient/booking/" && document.body.innerText.includes("Request an appointment")'
     ));
-    fontResults.patientHome = await captureCurrent("Your smile, your care.", "patient-home");
+    fontResults.patientHome = await captureCurrent("Request an appointment", "patient-booking");
 
     await send("Page.navigate", { url: baseUrl + "/patient/login" });
     await waitFor(() => evaluate(
@@ -648,10 +737,13 @@ async function captureAssistantAdminGate() {
     accessibilityResults.guestBookingKeyboardFocus = await verifyKeyboardFocus();
     fontResults.patientBookingValidation = await verifyPublicBookingForm();
     accessibilityResults.guestBookingRequiredLabels = fontResults.patientBookingValidation.requiredLabelFields;
-    const livePortalOrigin = new URL(process.env.ORALYN_PORTAL_ORIGIN || baseUrl).origin;
-    await send("Page.navigate", { url: livePortalOrigin + "/patient/booking/" });
+    // Run the synthetic booking against this PR's local preview bundle, not the
+    // separately deployed production portal. The preview origin is explicitly
+    // allowlisted by the isolated staging API for browser acceptance.
+    const browserE2EOrigin = new URL(baseUrl).origin;
+    await send("Page.navigate", { url: browserE2EOrigin + "/patient/booking/" });
     await waitFor(() => evaluate(
-      "location.origin === " + JSON.stringify(livePortalOrigin) + " && Boolean(document.querySelector('#booking'))"
+      "location.origin === " + JSON.stringify(browserE2EOrigin) + " && Boolean(document.querySelector('#booking'))"
     ));
     await evaluate(
       "sessionStorage.setItem('oralyn_public_booking_idempotency', " + JSON.stringify(bookingSeed.idempotencyKey) + ");" +
@@ -659,10 +751,11 @@ async function captureAssistantAdminGate() {
     );
     await send("Page.reload", { ignoreCache: true });
     await waitFor(() => evaluate(
-      "location.origin === " + JSON.stringify(livePortalOrigin) + " && Boolean(document.querySelector('#booking'))"
+      "location.origin === " + JSON.stringify(browserE2EOrigin) + " && Boolean(document.querySelector('#booking'))"
     ));
     fontResults.guestBookingBrowserE2E = await submitSyntheticGuestBooking(bookingSeed);
     fontResults.assistantAdmin = await captureAssistantAdminGate();
+    fontResults.assistantAdminManagement = await verifyAssistantManagementWithSyntheticOwner();
 
     if (runtimeErrors.length) {
       throw new Error("Browser runtime/console errors: " + runtimeErrors.join(" | "));
@@ -694,7 +787,9 @@ async function captureAssistantAdminGate() {
       "guest_booking_browser_duplicate_click_blocked=" + fontResults.guestBookingBrowserE2E.duplicateClickBlocked,
       "public_booking_api_origin=" + fontResults.patientBookingValidation.apiOrigin,
       "guest_booking_service_count=" + fontResults.patientBookingValidation.catalogueCount,
-      "assistant_admin_management_form_visible=" + fontResults.assistantAdmin.assistantManagementFormVisible,
+      "assistant_admin_management_form_visible=" + fontResults.assistantAdminManagement.formVisible,
+      "assistant_admin_account_creation_ui=" + fontResults.assistantAdminManagement.accountCreationSubmitted,
+      "assistant_admin_account_list_updated=" + fontResults.assistantAdminManagement.assistantListed,
       "assistant_admin_plus_jakarta_sans_loaded=" + fontResults.assistantAdmin.plusJakartaSans,
       "role_route_refresh_back_forward=passed",
       "keyboard_focus_doctor_login=passed",

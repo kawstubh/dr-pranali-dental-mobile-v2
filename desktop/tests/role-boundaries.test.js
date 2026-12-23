@@ -232,13 +232,13 @@ test("legacy patient-linked API methods are absent from the shipped client", () 
 
 test("legacy Assistant admin static page is removed in favor of Doctor owner/admin management", () => {
   assert.equal(fs.existsSync(path.join(root, "public", "assistant-admin", "index.html")), false);
-  assert.ok(source.includes("<AssistantManagement token={token} user={user} />"));
+  assert.ok(source.includes("<AssistantManagement token={token} user={{ ...user, role: activeWorkspace?.role || user?.role }} />"));
   assert.ok(source.includes("isLegacyAssistantAdminRoute"));
   assert.ok(assistantAppSource.includes('const allowed = ["owner", "admin"]'));
 });
 
 test("Doctor settings embeds the real owner/admin-gated Assistant management component", () => {
-  assert.ok(source.includes("<AssistantManagement token={token} user={user} />"));
+  assert.ok(source.includes("<AssistantManagement token={token} user={{ ...user, role: activeWorkspace?.role || user?.role }} />"));
   assert.ok(assistantAppSource.includes('const allowed = ["owner", "admin"]'));
   assert.ok(assistantAppSource.includes("/v1/dental/clinic-assistants"));
 });
