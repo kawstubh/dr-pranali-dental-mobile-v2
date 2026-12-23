@@ -22,6 +22,7 @@ const ALLOWED_PAGES = Object.freeze({
     "reports",
     "workspaces",
     "settings",
+    "assistants",
   ]),
 });
 
@@ -33,6 +34,9 @@ export function resolvePortalRoute(pathname = "/") {
   const requestedRole = segments[0];
   if (requestedRole === "assistant") {
     return { role: "assistant", page: "login" };
+  }
+  if (requestedRole === "assistant-admin") {
+    return { role: "doctor", page: "assistants" };
   }
   if (requestedRole && requestedRole !== "doctor" && requestedRole !== "patient") {
     return { role: "doctor", page: DEFAULT_PAGES.doctor };
