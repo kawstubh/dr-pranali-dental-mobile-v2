@@ -10,6 +10,7 @@ test("Doctor membership settings use server plans, entitlement and Standard Chec
   assert.match(api, /membership: \(token\) => request\("\/v1\/dental\/billing\/membership"/);
   assert.match(api, /createMembershipOrder: \(token, plan_id\)/);
   assert.match(api, /verifyMembershipPayment: \(token, body\)/);
+  assert.match(api, /\/v1\/dental\/billing\/verify/);
   assert.match(api, /cancelMembership: \(token\)/);
   assert.match(app, /function MembershipPanel\(\{ token \}\)/);
   assert.match(app, /loadRazorpayCheckout\(\)/);
