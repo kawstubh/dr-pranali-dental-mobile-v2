@@ -654,10 +654,13 @@ async function captureAssistantAdminGate() {
     accessibilityResults.guestBookingKeyboardFocus = await verifyKeyboardFocus();
     fontResults.patientBookingValidation = await verifyPublicBookingForm();
     accessibilityResults.guestBookingRequiredLabels = fontResults.patientBookingValidation.requiredLabelFields;
-    const livePortalOrigin = new URL(process.env.ORALYN_PORTAL_ORIGIN || baseUrl).origin;
-    await send("Page.navigate", { url: livePortalOrigin + "/patient/booking/" });
+    // Run the synthetic booking against this PR's local preview bundle, not the
+    // separately deployed production portal. The preview origin is explicitly
+    // allowlisted by the isolated staging API for browser acceptance.
+    const browserE2EOrigin = new URL(baseUrl).origin;
+    await send("Page.navigate", { url: browserE2EOrigin + "/patient/booking/" });
     await waitFor(() => evaluate(
-      "location.origin === " + JSON.stringify(livePortalOrigin) + " && Boolean(document.querySelector('#booking'))"
+      "location.origin === " + JSON.stringify(browserE2EOrigin) + " && Boolean(document.querySelector('#booking'))"
     ));
     await evaluate(
       "sessionStorage.setItem('oralyn_public_booking_idempotency', " + JSON.stringify(bookingSeed.idempotencyKey) + ");" +
@@ -665,7 +668,7 @@ async function captureAssistantAdminGate() {
     );
     await send("Page.reload", { ignoreCache: true });
     await waitFor(() => evaluate(
-      "location.origin === " + JSON.stringify(livePortalOrigin) + " && Boolean(document.querySelector('#booking'))"
+      "location.origin === " + JSON.stringify(browserE2EOrigin) + " && Boolean(document.querySelector('#booking'))"
     ));
     fontResults.guestBookingBrowserE2E = await submitSyntheticGuestBooking(bookingSeed);
     fontResults.assistantAdmin = await captureAssistantAdminGate();
