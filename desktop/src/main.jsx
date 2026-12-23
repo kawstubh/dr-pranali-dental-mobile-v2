@@ -824,6 +824,7 @@ function MembershipPanel({ token }) {
       if (result?.free) {
         setNotice("This clinic has complimentary founding access.");
         await refresh();
+        setBusy("");
         return;
       }
       const loaded = await loadRazorpayCheckout();
@@ -848,7 +849,7 @@ function MembershipPanel({ token }) {
             setNotice(verified?.verified
               ? "Payment signature verified. Membership activates after Razorpay confirms capture."
               : "Payment verification is pending. Contact support before retrying.");
-            await refresh();
+            await refresh().catch(() => {});
           } catch (err) {
             setError(err?.message || "Payment verification failed. Do not retry until payment status is checked.");
           } finally {
