@@ -563,7 +563,7 @@ async function verifyAssistantManagementWithSyntheticOwner() {
     password.dispatchEvent(new Event("change", { bubbles: true }));
     const form = email.closest("form");
     if (!form) return false;
-    form.querySelector('button[type="submit"]')?.click();
+    form.querySelector("button.oralyn-signin")?.click();
     return true;
   })()`);
   if (!emailFilled) throw new Error("Synthetic Doctor owner login form could not be completed.");
