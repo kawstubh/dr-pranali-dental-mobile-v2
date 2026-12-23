@@ -300,7 +300,7 @@ async function main() {
   await submitDoctorLogin();
   await waitFor(() => evaluate('document.body.innerText.includes("Dr Synthetic") && document.body.innerText.includes("Ananya Synthetic")'));
 
-  await navigate("/doctor/settings", "Clinic assistants");
+  await navigate("/doctor/assistants", "Clinic assistants");
   await waitFor(() => evaluate('document.body.innerText.includes("Create Clinic Assistant") && document.body.innerText.includes("Sign out securely")'));
   const assistantManagementFormVisible = await evaluate('Boolean(document.querySelector(".assistant-management-form"))');
   if (!assistantManagementFormVisible) throw new Error("Owner/admin Clinic Assistant management form was not available.");
