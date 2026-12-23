@@ -772,6 +772,25 @@ function Panel({ title, sub, children, action }) {
     </section>
   );
 }
+function loadRazorpayCheckout() {
+  if (window.Razorpay) return Promise.resolve(true);
+  return new Promise((resolve) => {
+    const existing = document.querySelector('script[data-razorpay-checkout="true"]');
+    if (existing) {
+      existing.addEventListener("load", () => resolve(Boolean(window.Razorpay)), { once: true });
+      existing.addEventListener("error", () => resolve(false), { once: true });
+      return;
+    }
+    const script = document.createElement("script");
+    script.src = "https://checkout.razorpay.com/v1/checkout.js";
+    script.async = true;
+    script.dataset.razorpayCheckout = "true";
+    script.onload = () => resolve(Boolean(window.Razorpay));
+    script.onerror = () => resolve(false);
+    document.body.appendChild(script);
+  });
+}
+
 function MembershipPanel({ token }) {
   const [membership, setMembership] = useState(null);
   const [plans, setPlans] = useState([]);
@@ -807,14 +826,49 @@ function MembershipPanel({ token }) {
         await refresh();
         return;
       }
-      const url = result?.razorpay?.short_url;
-      if (!url || !/^https:\/\/rzp\.io\//i.test(url)) {
-        throw new Error("Razorpay did not return a valid hosted payment link.");
+      const loaded = await loadRazorpayCheckout();
+      if (!loaded || !window.Razorpay) {
+        throw new Error("Razorpay Checkout could not be loaded. Check your connection and retry.");
       }
-      window.location.assign(url);
+      const modal = new window.Razorpay({
+        key: result.key_id,
+        order_id: result.order_id,
+        amount: result.amount,
+        currency: result.currency || "INR",
+        name: "Oralyn",
+        description: (result.plan?.name || "Clinic") + " membership",
+        theme: { color: "#00BFC2" },
+        handler: async (response) => {
+          try {
+            const verified = await dentalApi.verifyMembershipPayment(token, {
+              razorpay_order_id: response.razorpay_order_id,
+              razorpay_payment_id: response.razorpay_payment_id,
+              razorpay_signature: response.razorpay_signature,
+            });
+            setNotice(verified?.verified
+              ? "Payment signature verified. Membership activates after Razorpay confirms capture."
+              : "Payment verification is pending. Contact support before retrying.");
+            await refresh();
+          } catch (err) {
+            setError(err?.message || "Payment verification failed. Do not retry until payment status is checked.");
+          } finally {
+            setBusy("");
+          }
+        },
+        modal: {
+          ondismiss: () => {
+            setNotice("Checkout was closed. No membership activation was recorded.");
+            setBusy("");
+          },
+        },
+      });
+      modal.on("payment.failed", (event) => {
+        setError(event?.error?.description || "Payment failed. No membership activation was recorded.");
+        setBusy("");
+      });
+      modal.open();
     } catch (err) {
       setError(err?.message || "Checkout could not be started.");
-    } finally {
       setBusy("");
     }
   };
