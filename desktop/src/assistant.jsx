@@ -664,7 +664,7 @@ export function AssistantManagement({ token, user }) {
 
   if (!allowed) return (
     <section className="assistant-panel assistant-management-panel">
-      <div className="assistant-panel-heading"><div><h2>Clinic assistants</h2><p>Assistant accounts are managed by the clinic owner or an administrator.</p></div><ShieldCheck size={20} /></div>
+      <div className="assistant-panel-heading"><div><h2>Clinic assistants</h2><p>Only a clinic owner or administrator can manage Assistant accounts.</p></div><ShieldCheck size={20} /></div>
       <ErrorMessage>Ask your clinic owner or administrator to grant the appropriate clinic-management role.</ErrorMessage>
     </section>
   );
