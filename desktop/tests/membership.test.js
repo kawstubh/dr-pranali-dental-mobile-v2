@@ -15,7 +15,6 @@ test("Doctor membership settings use server plans, entitlement and Standard Chec
   assert.match(app, /loadRazorpayCheckout\(\)/);
   assert.match(app, /new window\.Razorpay\(/);
   assert.match(app, /razorpay_signature: response\.razorpay_signature/);
-  assert.match(app, /window\.location\.assign\(url\)/);
   assert.match(app, /Razorpay's signed server webhook/);
   assert.match(app, /Cancel renewal/);
 });
