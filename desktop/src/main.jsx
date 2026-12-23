@@ -1553,7 +1553,7 @@ function Doctor({
   if (page === "settings")
     return (
       <>
-        <AssistantManagement token={token} user={user} />
+        <AssistantManagement token={token} user={{ ...user, role: activeWorkspace?.role || user?.role }} />
         <AccountSettings user={user} activeWorkspace={activeWorkspace} onSignOut={onSignOut} token={token} />
       </>
     );
