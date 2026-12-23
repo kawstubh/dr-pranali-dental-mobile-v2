@@ -130,7 +130,7 @@ const fixtureSource = [
 
 async function signInSyntheticAssistant() {
   await waitFor(() => evaluate(
-    'document.readyState === "complete" && document.body.innerText.includes("Clinic Assistant") && Boolean(document.querySelector("input[type=email]")) && Boolean(document.querySelector("input[type=password]"))'
+    'document.readyState === "complete" && document.body.innerText.toLowerCase().includes("clinic assistant") && Boolean(document.querySelector("input[type=email]")) && Boolean(document.querySelector("input[type=password]"))'
   ));
   const submitted = await evaluate("(() => { const email = document.querySelector('input[type=email]'); const password = document.querySelector('input[type=password]'); const form = email && email.closest('form'); if (!email || !password || !form) return false; const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set; setter.call(email, 'reception.synthetic@example.test'); email.dispatchEvent(new Event('input', { bubbles: true })); setter.call(password, 'SyntheticAssistantPassword!123'); password.dispatchEvent(new Event('input', { bubbles: true })); form.requestSubmit(); return true; })()");
   if (!submitted) throw new Error("Synthetic Assistant sign-in form was not available.");
