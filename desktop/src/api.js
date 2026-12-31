@@ -102,6 +102,11 @@ export const dentalApi = {
       method: "POST",
       body: { email, password },
     }),
+  googleLogin: (id_token) =>
+    request("/v1/dental/auth/google/login", {
+      method: "POST",
+      body: { id_token },
+    }),
   me: (token) => request("/v1/dental/auth/me", { token }),
   logout: (token) =>
     request("/v1/dental/auth/logout", { token, method: "POST" }),
