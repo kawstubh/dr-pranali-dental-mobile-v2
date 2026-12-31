@@ -558,7 +558,7 @@ function LoginScreen({ loading, error, onLogin, onGoogleLogin, onPatient, onAssi
       script.addEventListener("load", render);
     }
     return () => { cancelled = true; };
-  }, [googleClientId, onGoogleLogin]);
+  }, [googleClientId]);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
