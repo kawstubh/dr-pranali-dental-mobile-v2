@@ -309,6 +309,15 @@ function App() {
             setAuthError(e.message);
           }
         }}
+        onGoogleLogin={async (credential) => {
+          setAuthError("");
+          try {
+            const result = await dentalApi.googleLogin(credential);
+            setToken(result.access_token);
+          } catch (e) {
+            setAuthError(e.message || "Google sign-in failed.");
+          }
+        }}
       />
     );
   const ping = (x) => {
@@ -513,7 +522,43 @@ function OralynClinicIllustration() {
     <ellipse cx="480" cy="690" rx="220" ry="26" fill="#4BBDEB" opacity=".12" filter="url(#soft-glow)"/>
   </svg>;
 }
-function LoginScreen({ loading, error, onLogin, onPatient, onAssistant }) {
+function LoginScreen({ loading, error, onLogin, onGoogleLogin, onPatient, onAssistant }) {
+  const googleButtonRef = useRef(null);
+  const googleClientId = String(import.meta.env.VITE_GOOGLE_CLIENT_ID || "").trim();
+  useEffect(() => {
+    if (!googleClientId || !googleButtonRef.current) return undefined;
+    let cancelled = false;
+    const render = () => {
+      if (cancelled || !window.google?.accounts?.id || !googleButtonRef.current) return;
+      window.google.accounts.id.initialize({
+        client_id: googleClientId,
+        callback: (response) => {
+          if (response?.credential) onGoogleLogin(response.credential);
+        },
+        auto_select: false,
+        cancel_on_tap_outside: true,
+      });
+      googleButtonRef.current.replaceChildren();
+      window.google.accounts.id.renderButton(googleButtonRef.current, {
+        type: "standard", theme: "outline", size: "large", text: "continue_with",
+        shape: "rectangular", width: 320, logo_alignment: "left",
+      });
+    };
+    if (window.google?.accounts?.id) render();
+    else {
+      let script = document.querySelector("script[data-oralyn-google-identity]");
+      if (!script) {
+        script = document.createElement("script");
+        script.src = "https://accounts.google.com/gsi/client";
+        script.async = true;
+        script.defer = true;
+        script.dataset.oralynGoogleIdentity = "true";
+        document.head.appendChild(script);
+      }
+      script.addEventListener("load", render);
+    }
+    return () => { cancelled = true; };
+  }, [googleClientId]);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
@@ -543,8 +588,11 @@ function LoginScreen({ loading, error, onLogin, onPatient, onAssistant }) {
           <div className="oralyn-app-squircle" aria-label="Oralyn approved app icon"><img src="/oralyn-official-logo.png" alt="Oralyn tooth icon" /></div>
           <span className="oralyn-auth-label">DOCTOR PORTAL</span>
           <h2>Oralyn Doctor</h2>
-          <p className="oralyn-auth-subtitle">Sign in with your clinic-issued email and password.</p>
+          <p className="oralyn-auth-subtitle">Sign in securely with your authorised Google account.</p>
           {error && <div className="autherror" role="alert">{error}</div>}
+          <div className="oralyn-google-login" ref={googleButtonRef} aria-label="Continue with Google" />
+          {!googleClientId && <p className="oralyn-reference-admin-note">Google sign-in is awaiting the clinic OAuth configuration.</p>}
+          <div className="oralyn-auth-divider"><span>OR USE CLINIC PASSWORD</span></div>
           <form onSubmit={async (e) => {
             e.preventDefault(); setBusy(true);
             try { await onLogin(email, password); } finally { setBusy(false); }
